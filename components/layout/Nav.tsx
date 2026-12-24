@@ -10,6 +10,7 @@ const LINKS: { href: string; label: string }[] = [
   { href: "/timeline", label: "Timeline" },
   { href: "/flow", label: "Flow Map" },
   { href: "/nil", label: "NIL Money" },
+  { href: "/finances", label: "SEC Finances" },
   { href: "/players", label: "Players" },
   { href: "/methodology", label: "Methodology" },
 ];

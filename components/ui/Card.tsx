@@ -8,11 +8,14 @@ interface CardProps {
   action?: ReactNode;
   children: ReactNode;
   className?: string;
+  /** Anchor for in-page links. */
+  id?: string;
 }
 
-export function Card({ title, subtitle, action, children, className }: CardProps) {
+export function Card({ title, subtitle, action, children, className, id }: CardProps) {
   return (
     <section
+      id={id}
       className={cn(
         "rounded-xl border border-border bg-surface p-5 shadow-sm",
         className,
