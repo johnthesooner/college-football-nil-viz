@@ -84,6 +84,19 @@
       "sources": []
     },
     {
+      "text": "Oklahoma, Texas and Tennessee report different sport spending to the NCAA and to the federal government. The figures by sport here are federal, because those cover all 15 schools. Oklahoma's unpaid teams trail in both reports, but by different amounts, and Oklahoma has not said why its two reports differ.",
+      "sources": [
+        {
+          "name": "Equity in Athletics",
+          "url": "https://ope.ed.gov/athletics/"
+        },
+        {
+          "name": "College Sports Finance, Oklahoma",
+          "url": "https://college-sports-finance.com/schools/university-of-oklahoma"
+        }
+      ]
+    },
+    {
       "text": "These are school and team totals. The page has no figures for individual athletes. Vanderbilt is private and is not covered.",
       "sources": []
     }
@@ -468,6 +481,7 @@
       "spending_2024_25": 71184826,
       "sec_median_growth": 0.4408,
       "sec_schools_compared": 14,
+      "ncaa_report_growth": 0.4928,
       "score_before": 79.5,
       "score_2021_25": 44.4,
       "score_2025_26": 67.5
@@ -479,6 +493,7 @@
       "spending_2024_25": 14250771,
       "sec_median_growth": 0.5415,
       "sec_schools_compared": 14,
+      "ncaa_report_growth": 0.3577,
       "score_before": 41.7,
       "score_2021_25": 6.2,
       "score_2025_26": 0.0
@@ -490,6 +505,7 @@
       "spending_2024_25": 8756319,
       "sec_median_growth": 0.3707,
       "sec_schools_compared": 14,
+      "ncaa_report_growth": 0.2827,
       "score_before": 8.3,
       "score_2021_25": 53.5,
       "score_2025_26": 64.0
@@ -501,6 +517,7 @@
       "spending_2024_25": 6805968,
       "sec_median_growth": 0.6892,
       "sec_schools_compared": 14,
+      "ncaa_report_growth": 0.8151,
       "score_before": 16.7,
       "score_2021_25": 56.9,
       "score_2025_26": 100.0
@@ -512,6 +529,7 @@
       "spending_2024_25": 8155740,
       "sec_median_growth": 0.4997,
       "sec_schools_compared": 14,
+      "ncaa_report_growth": 0.7673,
       "score_before": 91.0,
       "score_2021_25": 95.8,
       "score_2025_26": 64.0
@@ -523,6 +541,7 @@
       "spending_2024_25": 4962096,
       "sec_median_growth": 0.332,
       "sec_schools_compared": 8,
+      "ncaa_report_growth": null,
       "score_before": 93.3,
       "score_2021_25": 93.6,
       "score_2025_26": 100.0
@@ -534,6 +553,7 @@
       "spending_2024_25": 2186530,
       "sec_median_growth": null,
       "sec_schools_compared": 0,
+      "ncaa_report_growth": null,
       "score_before": 93.3,
       "score_2021_25": 83.8,
       "score_2025_26": 90.0
@@ -545,6 +565,7 @@
       "spending_2024_25": 3818953,
       "sec_median_growth": 0.4535,
       "sec_schools_compared": 14,
+      "ncaa_report_growth": 0.0745,
       "score_before": 63.4,
       "score_2021_25": 46.7,
       "score_2025_26": 44.8
@@ -556,6 +577,7 @@
       "spending_2024_25": 3828003,
       "sec_median_growth": 0.3459,
       "sec_schools_compared": 13,
+      "ncaa_report_growth": 0.4382,
       "score_before": 39.8,
       "score_2021_25": 56.8,
       "score_2025_26": 64.0
@@ -567,6 +589,7 @@
       "spending_2024_25": 7283815,
       "sec_median_growth": 0.4233,
       "sec_schools_compared": 14,
+      "ncaa_report_growth": -0.3861,
       "score_before": 14.4,
       "score_2021_25": 34.2,
       "score_2025_26": 30.6
@@ -578,6 +601,7 @@
       "spending_2024_25": 2419529,
       "sec_median_growth": null,
       "sec_schools_compared": 1,
+      "ncaa_report_growth": 0.0601,
       "score_before": 38.2,
       "score_2021_25": 41.1,
       "score_2025_26": 44.0
@@ -589,6 +613,7 @@
       "spending_2024_25": 3152445,
       "sec_median_growth": 0.4064,
       "sec_schools_compared": 14,
+      "ncaa_report_growth": 0.494,
       "score_before": 0.0,
       "score_2021_25": 0.0,
       "score_2025_26": 0.0
@@ -600,6 +625,7 @@
       "spending_2024_25": 2672376,
       "sec_median_growth": 0.3852,
       "sec_schools_compared": 14,
+      "ncaa_report_growth": 0.1488,
       "score_before": 0.0,
       "score_2021_25": 12.5,
       "score_2025_26": 0.0
@@ -611,6 +637,7 @@
       "spending_2024_25": 4285510,
       "sec_median_growth": 0.4838,
       "sec_schools_compared": 3,
+      "ncaa_report_growth": 0.1836,
       "score_before": 0.0,
       "score_2021_25": 0.0,
       "score_2025_26": 0.0
@@ -632,6 +659,14 @@
     {
       "name": "Six paid sports: A to Z Sports, Jun 2025",
       "url": "https://www.yardbarker.com/general_sports/articles/oklahoma_athletic_director_reveals_how_the_sooners_will_handle_revenue_sharing_era_of_college_athletics_following_house_settlement/s1_17313_42332003"
+    },
+    {
+      "name": "NCAA reports, by sport: College Sports Finance",
+      "url": "https://college-sports-finance.com/schools/university-of-oklahoma"
+    },
+    {
+      "name": "NCAA reports, football: Knight-Newhouse",
+      "url": "https://knightnewhousedata.org/fbs/sec/university-oklahoma"
     }
   ],
   "unpaid_index": [
@@ -639,43 +674,240 @@
       "year": "2018-19",
       "ou": 100.0,
       "sec_median": 100.0,
+      "ou_without_track": 100.0,
+      "sec_median_without_track": 100.0,
       "prices": 100.0
     },
     {
       "year": "2019-20",
       "ou": 88.586,
       "sec_median": 92.626,
+      "ou_without_track": 95.308,
+      "sec_median_without_track": 93.413,
       "prices": 101.564
     },
     {
       "year": "2020-21",
       "ou": 84.444,
       "sec_median": 87.608,
+      "ou_without_track": 92.65,
+      "sec_median_without_track": 85.527,
       "prices": 103.902
     },
     {
       "year": "2021-22",
       "ou": 105.58,
       "sec_median": 109.3,
+      "ou_without_track": 118.186,
+      "sec_median_without_track": 108.416,
       "prices": 111.354
     },
     {
       "year": "2022-23",
       "ou": 112.357,
       "sec_median": 124.158,
+      "ou_without_track": 123.782,
+      "sec_median_without_track": 120.92,
       "prices": 118.327
     },
     {
       "year": "2023-24",
       "ou": 117.712,
       "sec_median": 133.613,
+      "ou_without_track": 125.925,
+      "sec_median_without_track": 135.089,
       "prices": 122.23
     },
     {
       "year": "2024-25",
       "ou": 125.392,
       "sec_median": 142.462,
+      "ou_without_track": 137.184,
+      "sec_median_without_track": 144.377,
       "prices": 125.452
     }
-  ]
+  ],
+  "growth_two_ways": [
+    {
+      "group": "Football",
+      "report": "federal",
+      "ou": 0.6382,
+      "sec_median": 0.4408,
+      "sec_schools_compared": 14
+    },
+    {
+      "group": "Football",
+      "report": "ncaa",
+      "ou": 0.4928,
+      "sec_median": 0.4219,
+      "sec_schools_compared": 14
+    },
+    {
+      "group": "15 teams with no shared revenue",
+      "report": "federal",
+      "ou": 0.2539,
+      "sec_median": 0.4246,
+      "sec_schools_compared": 14
+    },
+    {
+      "group": "The same, without track",
+      "report": "federal",
+      "ou": 0.3718,
+      "sec_median": 0.4438,
+      "sec_schools_compared": 14
+    },
+    {
+      "group": "14 of those teams (no men's gymnastics)",
+      "report": "ncaa",
+      "ou": -0.0211,
+      "sec_median": 0.4221,
+      "sec_schools_compared": 9
+    },
+    {
+      "group": "The same, without track",
+      "report": "ncaa",
+      "ou": 0.2154,
+      "sec_median": 0.4335,
+      "sec_schools_compared": 9
+    }
+  ],
+  "checks": {
+    "checked_on": "2026-12-24",
+    "own_reports": {
+      "schools": 8,
+      "figures": 1076,
+      "same": 1075
+    },
+    "yearly_totals": {
+      "held": 196,
+      "outside_source": 155,
+      "two_databases": 23,
+      "one_database": 18,
+      "latest_year_held": 30,
+      "latest_year_outside_source": 30
+    },
+    "sport_totals_in_groups": 11,
+    "by_school": [
+      {
+        "school": "Alabama",
+        "own_reports_read": null,
+        "yearly_totals": 13,
+        "yearly_totals_outside": 11,
+        "sport_totals": 12,
+        "sport_totals_second_source": 11
+      },
+      {
+        "school": "Arkansas",
+        "own_reports_read": "FY2019-FY2025",
+        "yearly_totals": 14,
+        "yearly_totals_outside": 14,
+        "sport_totals": 11,
+        "sport_totals_second_source": 11
+      },
+      {
+        "school": "Auburn",
+        "own_reports_read": null,
+        "yearly_totals": 10,
+        "yearly_totals_outside": 6,
+        "sport_totals": null,
+        "sport_totals_second_source": null
+      },
+      {
+        "school": "Florida",
+        "own_reports_read": null,
+        "yearly_totals": 10,
+        "yearly_totals_outside": 8,
+        "sport_totals": null,
+        "sport_totals_second_source": null
+      },
+      {
+        "school": "Georgia",
+        "own_reports_read": "FY2019-FY2025",
+        "yearly_totals": 14,
+        "yearly_totals_outside": 14,
+        "sport_totals": 12,
+        "sport_totals_second_source": 12
+      },
+      {
+        "school": "Kentucky",
+        "own_reports_read": "FY2021-FY2025 except FY2024",
+        "yearly_totals": 14,
+        "yearly_totals_outside": 12,
+        "sport_totals": 12,
+        "sport_totals_second_source": 12
+      },
+      {
+        "school": "LSU",
+        "own_reports_read": "FY2020-FY2025",
+        "yearly_totals": 14,
+        "yearly_totals_outside": 14,
+        "sport_totals": 12,
+        "sport_totals_second_source": 12
+      },
+      {
+        "school": "Mississippi State",
+        "own_reports_read": null,
+        "yearly_totals": 14,
+        "yearly_totals_outside": 7,
+        "sport_totals": 9,
+        "sport_totals_second_source": 9
+      },
+      {
+        "school": "Missouri",
+        "own_reports_read": "FY2024-FY2025",
+        "yearly_totals": 11,
+        "yearly_totals_outside": 7,
+        "sport_totals": 12,
+        "sport_totals_second_source": 12
+      },
+      {
+        "school": "Oklahoma",
+        "own_reports_read": null,
+        "yearly_totals": 14,
+        "yearly_totals_outside": 8,
+        "sport_totals": 12,
+        "sport_totals_second_source": 12
+      },
+      {
+        "school": "Ole Miss",
+        "own_reports_read": "FY2021-FY2025",
+        "yearly_totals": 13,
+        "yearly_totals_outside": 11,
+        "sport_totals": 9,
+        "sport_totals_second_source": 9
+      },
+      {
+        "school": "South Carolina",
+        "own_reports_read": "FY2020-FY2025",
+        "yearly_totals": 14,
+        "yearly_totals_outside": 14,
+        "sport_totals": 12,
+        "sport_totals_second_source": 12
+      },
+      {
+        "school": "Tennessee",
+        "own_reports_read": "FY2019-FY2025",
+        "yearly_totals": 13,
+        "yearly_totals_outside": 13,
+        "sport_totals": 11,
+        "sport_totals_second_source": 11
+      },
+      {
+        "school": "Texas",
+        "own_reports_read": null,
+        "yearly_totals": 14,
+        "yearly_totals_outside": 8,
+        "sport_totals": 12,
+        "sport_totals_second_source": 4
+      },
+      {
+        "school": "Texas A&M",
+        "own_reports_read": null,
+        "yearly_totals": 14,
+        "yearly_totals_outside": 8,
+        "sport_totals": 11,
+        "sport_totals_second_source": 11
+      }
+    ]
+  }
 }

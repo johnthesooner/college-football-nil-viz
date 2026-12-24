@@ -36,6 +36,13 @@ narrowly. The page reports the failure, says which links are inference, and list
 what the figures can't show. A $0 does not mean a school reported wrongly: most
 closed their books on June 30, 2025, the day before direct pay began.
 
+The figures were checked a second time on December 24, 2026. Every school's fiscal
+2025 revenue and spending matched a source outside the two databases. The check found
+one wrong figure, which no finding used, and it is fixed. It also showed that
+Oklahoma's sport spending differs between its federal and NCAA reports, so the page
+now shows both and calls the size of that gap uncertain. The page lists what could
+not be confirmed.
+
 ---
 
 ## What this project does — and doesn't — demonstrate
@@ -123,7 +130,7 @@ than `$0`, and the rules are enforced in code — not just promised in a footnot
 | Styling | Tailwind CSS **v4** — tokens via `@theme` in `globals.css` (no config file) |
 | Charts | Recharts **3** (line/bar) + `d3-sankey` **0.12** for Sankey *layout math only* |
 | Icons | lucide-react |
-| Testing | Vitest (75 unit tests) |
+| Testing | Vitest (85 unit tests) |
 | Data | local JSON files, sample and real kept apart (no database) |
 
 Requires **Node ≥ 20**, **npm ≥ 10** (built and verified on Node 26 / npm 11).
@@ -182,8 +189,8 @@ enforces these plus counts, enums, referential integrity, valid http(s) URLs, th
 `unknown ⇔ null amount` rule, ≤ 5 `confirmed` deals, and that the sample's
 per-season distribution tracks the volume table (Pearson ≥ 0.7). It also rejects
 the real finance file if a school lacks a source, a cost jump lacks a rating for
-its link to NIL, or the credits or caveats are missing. Run `npm run check:data` to
-see which files are sample and which are real.
+its link to NIL, the credits or caveats are missing, or the check counts do not add
+up. Run `npm run check:data` to see which files are sample and which are real.
 
 On `/finances` the badge rates how sure we are that a cost rise is NIL money, not
 the dollar amount.
@@ -241,7 +248,7 @@ npm run dev          # dev server (validates seed first)
 npm run build        # production build (validates seed first)
 npm run start        # serve the production build
 npm run validate     # integrity check for the sample and real data
-npm run test         # Vitest unit suite (75 tests)
+npm run test         # Vitest unit suite (85 tests)
 npm run lint         # ESLint (zero warnings)
 npm run generate:seed   # regenerate the deterministic sample data
 npm run check:data      # report SAMPLE vs REAL data status (add -- --require-real to gate)

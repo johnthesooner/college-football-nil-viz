@@ -69,8 +69,33 @@ export function collectFinanceErrors(file: SecFinancesFile): string[] {
   }
 
   const first = index[0];
-  if (!first || first.ou !== 100 || first.sec_median !== 100 || first.prices !== 100) {
-    errors.push("unpaid_index: must start at 100");
+  const start = first && [first.ou, first.sec_median, first.ou_without_track, first.sec_median_without_track, first.prices];
+  if (!start || start.some((x) => x !== 100)) errors.push("unpaid_index: must start at 100");
+
+  // A growth figure from one report only would hide that the two disagree.
+  for (const report of ["federal", "ncaa"] as const) {
+    if (!file.growth_two_ways.some((g) => g.report === report)) errors.push(`growth_two_ways: no row from the ${report} report`);
+  }
+
+  const { own_reports: own, yearly_totals: yearly, by_school: checked } = file.checks;
+  if (own.same > own.figures) errors.push("checks: more figures match than were compared");
+  if (yearly.outside_source + yearly.two_databases + yearly.one_database !== yearly.held) {
+    errors.push("checks: yearly totals do not add up");
+  }
+  const total = (key: "yearly_totals" | "yearly_totals_outside") => checked.reduce((sum, c) => sum + c[key], 0);
+  if (total("yearly_totals") !== yearly.held || total("yearly_totals_outside") !== yearly.outside_source) {
+    errors.push("checks: the schools do not add up to the totals");
+  }
+  if ([...checked.map((c) => c.school)].sort().join() !== [...schools.map((s) => s.school)].sort().join()) {
+    errors.push("checks: need one row for each school");
+  }
+  if (file.checks.sport_totals_in_groups > checked.reduce((sum, c) => sum + (c.sport_totals_second_source ?? 0), 0)) {
+    errors.push("checks: more sport totals matched in groups than matched at all");
+  }
+  for (const c of checked) {
+    if (c.yearly_totals_outside > c.yearly_totals || (c.sport_totals_second_source ?? 0) > (c.sport_totals ?? 0)) {
+      errors.push(`${c.school}: more totals confirmed than held`);
+    }
   }
   return errors;
 }

@@ -1,8 +1,10 @@
 import { describe, it, expect } from "vitest";
 import {
+  getChecks,
   getCostJumps,
   getFinancesFile,
   getFinanceSummary,
+  getGrowthTwoWays,
   getJumpTest,
   getOUSports,
   getRise,
@@ -78,11 +80,67 @@ describe("Oklahoma's sports", () => {
     expect(Math.round(fb.sec_median_growth! * 100)).toBe(44);
   });
 
-  it("the unpaid-team index starts at 100 and ends behind the SEC median", () => {
-    const idx = getUnpaidIndex();
+  it.each([false, true])("the unpaid-team index ends behind the SEC median (without track: %s)", (withoutTrack) => {
+    const idx = getUnpaidIndex(withoutTrack);
     const last = idx[idx.length - 1];
     expect(idx[0]).toMatchObject({ ou: 100, sec_median: 100, prices: 100 });
     expect(last.ou).toBeLessThan(last.sec_median);
+  });
+
+  it("the gap was there the year before Oklahoma paid athletes, with or without track", () => {
+    for (const withoutTrack of [false, true]) {
+      const before = getUnpaidIndex(withoutTrack).find((p) => p.year === "2023-24")!;
+      expect(before.sec_median - before.ou).toBeGreaterThan(5);
+    }
+  });
+
+  it("more than half of the gap comes from track", () => {
+    const gap = (withoutTrack: boolean) => {
+      const last = getUnpaidIndex(withoutTrack).slice(-1)[0];
+      return last.sec_median - last.ou;
+    };
+    expect(gap(true)).toBeLessThan(gap(false) / 2);
+  });
+
+  it("the unpaid teams trail in both reports, and football leads in both", () => {
+    const rows = getGrowthTwoWays();
+    const football = rows.filter((g) => g.group === "Football");
+    const unpaid = rows.filter((g) => g.group !== "Football");
+    expect(football.map((g) => g.report)).toEqual(["federal", "ncaa"]);
+    expect(football.every((g) => g.ou > g.sec_median)).toBe(true);
+    expect(unpaid).toHaveLength(4);
+    expect(unpaid.every((g) => g.ou < g.sec_median)).toBe(true);
+  });
+
+  it("the federal rows match the chart", () => {
+    const [all, noTrack] = getGrowthTwoWays().filter((g) => g.report === "federal" && g.group !== "Football");
+    for (const [row, withoutTrack] of [[all, false], [noTrack, true]] as const) {
+      const last = getUnpaidIndex(withoutTrack).slice(-1)[0];
+      expect(row.ou * 100).toBeCloseTo(last.ou - 100, 1);
+      expect(row.sec_median * 100).toBeCloseTo(last.sec_median - 100, 1);
+    }
+  });
+
+  it("only gymnastics lacks a figure from the NCAA report", () => {
+    const missing = getOUSports().filter((s) => s.ncaa_report_growth === null);
+    expect(missing.map((s) => s.sport)).toEqual(["Women's gymnastics", "Men's gymnastics"]);
+  });
+});
+
+describe("the second check", () => {
+  it("confirms every fiscal 2025 total outside the databases", () => {
+    const { yearly_totals: y } = getChecks();
+    expect(y.latest_year_held).toBe(30);
+    expect(y.latest_year_outside_source).toBe(30);
+  });
+
+  it("names the sport totals that rest on one source", () => {
+    const c = getChecks();
+    expect([c.sport_totals, c.sport_totals_second_source]).toEqual([147, 138]);
+    expect(c.single_source).toEqual([
+      { school: "Texas", count: 8 },
+      { school: "Alabama", count: 1 },
+    ]);
   });
 });
 
@@ -116,6 +174,21 @@ describe("validation of the real data", () => {
     const errors = collectFinanceErrors(bad);
     expect(errors.some((e) => e.includes("no source"))).toBe(true);
     expect(errors.some((e) => e.includes("not http(s)"))).toBe(true);
+  });
+
+  it("rejects checks that do not add up, or that skip a school", () => {
+    const bad = clone();
+    bad.checks.yearly_totals.outside_source += 1;
+    expect(collectFinanceErrors(bad).some((e) => e.includes("do not add up"))).toBe(true);
+    const short = clone();
+    short.checks.by_school.pop();
+    expect(collectFinanceErrors(short).some((e) => e.includes("one row for each school"))).toBe(true);
+  });
+
+  it("rejects growth shown from one report only", () => {
+    const bad = clone();
+    bad.growth_two_ways = bad.growth_two_ways.filter((g) => g.report === "federal");
+    expect(collectFinanceErrors(bad).some((e) => e.includes("ncaa report"))).toBe(true);
   });
 
   it("rejects a jump that has no rating for how it links to NIL", () => {

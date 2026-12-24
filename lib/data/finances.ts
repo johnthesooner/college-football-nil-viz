@@ -3,6 +3,8 @@
 import type {
   Caveat,
   CostJump,
+  DataChecks,
+  GrowthComparison,
   JumpTest,
   OUSport,
   RealDataMeta,
@@ -115,6 +117,38 @@ export function getOUSources(): SourceRef[] {
   return file.ou_sources;
 }
 
-export function getUnpaidIndex(): SpendingIndexPoint[] {
-  return file.unpaid_index;
+/** Spending on Oklahoma's unpaid teams. Track can be left out, because its first year was unusually high. */
+export function getUnpaidIndex(withoutTrack = false): SpendingIndexPoint[] {
+  return file.unpaid_index.map((p) => ({
+    year: p.year,
+    ou: withoutTrack ? p.ou_without_track : p.ou,
+    sec_median: withoutTrack ? p.sec_median_without_track : p.sec_median,
+    prices: p.prices,
+  }));
+}
+
+export function getGrowthTwoWays(): GrowthComparison[] {
+  return file.growth_two_ways;
+}
+
+export interface CheckSummary extends DataChecks {
+  sport_totals: number;
+  sport_totals_second_source: number;
+  /** Schools with sport totals that rest on a single source. */
+  single_source: { school: string; count: number }[];
+}
+
+export function getChecks(): CheckSummary {
+  const by = file.checks.by_school;
+  const sum = (pick: (s: DataChecks["by_school"][number]) => number | null) =>
+    by.reduce((total, s) => total + (pick(s) ?? 0), 0);
+  return {
+    ...file.checks,
+    sport_totals: sum((s) => s.sport_totals),
+    sport_totals_second_source: sum((s) => s.sport_totals_second_source),
+    single_source: by
+      .map((s) => ({ school: s.school, count: (s.sport_totals ?? 0) - (s.sport_totals_second_source ?? 0) }))
+      .filter((s) => s.count > 0)
+      .sort((a, b) => b.count - a.count),
+  };
 }

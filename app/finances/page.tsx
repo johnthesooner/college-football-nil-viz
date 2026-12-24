@@ -10,9 +10,11 @@ import { ChartFrame } from "@/components/charts/ChartFrame";
 import { CostJumpChart, SpendingIndexChart } from "@/components/charts/FinanceCharts";
 import {
   getCaveats,
+  getChecks,
   getCostJumps,
   getFinancesMeta,
   getFinanceSummary,
+  getGrowthTwoWays,
   getJumpTest,
   getOUSources,
   getOUSports,
@@ -51,7 +53,11 @@ export default function FinancesPage() {
   const test = getJumpTest();
   const sports = getOUSports();
   const index = getUnpaidIndex();
+  const noTrack = getUnpaidIndex(true);
   const last = index[index.length - 1];
+  const lastNoTrack = noTrack[noTrack.length - 1];
+  const checks = getChecks();
+  const yearly = checks.yearly_totals;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
@@ -69,7 +75,11 @@ export default function FinancesPage() {
           <p className="text-sm leading-relaxed text-text-secondary">
             <span className="font-semibold text-success">Real data, unlike the rest of this app.</span>{" "}
             The figures come from schools’ NCAA financial reports and federal data, checked on{" "}
-            {longDate(meta.last_updated)}. Read the{" "}
+            {longDate(meta.last_updated)}. Read{" "}
+            <a href="#checks" className="font-medium text-accent underline-offset-2 hover:underline">
+              what we could confirm
+            </a>{" "}
+            and the{" "}
             <a href="#limits" className="font-medium text-accent underline-offset-2 hover:underline">
               limits
             </a>{" "}
@@ -221,34 +231,51 @@ export default function FinancesPage() {
 
           <Card
             title="Budgets for Oklahoma's 15 other teams grew more slowly than at SEC peers"
-            subtitle="Spending on teams that get no shared revenue; 2018-19 = 100. Nearly all of the gap opened before Oklahoma paid any athletes. The school has not explained it."
+            subtitle="Spending on teams that get no shared revenue; 2018-19 = 100. The gap opened before Oklahoma paid any athletes. Its size is uncertain."
           >
-            <ChartFrame label="the spending index" height={300}>
-              <SpendingIndexChart data={index} />
-            </ChartFrame>
-            <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-              By {last.year}, Oklahoma’s spending was up {Math.round(last.ou - 100)}%, about the same as prices.
-              The SEC median was up {Math.round(last.sec_median - 100)}%. We added this comparison after seeing the
-              data, so treat it as a lead, not a test.
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div>
+                <h3 className="mb-2 text-sm font-semibold text-text-primary">All 15 teams</h3>
+                <ChartFrame label="the spending index" height={260}>
+                  <SpendingIndexChart data={index} height={260} />
+                </ChartFrame>
+              </div>
+              <div>
+                <h3 className="mb-2 text-sm font-semibold text-text-primary">Without track and cross country</h3>
+                <ChartFrame label="the spending index without track" height={260}>
+                  <SpendingIndexChart data={noTrack} height={260} />
+                </ChartFrame>
+              </div>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-text-secondary">
+              By {last.year}, spending was up {Math.round(last.ou - 100)}% at Oklahoma and{" "}
+              {Math.round(last.sec_median - 100)}% at the median SEC school. More than half of that gap comes from
+              track, where Oklahoma’s costs were unusually high in the first year. Without track, it is{" "}
+              {Math.round(lastNoTrack.ou - 100)}% against {Math.round(lastNoTrack.sec_median - 100)}%. We added this
+              comparison after seeing the data, so treat it as a lead, not a test.
             </p>
             <details className="mt-3 text-sm text-text-secondary">
               <summary className="cursor-pointer font-medium text-accent">Show the numbers</summary>
               <div className="mt-2 overflow-x-auto">
-                <table className="w-full min-w-[28rem] text-left text-sm">
+                <table className="w-full min-w-[40rem] text-left text-sm">
                   <thead>
                     <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
                       <th scope="col" className="py-2 pr-4 font-medium">Year</th>
                       <th scope="col" className="py-2 pr-4 text-right font-medium">Oklahoma</th>
                       <th scope="col" className="py-2 pr-4 text-right font-medium">SEC median</th>
+                      <th scope="col" className="py-2 pr-4 text-right font-medium">Oklahoma, without track</th>
+                      <th scope="col" className="py-2 pr-4 text-right font-medium">SEC median, without track</th>
                       <th scope="col" className="py-2 text-right font-medium">Prices</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {index.map((p) => (
+                    {index.map((p, i) => (
                       <tr key={p.year} className="border-b border-border/60 last:border-0">
                         <th scope="row" className="py-2 pr-4 font-medium text-text-primary">{p.year}</th>
                         <td className="py-2 pr-4 text-right tabular-nums">{p.ou.toFixed(1)}</td>
                         <td className="py-2 pr-4 text-right tabular-nums">{p.sec_median.toFixed(1)}</td>
+                        <td className="py-2 pr-4 text-right tabular-nums">{noTrack[i].ou.toFixed(1)}</td>
+                        <td className="py-2 pr-4 text-right tabular-nums">{noTrack[i].sec_median.toFixed(1)}</td>
                         <td className="py-2 text-right tabular-nums">{p.prices.toFixed(1)}</td>
                       </tr>
                     ))}
@@ -259,11 +286,44 @@ export default function FinancesPage() {
           </Card>
 
           <Card
-            title="Spending and national finish, by sport"
-            subtitle="Growth runs from 2018-19 to 2024-25. The score averages points for NCAA finish: 100 is a title, 0 is not qualifying. Before NIL means 2017-18, 2018-19 and 2020-21."
+            title="How much slower depends on which report you read"
+            subtitle="Schools report spending by sport twice, to the federal government and to the NCAA. Oklahoma’s two reports differ, and it has not said why. Growth from 2018-19 to 2024-25."
           >
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[56rem] text-left text-sm">
+              <table className="w-full min-w-[36rem] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
+                    <th scope="col" className="py-2 pr-4 font-medium">Teams</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">Report</th>
+                    <th scope="col" className="py-2 pr-4 text-right font-medium">Oklahoma</th>
+                    <th scope="col" className="py-2 pr-4 text-right font-medium">SEC median</th>
+                    <th scope="col" className="py-2 text-right font-medium">Other schools compared</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {getGrowthTwoWays().map((g) => (
+                    <tr key={`${g.group}-${g.report}`} className="border-b border-border/60 last:border-0">
+                      <th scope="row" className="py-2.5 pr-4 font-medium text-text-primary">{g.group}</th>
+                      <td className="py-2.5 pr-4 text-text-secondary">{g.report === "ncaa" ? "NCAA" : "Federal"}</td>
+                      <td className="py-2.5 pr-4 text-right tabular-nums text-text-primary">{pct(g.ou)}</td>
+                      <td className="py-2.5 pr-4 text-right tabular-nums text-text-secondary">{pct(g.sec_median)}</td>
+                      <td className="py-2.5 text-right tabular-nums text-text-secondary">{g.sec_schools_compared}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+              Oklahoma’s unpaid teams trail in both, so the direction is firm. The size is not.
+            </p>
+          </Card>
+
+          <Card
+            title="Spending and national finish, by sport"
+            subtitle="Growth runs from 2018-19 to 2024-25, in federal data unless a column says otherwise. The score averages points for NCAA finish: 100 is a title, 0 is not qualifying. Before NIL means 2017-18, 2018-19 and 2020-21."
+          >
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[62rem] text-left text-sm">
                 <thead>
                   <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
                     <th scope="col" className="py-2 pr-4 font-medium">Sport</th>
@@ -271,6 +331,7 @@ export default function FinancesPage() {
                     <th scope="col" className="py-2 pr-4 text-right font-medium">Spending, 2024-25</th>
                     <th scope="col" className="py-2 pr-4 text-right font-medium">Growth, Oklahoma</th>
                     <th scope="col" className="py-2 pr-4 text-right font-medium">Growth, SEC median</th>
+                    <th scope="col" className="py-2 pr-4 text-right font-medium">Growth, Oklahoma’s NCAA report</th>
                     <th scope="col" className="py-2 pr-4 text-right font-medium">Score, before NIL</th>
                     <th scope="col" className="py-2 pr-4 text-right font-medium">Score, 2021-25</th>
                     <th scope="col" className="py-2 text-right font-medium">Score, 2025-26</th>
@@ -288,6 +349,9 @@ export default function FinancesPage() {
                       <td className="py-2.5 pr-4 text-right tabular-nums text-text-secondary">
                         {s.sec_median_growth === null ? "n/a" : pct(s.sec_median_growth)}
                       </td>
+                      <td className="py-2.5 pr-4 text-right tabular-nums text-text-secondary">
+                        {s.ncaa_report_growth === null ? "not split" : pct(s.ncaa_report_growth)}
+                      </td>
                       <td className="py-2.5 pr-4 text-right tabular-nums text-text-secondary">{Math.round(s.score_before)}</td>
                       <td className="py-2.5 pr-4 text-right tabular-nums text-text-primary">{Math.round(s.score_2021_25)}</td>
                       <td className="py-2.5 text-right tabular-nums text-text-secondary">{Math.round(s.score_2025_26)}</td>
@@ -297,13 +361,72 @@ export default function FinancesPage() {
               </table>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-muted">
-              n/a: too few SEC schools have the sport. Results after 2021 do not show that NIL caused them.
+              n/a: too few SEC schools have the sport. Not split: the NCAA report counts both gymnastics teams together.
+              Where the two growth figures are far apart, treat both as uncertain. Results after 2021 do not show that NIL caused them.
             </p>
             <p className="mt-2">
               <Sources items={getOUSources()} inline />
             </p>
           </Card>
         </section>
+
+        <Card
+          title="What a second check confirmed"
+          subtitle={`${longDate(checks.checked_on)}. A match shows that we copied the reports correctly, not that schools reported correctly.`}
+          className="scroll-mt-20"
+          id="checks"
+        >
+          <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">
+            <li>
+              <span className="font-medium text-text-primary">Schools’ own reports.</span> We read them for{" "}
+              {checks.own_reports.schools} schools. {checks.own_reports.same.toLocaleString("en-US")} of{" "}
+              {checks.own_reports.figures.toLocaleString("en-US")} figures matched. We fixed the other, a golf total
+              that no finding uses.
+            </li>
+            <li>
+              <span className="font-medium text-text-primary">Yearly revenue and spending.</span> All{" "}
+              {yearly.latest_year_held} totals for fiscal 2025 match a school’s report or a figure in the press. For
+              fiscal 2019 to 2024, {yearly.outside_source - yearly.latest_year_outside_source} of{" "}
+              {yearly.held - yearly.latest_year_held} match a report, an audit or the press. Another{" "}
+              {yearly.two_databases} rest on two databases that agree, and {yearly.one_database} on one.
+            </li>
+            <li>
+              <span className="font-medium text-text-primary">Spending by sport, fiscal 2025.</span>{" "}
+              {checks.sport_totals_second_source} of {checks.sport_totals} totals have a second source,{" "}
+              {checks.sport_totals_in_groups} of them only as part of a larger sum. The rest are{" "}
+              {list(checks.single_source.map((s) => `${s.count} at ${s.school}`))}.
+            </li>
+          </ul>
+          <details className="mt-4 text-sm text-text-secondary">
+            <summary className="cursor-pointer font-medium text-accent">Show each school</summary>
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full min-w-[40rem] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
+                    <th scope="col" className="py-2 pr-4 font-medium">School</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">Own reports read</th>
+                    <th scope="col" className="py-2 pr-4 text-right font-medium">Yearly totals matched outside the databases</th>
+                    <th scope="col" className="py-2 text-right font-medium">Fiscal 2025 sport totals with a second source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {checks.by_school.map((c) => (
+                    <tr key={c.school} className="border-b border-border/60 last:border-0">
+                      <th scope="row" className="py-2 pr-4 font-medium text-text-primary">{c.school}</th>
+                      <td className="py-2 pr-4">{c.own_reports_read ?? "None"}</td>
+                      <td className="py-2 pr-4 text-right tabular-nums">
+                        {c.yearly_totals_outside} of {c.yearly_totals}
+                      </td>
+                      <td className="py-2 text-right tabular-nums">
+                        {c.sport_totals === null ? "None held" : `${c.sport_totals_second_source} of ${c.sport_totals}`}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </Card>
 
         <Card title="What these figures can't tell you" className="scroll-mt-20" id="limits">
           <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">

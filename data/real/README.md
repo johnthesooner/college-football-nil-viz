@@ -15,12 +15,14 @@
 | Section | Rows | What it holds |
 |---|---|---|
 | `_meta` | 1 | Date checked, license and credits |
-| `caveats` | 5 | The limits shown on the page. Validation fails without them |
+| `caveats` | 6 | The limits shown on the page. Validation fails without them |
 | `schools` | 15 | Each public SEC school's athlete-pay line for fiscal 2025, any general cost line that jumped, what documents say, and sources |
 | `jump_test` | 1 | A test set before the ten new schools were compared, and its result |
-| `ou_sports` | 14 | Spending and NCAA results for every Oklahoma team |
-| `ou_sources` | 4 | Sources for the Oklahoma tables |
-| `unpaid_index` | 7 | Spending on Oklahoma's 15 teams that get no shared revenue, against the SEC median and prices |
+| `ou_sports` | 14 | Spending and NCAA results for every Oklahoma team. Spending is federal; `ncaa_report_growth` is the growth in Oklahoma's NCAA report |
+| `ou_sources` | 6 | Sources for the Oklahoma tables |
+| `unpaid_index` | 7 | Spending on Oklahoma's 15 teams that get no shared revenue, against the SEC median and prices, with and without track |
+| `growth_two_ways` | 6 | The same growth in the federal and NCAA reports, which disagree for Oklahoma |
+| `checks` | 1 | What a second check on December 24, 2026 confirmed, in total and for each school |
 
 `nil_link` says how sure we are that a rise is athlete pay. It is `null` when no line jumped.
 

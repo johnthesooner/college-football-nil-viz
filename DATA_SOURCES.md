@@ -258,11 +258,11 @@ Checked December 24, 2026.
 | Source | Used for | Terms | Automated access | Credit |
 |---|---|---|---|---|
 | [Knight-Newhouse College Athletics Database](https://knightnewhousedata.org/) | Cost groups for all 15 schools, fiscal 2019 to 2025 | [Free for noncommercial use with credit](https://knightnewhousedata.org/privacy-policy-and-terms-of-use); commercial use needs permission | School pages are open. The raw file needs a free registration | Required |
-| [College Sports Finance](https://college-sports-finance.com/) | Line items for 13 of the 15 schools (not Auburn or Florida) | CC BY-NC 4.0 | Its robots.txt asks bots to stay out of `/tools/`, which holds the year-by-year pages. Read those by hand. The fiscal 2024 amounts for Oklahoma, Tennessee and Texas come from there | Required: Laubenstein, Greg. Varsity Ledger, LLC, 2026 |
+| [College Sports Finance](https://college-sports-finance.com/) | Line items and NCAA-report spending by sport for 13 of the 15 schools (not Auburn or Florida) | CC BY-NC 4.0 | Its robots.txt asks bots to stay out of `/tools/`, which holds the year-by-year pages. Read those by hand. The fiscal 2024 amounts for Oklahoma, Tennessee and Texas come from there. A press report and Tennessee's own filing match the first two. Texas's has no second source | Required: Laubenstein, Greg. Varsity Ledger, LLC, 2026 |
 | [Equity in Athletics](https://ope.ed.gov/athletics/) (U.S. Department of Education) | Spending by sport | Public data | Downloads allowed | Given |
 | [Directors' Cup standings](https://nacda.com/sports/2018/7/17/directorscup-nacda-directorscup-previous-standings-html.aspx) (NACDA) | National finish by sport | Published standings; facts cited | PDF files | Given |
 | [Consumer Price Index](https://www.bls.gov/cpi/) (U.S. Bureau of Labor Statistics) | Price comparison | Public data | Public API | Given |
-| Schools' own filings and press reports | What each school says about the rise | Facts paraphrased and linked, never copied | Read one at a time | A link on every row |
+| Schools' own filings and press reports | What each school says about the rise, and the second check of the figures | Facts paraphrased and linked, never copied | Read one at a time. Florida, Georgia, Ole Miss and Tennessee ask bots to stay out of the `/documents/` folders that hold their filings, so read those by hand | A link on every row |
 
 ### Before adding another source
 
