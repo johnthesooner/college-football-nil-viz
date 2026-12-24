@@ -26,6 +26,7 @@ const PAGES = [
   { name: "timeline", path: "/timeline", wait: "svg.recharts-surface" },
   { name: "flow", path: "/flow", wait: 'svg[aria-label*="Sankey"]' },
   { name: "nil", path: "/nil", wait: "table tbody tr" },
+  { name: "finances", path: "/finances", wait: ".recharts-bar-rectangle" },
   { name: "players", path: "/players", wait: "table tbody tr" },
   { name: "methodology", path: "/methodology", wait: "table" },
 ];
@@ -51,6 +52,7 @@ async function main() {
       if (p.wait) {
         await page.waitForSelector(p.wait, { timeout: 15000 }).catch(() => {});
       }
+      await page.addStyleTag({ content: "nextjs-portal { display: none }" }); // dev-tools badge
       await sleep(700); // let chart animations settle
       const out = join(OUT_DIR, `${p.name}.png`);
       await page.screenshot({ path: out, fullPage: true });

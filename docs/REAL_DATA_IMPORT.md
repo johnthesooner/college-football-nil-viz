@@ -1,7 +1,9 @@
 # Importing Real Data
 
-This app ships with **illustrative sample data**. By design, swapping the JSON
-files under `data/seed/` is the only change required to load real data — the UI,
+This app's transfer and deal pages ship with **illustrative sample data**. (The SEC
+Finances page is separate. It already uses real data from `data/real/`.) By design,
+swapping the JSON files under `data/seed/` is the only change required to load real
+transfers and deals — the UI,
 charts, and aggregations read whatever is in those files. This guide walks
 through doing that safely.
 
@@ -146,6 +148,9 @@ the dataset is still illustrative.
 - **Confidence & provenance:** the rules in step 3, plus valid http(s) `source_url`s,
   `unknown ⇔ null amount`, non-negative amounts, ≤ 5 `confirmed` deals, and
   non-empty `notes`.
+
+- **Real finance data:** `lib/data/validateFinances.ts` requires all 15 schools, a
+  source on each, credits and caveats, and a rating for every cost jump's link to NIL.
 
 If your real dataset has a different shape (e.g. far more rows, or a different
 era range), adjust the thresholds in `lib/data/validate.ts` and update the

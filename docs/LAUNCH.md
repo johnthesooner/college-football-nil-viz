@@ -5,6 +5,10 @@ Ready-to-post copy for sharing the app, ranked by fit (per
 <https://github.com/johnthesooner/college-football-nil-viz> — replace `LIVE_URL`
 once the Vercel demo is deployed.
 
+> **Update, December 24, 2026:** `/finances` now uses real SEC finance data. The
+> posts below were written before it existed. Its data is for noncommercial use only,
+> with credit. The guardrail still applies to every other page.
+>
 > **Honesty guardrail — read first.** The app currently runs on **illustrative
 > sample data**. That's fine for engineering/design/portfolio channels (Show HN,
 > dev.to, LinkedIn), but **r/dataisbeautiful and r/CFB audiences expect real

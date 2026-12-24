@@ -5,8 +5,12 @@ provenance-tracked data. It lists the exact fields each seed file needs,
 recommended sources, the confidence rules each record must obey, and — just as
 importantly — **what cannot be verified**.
 
-> The shipped dataset is illustrative sample data (`_meta.is_sample_data: true`
-> in every file). Nothing below has been ingested yet; this is the blueprint.
+> The four seed files are illustrative sample data (`_meta.is_sample_data: true` in
+> each). None of the transfer or deal sources below has been ingested yet; this is
+> the blueprint.
+>
+> One real file ships beside them: `data/real/sec_finances.json`, added December 24,
+> 2026. Its sources and terms are under [Source concerns](#source-concerns--terms-fill-in-per-source-actually-used).
 
 ---
 
@@ -247,7 +251,22 @@ pricing before any ingestion decision.**
 
 ## Source concerns / terms (fill in per source actually used)
 
-Before ingesting from any source, record here:
+### In use: `data/real/sec_finances.json`
+
+Checked December 24, 2026.
+
+| Source | Used for | Terms | Automated access | Credit |
+|---|---|---|---|---|
+| [Knight-Newhouse College Athletics Database](https://knightnewhousedata.org/) | Cost groups for all 15 schools, fiscal 2019 to 2025 | [Free for noncommercial use with credit](https://knightnewhousedata.org/privacy-policy-and-terms-of-use); commercial use needs permission | School pages are open. The raw file needs a free registration | Required |
+| [College Sports Finance](https://college-sports-finance.com/) | Line items for 13 of the 15 schools (not Auburn or Florida) | CC BY-NC 4.0 | Its robots.txt asks bots to stay out of `/tools/`, which holds the year-by-year pages. Read those by hand. The fiscal 2024 amounts for Oklahoma, Tennessee and Texas come from there | Required: Laubenstein, Greg. Varsity Ledger, LLC, 2026 |
+| [Equity in Athletics](https://ope.ed.gov/athletics/) (U.S. Department of Education) | Spending by sport | Public data | Downloads allowed | Given |
+| [Directors' Cup standings](https://nacda.com/sports/2018/7/17/directorscup-nacda-directorscup-previous-standings-html.aspx) (NACDA) | National finish by sport | Published standings; facts cited | PDF files | Given |
+| [Consumer Price Index](https://www.bls.gov/cpi/) (U.S. Bureau of Labor Statistics) | Price comparison | Public data | Public API | Given |
+| Schools' own filings and press reports | What each school says about the rise | Facts paraphrased and linked, never copied | Read one at a time | A link on every row |
+
+### Before adding another source
+
+Record here:
 
 - **Source name & URL:**
 - **License / Terms of Service summary:** (does it permit reuse/redistribution?)
