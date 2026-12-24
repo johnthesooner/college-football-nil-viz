@@ -1,0 +1,681 @@
+{
+  "_meta": {
+    "is_sample_data": false,
+    "last_updated": "2026-12-24",
+    "disclaimer": "Real figures from schools' NCAA financial reports and federal data. A $0 on the athlete-pay line can mean nothing was paid or that the school left it blank. A jump in a cost line is not proof of athlete pay.",
+    "license": "Not covered by this repository's MIT license. Noncommercial use only, with credit to the sources below.",
+    "credits": [
+      {
+        "name": "Knight-Newhouse College Athletics Database",
+        "url": "https://knightnewhousedata.org/",
+        "terms": "Free for noncommercial use with credit"
+      },
+      {
+        "name": "College Sports Finance (Greg Laubenstein, Varsity Ledger, LLC, 2026)",
+        "url": "https://college-sports-finance.com/",
+        "terms": "CC BY-NC 4.0"
+      },
+      {
+        "name": "U.S. Department of Education, Equity in Athletics",
+        "url": "https://ope.ed.gov/athletics/",
+        "terms": "Public data"
+      },
+      {
+        "name": "NACDA, Directors' Cup standings",
+        "url": "https://nacda.com/sports/2018/7/17/directorscup-nacda-directorscup-previous-standings-html.aspx",
+        "terms": "Facts cited with credit"
+      },
+      {
+        "name": "U.S. Bureau of Labor Statistics, consumer prices",
+        "url": "https://www.bls.gov/cpi/",
+        "terms": "Public data"
+      }
+    ]
+  },
+  "caveats": [
+    {
+      "text": "A $0 does not mean a school reported wrongly. At most of these schools fiscal 2025 ended on June 30, 2025, one day before the House settlement let schools pay athletes directly. Texas and Texas A&M run to August 31, so their reports include two months when schools could. News reports disagree on when Auburn's year ends. Whether earlier payments through a donor group belonged on the line is unclear. A $0 can also mean the line was left blank.",
+      "sources": [
+        {
+          "name": "College Sports Commission",
+          "url": "https://www.collegesportscommission.org/about/the-house-settlement/"
+        },
+        {
+          "name": "KBTX on Texas A&M's year",
+          "url": "https://www.kbtx.com/2025/02/01/texas-am-athletics-made-227-million-net-revenue-during-fiscal-year-2024/?outputType=amp"
+        },
+        {
+          "name": "AL.com on Auburn's year",
+          "url": "https://sports.yahoo.com/articles/much-money-did-auburn-athletics-222336441.html"
+        },
+        {
+          "name": "NILnomics on Auburn's year",
+          "url": "https://www.nilnomics.com/p/the-economics-of-auburn-athletics"
+        },
+        {
+          "name": "Tennessee's filing, line 44",
+          "url": "https://utsports.com/documents/download/2026/1/15/FY25_NCAA_AUP.pdf"
+        },
+        {
+          "name": "South Carolina accountants' report, p. 14",
+          "url": "https://sc.edu/about/offices_and_divisions/controller/documents/usc_columbia_ncaa_aup_report_2025.pdf"
+        },
+        {
+          "name": "Knight-Newhouse FAQ",
+          "url": "https://knightnewhousedata.org/faq"
+        }
+      ]
+    },
+    {
+      "text": "A jump is not proof of athlete pay. New buildings, debt or fundraising can cause one too. Only a school's own records or statements can tie a line to athletes.",
+      "sources": []
+    },
+    {
+      "text": "Oklahoma has not said which line holds its $32 million. That it sits in overhead is our inference from its size and timing. Overhead also jumped in fiscal 2021 and 2022, before Oklahoma paid any athletes.",
+      "sources": [
+        {
+          "name": "OU Board of Regents, Sep 2025",
+          "url": "https://www.ou.edu/content/dam/regents/docs/2025/SeptemberAgendaFinal.pdf"
+        }
+      ]
+    },
+    {
+      "text": "NIL reached every school on the same day, so nothing here shows that NIL caused a budget change or a team's results.",
+      "sources": []
+    },
+    {
+      "text": "These are school and team totals. The page has no figures for individual athletes. Vanderbilt is private and is not covered.",
+      "sources": []
+    }
+  ],
+  "schools": [
+    {
+      "school": "Oklahoma",
+      "athlete_pay_line": 0,
+      "general_line": "Overhead and maintenance",
+      "general_line_fy2024": 46703315,
+      "general_line_fy2025": 80055871,
+      "nil_link": "estimated",
+      "known_nil_money": 32000000,
+      "known_nil_money_note": "Paid through 1Oklahoma, about January to June 2025. Preliminary and unaudited.",
+      "notes": "The Regents' September 2025 agenda lists $32M in payments to athletes through 1Oklahoma. No document names the line in the NCAA report.",
+      "sources": [
+        {
+          "name": "OU Board of Regents, Sep 2025",
+          "url": "https://www.ou.edu/content/dam/regents/docs/2025/SeptemberAgendaFinal.pdf"
+        },
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-oklahoma"
+        }
+      ]
+    },
+    {
+      "school": "Texas",
+      "athlete_pay_line": 3235078,
+      "general_line": "Fundraising and marketing",
+      "general_line_fy2024": 11470634,
+      "general_line_fy2025": 34962741,
+      "nil_link": "unknown",
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "The finance chief says direct payments began on July 1, 2025. The filing shows $3.2M for July and August. No explanation found for the rise in marketing costs.",
+      "sources": [
+        {
+          "name": "Austin American-Statesman, Jan 2026",
+          "url": "https://sports.yahoo.com/articles/texas-longhorns-why-revenue-sharing-153551016.html"
+        },
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-texas-austin"
+        }
+      ]
+    },
+    {
+      "school": "Tennessee",
+      "athlete_pay_line": 0,
+      "general_line": "Fundraising and marketing",
+      "general_line_fy2024": 6029437,
+      "general_line_fy2025": 44814400,
+      "nil_link": "unknown",
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "None of the $44.8M is tied to a team. A trade newsletter says the school has not explained the rise. Press accounts disagree on whether the year includes revenue-sharing costs.",
+      "sources": [
+        {
+          "name": "Tennessee's own filing, Jan 2026",
+          "url": "https://utsports.com/documents/download/2026/1/15/FY25_NCAA_AUP.pdf"
+        },
+        {
+          "name": "Knoxville News Sentinel, Jan 2026",
+          "url": "https://sports.yahoo.com/articles/tennessee-athletics-tops-300-million-220908438.html"
+        },
+        {
+          "name": "247Sports, Jan 2026",
+          "url": "https://247sports.com/college/tennessee/article/tennessee-vols-athletic-department-revenue-expenses-2024-25-fiscal-year-ncaa-report-271229923/"
+        },
+        {
+          "name": "NIL Wire, Apr 2026",
+          "url": "https://www.nil-wire.com/p/what-tennessee-and-troy-reveal-about-women-s-sports-marketing"
+        },
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-tennessee"
+        }
+      ]
+    },
+    {
+      "school": "Arkansas",
+      "athlete_pay_line": 0,
+      "general_line": null,
+      "general_line_fy2024": null,
+      "general_line_fy2025": null,
+      "nil_link": null,
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "No jump, and we found no document that mentions athlete pay.",
+      "sources": [
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-arkansas"
+        }
+      ]
+    },
+    {
+      "school": "LSU",
+      "athlete_pay_line": 0,
+      "general_line": null,
+      "general_line_fy2024": null,
+      "general_line_fy2025": null,
+      "nil_link": null,
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "No jump, and we found no document that mentions athlete pay.",
+      "sources": [
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/louisiana-state-university"
+        }
+      ]
+    },
+    {
+      "school": "Alabama",
+      "athlete_pay_line": 0,
+      "general_line": null,
+      "general_line_fy2024": null,
+      "general_line_fy2025": null,
+      "nil_link": null,
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "No jump, and we found no document that mentions athlete pay.",
+      "sources": [
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-alabama"
+        }
+      ]
+    },
+    {
+      "school": "Auburn",
+      "athlete_pay_line": 0,
+      "general_line": null,
+      "general_line_fy2024": null,
+      "general_line_fy2025": null,
+      "nil_link": null,
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "No jump, and we found no document that mentions athlete pay. College Sports Finance does not cover this school.",
+      "sources": [
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/auburn-university"
+        }
+      ]
+    },
+    {
+      "school": "Florida",
+      "athlete_pay_line": 0,
+      "general_line": null,
+      "general_line_fy2024": null,
+      "general_line_fy2025": null,
+      "nil_link": null,
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "No jump, and we found no document that mentions athlete pay. College Sports Finance does not cover this school.",
+      "sources": [
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-florida"
+        }
+      ]
+    },
+    {
+      "school": "Georgia",
+      "athlete_pay_line": 0,
+      "general_line": "Fundraising and marketing",
+      "general_line_fy2024": 3914678,
+      "general_line_fy2025": 42837821,
+      "nil_link": "unknown",
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "The school's own filings show the rise. $42.6M of the $42.8M is not tied to a team. Press blames the year's loss partly on NIL spending, without naming the line.",
+      "sources": [
+        {
+          "name": "Georgia's own filings, Jan 2026",
+          "url": "https://georgiadogs.com/sports/2019/12/2/financial-information"
+        },
+        {
+          "name": "DawgNation, Apr 2026",
+          "url": "https://www.dawgnation.com/football/on-the-beat/georgia-powering-through-donor-fatigue-raises-300-million-plus-nil-era/ZWRSGSNGMBH6JG3Y7IOLSOOVL4/"
+        },
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-georgia"
+        }
+      ]
+    },
+    {
+      "school": "Kentucky",
+      "athlete_pay_line": 0,
+      "general_line": null,
+      "general_line_fy2024": null,
+      "general_line_fy2025": null,
+      "nil_link": null,
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "The accountants' report and board papers were read. No jump and no mention of NIL as a cause.",
+      "sources": [
+        {
+          "name": "Kentucky accountants' report, Feb 2026",
+          "url": "https://www.uky.edu/trustees/sites/www.uky.edu.trustees/files/2025%20-%20University%20of%20Kentucky%20NCAA%20.pdf"
+        },
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-kentucky"
+        }
+      ]
+    },
+    {
+      "school": "Mississippi State",
+      "athlete_pay_line": 0,
+      "general_line": "Fundraising and marketing",
+      "general_line_fy2024": 6700000,
+      "general_line_fy2025": 31600000,
+      "nil_link": "reported",
+      "known_nil_money": 24900000,
+      "known_nil_money_note": "The rise in the cost line the school says funded NIL. Not a payment total.",
+      "notes": "The school said the rise went to fund NIL before the House settlement, and called that common in the SEC and Big Ten. It also said the athlete-pay line is $0 because revenue sharing began after its fiscal year ended. Both amounts are rounded, as the school gave them.",
+      "sources": [
+        {
+          "name": "Clarion Ledger, Feb 2026",
+          "url": "https://sports.yahoo.com/articles/mississippi-state-athletics-made-profit-110411404.html"
+        },
+        {
+          "name": "Mississippi State Athletics, Feb 2026",
+          "url": "https://hailstate.com/news/2026/2/6/athletics-maroon-friday-update-feb-6"
+        },
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/mississippi-state-university"
+        }
+      ]
+    },
+    {
+      "school": "Missouri",
+      "athlete_pay_line": 0,
+      "general_line": "Fundraising and marketing",
+      "general_line_fy2024": 12917355,
+      "general_line_fy2025": 34641877,
+      "nil_link": "reported",
+      "known_nil_money": 31711750,
+      "known_nil_money_note": "Invoices from the school's collective, July 2024 to June 2025.",
+      "notes": "Invoices released under records law show the department paid its collective $31.7M in FY2025. The athletic director said much of the rise in this line had to do with NIL.",
+      "sources": [
+        {
+          "name": "On3, Jun 2025",
+          "url": "https://www.on3.com/nil/news/missouri-spent-31-7-million-nil-last-year-every-true-tiger/"
+        },
+        {
+          "name": "FootballScoop, Jun 2025",
+          "url": "https://www.footballscoop.com/2025/06/19/missouri-31-million-nil-house-settlement"
+        },
+        {
+          "name": "Saturday Down South, Jun 2025",
+          "url": "https://www.saturdaydownsouth.com/news/college-football/mizzou-reportedly-spent-more-than-31-million-on-nil-in-last-year/"
+        },
+        {
+          "name": "Columbia Daily Tribune, Jan 2026",
+          "url": "https://sports.yahoo.com/articles/missouri-athletics-reports-9-1m-220901007.html"
+        },
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-missouri-columbia"
+        }
+      ]
+    },
+    {
+      "school": "Ole Miss",
+      "athlete_pay_line": 0,
+      "general_line": "Fundraising and marketing",
+      "general_line_fy2024": 4729286,
+      "general_line_fy2025": 17951333,
+      "nil_link": "unknown",
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "The school's own filings show the rise. The athletic director declined to comment.",
+      "sources": [
+        {
+          "name": "Ole Miss's own filing, Jan 2026",
+          "url": "https://olemisssports.com/documents/download/2026/1/15/NCAAReport_FY25.pdf"
+        },
+        {
+          "name": "Clarion Ledger, Feb 2026",
+          "url": "https://sports.yahoo.com/articles/ole-miss-athletics-lost-5m-110201292.html"
+        },
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-mississippi"
+        }
+      ]
+    },
+    {
+      "school": "South Carolina",
+      "athlete_pay_line": 0,
+      "general_line": null,
+      "general_line_fy2024": null,
+      "general_line_fy2025": null,
+      "nil_link": null,
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "The accountants' report says the booster club gave $7.5M instead of a budgeted $18.6M, because it moved money to NIL. So the money stayed outside the department's books.",
+      "sources": [
+        {
+          "name": "South Carolina accountants' report, Oct 2025",
+          "url": "https://sc.edu/about/offices_and_divisions/controller/documents/usc_columbia_ncaa_aup_report_2025.pdf"
+        },
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/university-south-carolina"
+        }
+      ]
+    },
+    {
+      "school": "Texas A&M",
+      "athlete_pay_line": 0,
+      "general_line": null,
+      "general_line_fy2024": null,
+      "general_line_fy2025": null,
+      "nil_link": null,
+      "known_nil_money": null,
+      "known_nil_money_note": null,
+      "notes": "Athletes received $50.5M in 2024-25, by the school's own count. The athlete-pay line shows $0, although the year runs to August 31, 2025, two months after schools could pay athletes directly. Its facilities and debt costs rose by 4.99% of spending, just under the cutoff for a jump. Who paid is unknown.",
+      "sources": [
+        {
+          "name": "KBTX, Jul 2025",
+          "url": "https://www.kbtx.com/2025/07/21/texas-am-athletes-more-than-doubled-total-nil-compensation-last-academic-year/?outputType=amp"
+        },
+        {
+          "name": "KBTX, Jan 2025",
+          "url": "https://www.kbtx.com/2025/02/01/texas-am-athletics-made-227-million-net-revenue-during-fiscal-year-2024/?outputType=amp"
+        },
+        {
+          "name": "Knight-Newhouse",
+          "url": "https://knightnewhousedata.org/fbs/sec/texas-m-university"
+        }
+      ]
+    }
+  ],
+  "jump_test": {
+    "schools_tested": 10,
+    "cutoff": 0.05,
+    "ratio_needed": 2,
+    "years": [
+      {
+        "year": "FY2020",
+        "jumps": 1
+      },
+      {
+        "year": "FY2021",
+        "jumps": 1
+      },
+      {
+        "year": "FY2022",
+        "jumps": 5
+      },
+      {
+        "year": "FY2023",
+        "jumps": 1
+      },
+      {
+        "year": "FY2024",
+        "jumps": 4
+      },
+      {
+        "year": "FY2025",
+        "jumps": 4
+      }
+    ],
+    "near_miss": {
+      "school": "Texas A&M",
+      "rise": 0.04992
+    }
+  },
+  "ou_sports": [
+    {
+      "sport": "Football",
+      "shares_revenue": true,
+      "spending_2018_19": 43453315,
+      "spending_2024_25": 71184826,
+      "sec_median_growth": 0.4408,
+      "sec_schools_compared": 14,
+      "score_before": 79.5,
+      "score_2021_25": 44.4,
+      "score_2025_26": 67.5
+    },
+    {
+      "sport": "Men's basketball",
+      "shares_revenue": true,
+      "spending_2018_19": 10072404,
+      "spending_2024_25": 14250771,
+      "sec_median_growth": 0.5415,
+      "sec_schools_compared": 14,
+      "score_before": 41.7,
+      "score_2021_25": 6.2,
+      "score_2025_26": 0.0
+    },
+    {
+      "sport": "Women's basketball",
+      "shares_revenue": true,
+      "spending_2018_19": 6403803,
+      "spending_2024_25": 8756319,
+      "sec_median_growth": 0.3707,
+      "sec_schools_compared": 14,
+      "score_before": 8.3,
+      "score_2021_25": 53.5,
+      "score_2025_26": 64.0
+    },
+    {
+      "sport": "Baseball",
+      "shares_revenue": true,
+      "spending_2018_19": 3597230,
+      "spending_2024_25": 6805968,
+      "sec_median_growth": 0.6892,
+      "sec_schools_compared": 14,
+      "score_before": 16.7,
+      "score_2021_25": 56.9,
+      "score_2025_26": 100.0
+    },
+    {
+      "sport": "Softball",
+      "shares_revenue": true,
+      "spending_2018_19": 4322219,
+      "spending_2024_25": 8155740,
+      "sec_median_growth": 0.4997,
+      "sec_schools_compared": 14,
+      "score_before": 91.0,
+      "score_2021_25": 95.8,
+      "score_2025_26": 64.0
+    },
+    {
+      "sport": "Women's gymnastics",
+      "shares_revenue": true,
+      "spending_2018_19": 2971978,
+      "spending_2024_25": 4962096,
+      "sec_median_growth": 0.332,
+      "sec_schools_compared": 8,
+      "score_before": 93.3,
+      "score_2021_25": 93.6,
+      "score_2025_26": 100.0
+    },
+    {
+      "sport": "Men's gymnastics",
+      "shares_revenue": false,
+      "spending_2018_19": 1833079,
+      "spending_2024_25": 2186530,
+      "sec_median_growth": null,
+      "sec_schools_compared": 0,
+      "score_before": 93.3,
+      "score_2021_25": 83.8,
+      "score_2025_26": 90.0
+    },
+    {
+      "sport": "Golf (2 teams)",
+      "shares_revenue": false,
+      "spending_2018_19": 2616772,
+      "spending_2024_25": 3818953,
+      "sec_median_growth": 0.4535,
+      "sec_schools_compared": 14,
+      "score_before": 63.4,
+      "score_2021_25": 46.7,
+      "score_2025_26": 44.8
+    },
+    {
+      "sport": "Tennis (2 teams)",
+      "shares_revenue": false,
+      "spending_2018_19": 2277510,
+      "spending_2024_25": 3828003,
+      "sec_median_growth": 0.3459,
+      "sec_schools_compared": 13,
+      "score_before": 39.8,
+      "score_2021_25": 56.8,
+      "score_2025_26": 64.0
+    },
+    {
+      "sport": "Track and cross country (6 teams)",
+      "shares_revenue": false,
+      "spending_2018_19": 7341932,
+      "spending_2024_25": 7283815,
+      "sec_median_growth": 0.4233,
+      "sec_schools_compared": 14,
+      "score_before": 14.4,
+      "score_2021_25": 34.2,
+      "score_2025_26": 30.6
+    },
+    {
+      "sport": "Wrestling",
+      "shares_revenue": false,
+      "spending_2018_19": 2030820,
+      "spending_2024_25": 2419529,
+      "sec_median_growth": null,
+      "sec_schools_compared": 1,
+      "score_before": 38.2,
+      "score_2021_25": 41.1,
+      "score_2025_26": 44.0
+    },
+    {
+      "sport": "Soccer",
+      "shares_revenue": false,
+      "spending_2018_19": 2011128,
+      "spending_2024_25": 3152445,
+      "sec_median_growth": 0.4064,
+      "sec_schools_compared": 14,
+      "score_before": 0.0,
+      "score_2021_25": 0.0,
+      "score_2025_26": 0.0
+    },
+    {
+      "sport": "Volleyball",
+      "shares_revenue": false,
+      "spending_2018_19": 2171488,
+      "spending_2024_25": 2672376,
+      "sec_median_growth": 0.3852,
+      "sec_schools_compared": 14,
+      "score_before": 0.0,
+      "score_2021_25": 12.5,
+      "score_2025_26": 0.0
+    },
+    {
+      "sport": "Rowing",
+      "shares_revenue": false,
+      "spending_2018_19": 3360898,
+      "spending_2024_25": 4285510,
+      "sec_median_growth": 0.4838,
+      "sec_schools_compared": 3,
+      "score_before": 0.0,
+      "score_2021_25": 0.0,
+      "score_2025_26": 0.0
+    }
+  ],
+  "ou_sources": [
+    {
+      "name": "Spending: Equity in Athletics",
+      "url": "https://ope.ed.gov/athletics/"
+    },
+    {
+      "name": "Finishes: Directors' Cup standings",
+      "url": "https://nacda.com/sports/2018/7/17/directorscup-nacda-directorscup-previous-standings-html.aspx"
+    },
+    {
+      "name": "Prices: Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/cpi/"
+    },
+    {
+      "name": "Six paid sports: A to Z Sports, Jun 2025",
+      "url": "https://www.yardbarker.com/general_sports/articles/oklahoma_athletic_director_reveals_how_the_sooners_will_handle_revenue_sharing_era_of_college_athletics_following_house_settlement/s1_17313_42332003"
+    }
+  ],
+  "unpaid_index": [
+    {
+      "year": "2018-19",
+      "ou": 100.0,
+      "sec_median": 100.0,
+      "prices": 100.0
+    },
+    {
+      "year": "2019-20",
+      "ou": 88.586,
+      "sec_median": 92.626,
+      "prices": 101.564
+    },
+    {
+      "year": "2020-21",
+      "ou": 84.444,
+      "sec_median": 87.608,
+      "prices": 103.902
+    },
+    {
+      "year": "2021-22",
+      "ou": 105.58,
+      "sec_median": 109.3,
+      "prices": 111.354
+    },
+    {
+      "year": "2022-23",
+      "ou": 112.357,
+      "sec_median": 124.158,
+      "prices": 118.327
+    },
+    {
+      "year": "2023-24",
+      "ou": 117.712,
+      "sec_median": 133.613,
+      "prices": 122.23
+    },
+    {
+      "year": "2024-25",
+      "ou": 125.392,
+      "sec_median": 142.462,
+      "prices": 125.452
+    }
+  ]
+}

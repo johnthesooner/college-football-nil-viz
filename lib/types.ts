@@ -130,3 +130,91 @@ export interface ConferenceFlowBalance {
   outbound: number;
   net: number;
 }
+
+// ---------------------------------------------------------------------------
+// Real data (data/real/). Kept apart from the sample seed files so the two can
+// never be mixed. Everything above this line describes SAMPLE data.
+// ---------------------------------------------------------------------------
+
+export interface SourceRef {
+  name: string;
+  url: string;
+}
+
+export interface RealDataMeta {
+  is_sample_data: false;
+  last_updated: string;
+  disclaimer: string;
+  /** Terms for the data, which differ from the repository's MIT license. */
+  license: string;
+  credits: (SourceRef & { terms: string })[];
+}
+
+/** One public SEC school's NCAA financial report for fiscal 2025. */
+export interface SchoolFinance {
+  school: string;
+  athlete_pay_line: number; // USD; $0 can also mean the line was left blank
+  general_line: string | null; // the general cost line that jumped, if any
+  general_line_fy2024: number | null;
+  general_line_fy2025: number | null;
+  /** How sure we are that the rise is athlete pay. Null when no line jumped. */
+  nil_link: ConfidenceLevel | null;
+  known_nil_money: number | null; // documented money for athletes' NIL, off the pay line
+  known_nil_money_note: string | null;
+  notes: string;
+  sources: SourceRef[];
+}
+
+/** A test fixed before the new schools were compared. */
+export interface JumpTest {
+  schools_tested: number;
+  cutoff: number; // rise as a share of the prior year's total spending
+  ratio_needed: number;
+  years: { year: string; jumps: number }[];
+  near_miss: { school: string; rise: number };
+}
+
+/** One Oklahoma sport: spending and NCAA results. */
+export interface OUSport {
+  sport: string;
+  shares_revenue: boolean;
+  spending_2018_19: number;
+  spending_2024_25: number;
+  sec_median_growth: number | null; // null when too few SEC schools have the sport
+  sec_schools_compared: number;
+  score_before: number; // Directors' Cup points: 100 = title, 0 = did not qualify
+  score_2021_25: number;
+  score_2025_26: number;
+}
+
+/** Spending index, 2018-19 = 100. */
+export interface SpendingIndexPoint {
+  year: string;
+  ou: number;
+  sec_median: number;
+  prices: number;
+}
+
+/** A limit on what the figures can show. Travels with the data. */
+export interface Caveat {
+  text: string;
+  sources: SourceRef[];
+}
+
+export interface SecFinancesFile {
+  _meta: RealDataMeta;
+  caveats: Caveat[];
+  schools: SchoolFinance[];
+  jump_test: JumpTest;
+  ou_sports: OUSport[];
+  ou_sources: SourceRef[];
+  unpaid_index: SpendingIndexPoint[];
+}
+
+/** A cost line that jumped, ready for the chart. */
+export interface CostJump {
+  school: string;
+  line: string;
+  rise: number;
+  nil_link: ConfidenceLevel;
+}

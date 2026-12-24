@@ -1,0 +1,126 @@
+import { describe, it, expect } from "vitest";
+import {
+  getCostJumps,
+  getFinancesFile,
+  getFinanceSummary,
+  getJumpTest,
+  getOUSports,
+  getRise,
+  getSchoolFinances,
+  getSportGrowth,
+  getUnpaidIndex,
+} from "@/lib/data/finances";
+import { collectFinanceErrors } from "@/lib/data/validateFinances";
+import type { SecFinancesFile } from "@/lib/types";
+
+const clone = (): SecFinancesFile => structuredClone(getFinancesFile());
+
+describe("school finances: the findings match the study", () => {
+  it("only Texas used the athlete-pay line", () => {
+    const s = getFinanceSummary();
+    expect(s.schools).toBe(15);
+    expect(s.on_pay_line).toEqual(["Texas"]);
+    expect(s.pay_line_total).toBe(3_235_078);
+  });
+
+  it("a general cost line jumped at seven schools, and two explain it", () => {
+    const s = getFinanceSummary();
+    expect(s.jumped).toBe(7);
+    expect([...s.explained].sort()).toEqual(["Mississippi State", "Missouri"]);
+  });
+
+  it("adds the documented money that is off the pay line", () => {
+    const s = getFinanceSummary();
+    expect(s.off_pay_line).toBe(88_611_750);
+    expect([...s.off_pay_line_schools].sort()).toEqual(["Mississippi State", "Missouri", "Oklahoma"]);
+  });
+
+  it("Oklahoma's link is our inference, so it never counts as explained", () => {
+    expect(getSchoolFinances().find((s) => s.school === "Oklahoma")!.nil_link).toBe("estimated");
+    expect(getFinanceSummary().explained).not.toContain("Oklahoma");
+  });
+
+  it("the jump is in fundraising and marketing everywhere but Oklahoma, as the page says", () => {
+    const other = getCostJumps().filter((j) => j.line !== "Fundraising and marketing");
+    expect(other.map((j) => [j.school, j.line])).toEqual([["Oklahoma", "Overhead and maintenance"]]);
+  });
+
+  it("sorts jumps from largest to smallest", () => {
+    const rises = getCostJumps().map((j) => j.rise);
+    expect(rises).toEqual([...rises].sort((a, b) => b - a));
+    expect(getSchoolFinances().slice(7).every((s) => getRise(s) === null)).toBe(true);
+  });
+});
+
+describe("the test set in advance", () => {
+  it("failed: 1.6 times as common, not 2", () => {
+    const t = getJumpTest();
+    expect(t.ratio).toBeCloseTo(1.6, 5);
+    expect(t.passed).toBe(false);
+  });
+
+  it("was close enough that one school would flip it", () => {
+    const t = getJumpTest();
+    expect(t.near_miss.rise).toBeLessThan(t.cutoff);
+    expect(t.passes_with_near_miss).toBe(true);
+  });
+});
+
+describe("Oklahoma's sports", () => {
+  it("covers all 14 sport groups, six of them paid", () => {
+    expect(getOUSports()).toHaveLength(14);
+    expect(getOUSports().filter((s) => s.shares_revenue)).toHaveLength(6);
+  });
+
+  it("football spending grew 64% against an SEC median of 44%", () => {
+    const fb = getOUSports().find((s) => s.sport === "Football")!;
+    expect(Math.round(getSportGrowth(fb) * 100)).toBe(64);
+    expect(Math.round(fb.sec_median_growth! * 100)).toBe(44);
+  });
+
+  it("the unpaid-team index starts at 100 and ends behind the SEC median", () => {
+    const idx = getUnpaidIndex();
+    const last = idx[idx.length - 1];
+    expect(idx[0]).toMatchObject({ ou: 100, sec_median: 100, prices: 100 });
+    expect(last.ou).toBeLessThan(last.sec_median);
+  });
+});
+
+describe("validation of the real data", () => {
+  it("the committed file passes", () => {
+    expect(collectFinanceErrors(getFinancesFile())).toEqual([]);
+  });
+
+  it("rejects a file flagged as sample data", () => {
+    const bad = clone();
+    (bad._meta as { is_sample_data: boolean }).is_sample_data = true;
+    expect(collectFinanceErrors(bad).some((e) => e.includes("is_sample_data"))).toBe(true);
+  });
+
+  it("rejects missing credits, because the data's terms require them", () => {
+    const bad = clone();
+    bad._meta.credits = [];
+    expect(collectFinanceErrors(bad).some((e) => e.includes("credits"))).toBe(true);
+  });
+
+  it("rejects a file without its caveats", () => {
+    const bad = clone();
+    bad.caveats = [];
+    expect(collectFinanceErrors(bad).some((e) => e.includes("caveats"))).toBe(true);
+  });
+
+  it("rejects a school with no source or a bad link", () => {
+    const bad = clone();
+    bad.schools[0].sources = [];
+    bad.schools[1].sources = [{ name: "x", url: "javascript:alert(1)" }];
+    const errors = collectFinanceErrors(bad);
+    expect(errors.some((e) => e.includes("no source"))).toBe(true);
+    expect(errors.some((e) => e.includes("not http(s)"))).toBe(true);
+  });
+
+  it("rejects a jump that has no rating for how it links to NIL", () => {
+    const bad = clone();
+    bad.schools.find((s) => s.school === "Georgia")!.nil_link = null;
+    expect(collectFinanceErrors(bad).some((e) => e.includes("partly filled"))).toBe(true);
+  });
+});
