@@ -8,6 +8,7 @@ import {
   GitBranch,
   Table2,
   FileText,
+  Landmark,
   ArrowRight,
 } from "lucide-react";
 import { StatCard } from "@/components/ui/StatCard";
@@ -55,6 +56,7 @@ const PAGES = [
   { href: "/timeline", icon: LineChartIcon, title: "Transfer Timeline", body: "Total transfers per year with portal and NIL milestones, filterable by conference, school, position, and class." },
   { href: "/flow", icon: GitBranch, title: "Player Flow Map", body: "A Sankey diagram of where players moved — conference-to-conference or school-to-school, by season." },
   { href: "/nil", icon: DollarSign, title: "NIL Money View", body: "Reported NIL activity by position, school, and conference — every figure carries a confidence badge." },
+  { href: "/finances", icon: Landmark, title: "SEC Finances (real data)", body: "Where 15 public SEC schools recorded athlete pay, from their NCAA financial reports, plus spending and results for every Oklahoma team." },
   { href: "/players", icon: Table2, title: "Player Explorer", body: "Search and filter individual transfers; click any row for the full record and data notes." },
   { href: "/methodology", icon: FileText, title: "Methodology", body: "Confidence definitions, what we don't know, the full data dictionary, and how to load real data." },
 ];
@@ -80,8 +82,8 @@ export default function HomePage() {
         <p className="mt-4 text-lg leading-relaxed text-text-secondary">
           From a trickle of transfers to a high-mobility marketplace. Explore transfer volume since
           2005, where players moved, and reported NIL activity for the 2021–{latestSeason} NIL era —
-          with honest labeling of how confident we are in every number. The point of the project is
-          the <em>method</em> for showing data confidence, not the numbers themselves.
+          with honest labeling of how confident we are in every number. Most numbers here are samples
+          that show the <em>method</em> for labeling data confidence. The SEC Finances page uses real ones.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -101,10 +103,13 @@ export default function HomePage() {
 
       {/* Sample-data disclaimer — visible on the first screen, not just the footer */}
       <DataDisclaimer className="mb-10">
-        <span className="font-semibold text-warning">Illustrative sample data.</span> Player names are
-        fictional and every dollar figure is a placeholder — never a real reported amount. Headline
-        stats below (e.g. top destination conference) reflect the sample&apos;s built-in assumptions,
-        not a measured finding. See the{" "}
+        <span className="font-semibold text-warning">Illustrative sample data, except on one page.</span>{" "}
+        <Link href="/finances" className="font-medium text-accent underline-offset-2 hover:underline">
+          SEC Finances
+        </Link>{" "}
+        uses real figures. Everywhere else, player names are fictional and every dollar figure is a
+        placeholder — never a real reported amount. Headline stats below (e.g. top destination conference)
+        reflect the sample’s built-in assumptions, not a measured finding. See the{" "}
         <Link href="/methodology" className="font-medium text-accent underline-offset-2 hover:underline">
           Methodology
         </Link>{" "}
@@ -183,7 +188,7 @@ export default function HomePage() {
       {/* How to use */}
       <section>
         <h2 className="text-xl font-semibold text-text-primary">How to use this app</h2>
-        <p className="mt-1 text-sm text-muted">Five views, each answering a different question.</p>
+        <p className="mt-1 text-sm text-muted">Six views, each answering a different question.</p>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {PAGES.map((p) => (
             <Link

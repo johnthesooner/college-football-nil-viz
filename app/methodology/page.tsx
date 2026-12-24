@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Database, ShieldQuestion, BookOpen, Upload, ListTree } from "lucide-react";
 import type { ConfidenceLevel } from "@/lib/types";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -8,6 +9,7 @@ import { getConfidenceMix, getNILDeals } from "@/lib/data/nil";
 import { getPlayers } from "@/lib/data/players";
 import { getSeasonSummaries } from "@/lib/data/seasons";
 import { getSchools } from "@/lib/data/schools";
+import { getSchoolFinances } from "@/lib/data/finances";
 
 export const metadata: Metadata = {
   title: "Methodology & Data Quality — NIL & Transfer Portal",
@@ -82,6 +84,19 @@ const DICTIONARY: { entity: string; file: string; fields: FieldDoc[] }[] = [
       { name: "latitude / longitude", type: "number", desc: "Approximate campus coordinates." },
     ],
   },
+  {
+    entity: "SchoolFinance (real data)",
+    file: "data/real/sec_finances.json",
+    fields: [
+      { name: "school", type: "string", desc: "One of the 15 public SEC schools." },
+      { name: "athlete_pay_line", type: "number", desc: "USD on the NCAA report's line for paying athletes, fiscal 2025. $0 can also mean the line was left blank." },
+      { name: "general_line", type: "string | null", desc: "The general cost line that jumped, or null if none did." },
+      { name: "general_line_fy2024 / fy2025", type: "number | null", desc: "USD on that line in each year." },
+      { name: "nil_link", type: "ConfidenceLevel | null", desc: "How sure we are that the rise is NIL money. It does not rate the amount." },
+      { name: "known_nil_money / _note", type: "number | null", desc: "Documented NIL money that is off the athlete-pay line, and what the figure counts." },
+      { name: "notes / sources", type: "string / SourceRef[]", desc: "What the records say, with a link for each source. At least one is required." },
+    ],
+  },
 ];
 
 export default function MethodologyPage() {
@@ -90,6 +105,7 @@ export default function MethodologyPage() {
   const playerCount = getPlayers().length;
   const seasonCount = getSeasonSummaries().length;
   const schoolCount = getSchools().length;
+  const financeCount = getSchoolFinances().length;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
@@ -104,13 +120,19 @@ export default function MethodologyPage() {
           <div className="flex items-start gap-3">
             <Database className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
             <div className="text-sm leading-relaxed text-text-secondary">
-              <p className="font-semibold text-text-primary">Everything here is illustrative sample data.</p>
+              <p className="font-semibold text-text-primary">
+                One page uses real data. Everything else is illustrative sample data.
+              </p>
               <p className="mt-1">
-                The dataset ships with {playerCount} transfer records, {dealCount} NIL deals,{" "}
-                {seasonCount} season summaries, and {schoolCount} schools. Player names are fictional and
-                player-level NIL figures are placeholders for layout — never real reported amounts. The
-                point of this app is the <em>method</em> for showing data confidence honestly, not the
-                numbers themselves.
+                The{" "}
+                <Link href="/finances" className="font-medium text-accent underline-offset-2 hover:underline">
+                  SEC Finances
+                </Link>{" "}
+                page shows real figures for {financeCount} schools, with sources and limits. The sample behind
+                every other page has {playerCount} transfer records, {dealCount} NIL deals, {seasonCount} season
+                summaries, and {schoolCount} schools. Its player names are fictional and its player-level NIL
+                figures are placeholders for layout — never real reported amounts. On those pages the point is
+                the <em>method</em> for showing data confidence honestly, not the numbers themselves.
               </p>
             </div>
           </div>
@@ -148,8 +170,14 @@ export default function MethodologyPage() {
         {/* Data sources */}
         <Section icon={BookOpen} title="Data sources">
           <p>
-            In a production build, this app would draw transfer records and NIL activity from public
-            reporting and databases, each row carrying its own provenance. Good candidate sources:
+            The SEC Finances page draws on schools’ NCAA financial reports, as published by two databases,
+            and on federal data. Its credits and terms are listed on the page. We set its main test before
+            comparing the new schools, and we report that it failed.
+          </p>
+          <p className="mt-3">
+            The other pages are samples. In a production build, they would draw transfer records and NIL
+            activity from public reporting and databases, each row carrying its own provenance. Good
+            candidate sources:
           </p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5">
             <li>Transfer portal entries and outcomes from recruiting outlets (247Sports, On3, Rivals).</li>
@@ -158,7 +186,7 @@ export default function MethodologyPage() {
             <li>National reporting (ESPN, The Athletic) for reported-but-unconfirmed numbers.</li>
           </ul>
           <p className="mt-3">
-            The shipped data is shaped to match publicly reported <em>trends</em> (e.g. the post-2018
+            The sample data is shaped to match publicly reported <em>trends</em> (e.g. the post-2018
             portal surge and post-2021 NIL era) without copying any specific real figures.
           </p>
         </Section>
@@ -167,7 +195,8 @@ export default function MethodologyPage() {
         <Section icon={ShieldQuestion} title="Confidence level definitions">
           <p>
             Every NIL dollar figure in the app carries one of four confidence levels. This is the core
-            of the design — a value never appears without its confidence.
+            of the design — a value never appears without its confidence. On the SEC Finances page the badge
+            rates how sure we are that a cost rise is NIL money, not the amount.
           </p>
           <div className="mt-4 space-y-3">
             {(Object.keys(CONFIDENCE_META) as ConfidenceLevel[]).map((level) => {

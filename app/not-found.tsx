@@ -9,7 +9,7 @@ export default function NotFound() {
         <h1 className="text-xl font-semibold text-text-primary">Page not found</h1>
       </div>
       <p className="text-sm leading-relaxed text-text-secondary">
-        That page doesn&rsquo;t exist. Try one of the five views from the navigation, or start from the
+        That page doesn&rsquo;t exist. Try one of the six views from the navigation, or start from the
         story page.
       </p>
       <Link

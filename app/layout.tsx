@@ -12,7 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "NIL & Transfer Portal — 20 Years of Player Movement",
   description:
-    "An interactive look at how NIL and the transfer portal reshaped college football player movement (2005–2024). Illustrative sample data with honest confidence labeling.",
+    "An interactive look at how NIL and the transfer portal reshaped college football player movement (2005–2024). Sample data plus one page of real SEC school finances, each labeled by confidence.",
 };
 
 export default function RootLayout({
