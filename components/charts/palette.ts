@@ -8,7 +8,8 @@ export const CHART = {
   info: "#38bdf8",
   warning: "#f59e0b",
   danger: "#ef4444",
-  muted: "#6b7280",
+  muted: "#9ca3af",
+  neutral: "#6b7280", // gray bars and lines; not a token, and too dark for text
   grid: "#1f2937",
   border: "#374151",
   surface: "#111827",

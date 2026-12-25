@@ -22,7 +22,7 @@ const LINK_COLOR: Record<ConfidenceLevel, string> = {
   confirmed: CHART.success,
   reported: CHART.info,
   estimated: CHART.warning,
-  unknown: CHART.muted,
+  unknown: CHART.neutral,
 };
 
 /** What each tier means here. The badge rates the link to NIL, not the amount. */
@@ -125,7 +125,7 @@ export function CostJumpChart({ data, height = 300 }: { data: CostJump[]; height
 const INDEX_SERIES = [
   { key: "ou", label: "Oklahoma", color: CHART.accent, line: "solid" },
   { key: "sec_median", label: "Median of 14 other SEC schools", color: CHART.info, line: "solid" },
-  { key: "prices", label: "Consumer prices", color: CHART.muted, line: "dashed" },
+  { key: "prices", label: "Consumer prices", color: CHART.neutral, line: "dashed" },
 ] as const;
 
 function IndexTooltip({

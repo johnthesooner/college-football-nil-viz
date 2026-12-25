@@ -38,7 +38,7 @@ interface HoverState {
   count: number;
 }
 
-const LABEL_INSET = 96; // horizontal room reserved for node labels
+const LABEL_INSET = 108; // horizontal room for node labels; "North Carolina · 3" is the widest
 const NODE_WIDTH = 13;
 const NODE_PADDING = 12;
 
@@ -96,7 +96,7 @@ function SankeyInner({ graph, width, height }: { graph: FlowGraph; width: number
       .nodeWidth(NODE_WIDTH)
       .nodePadding(NODE_PADDING)
       .extent([
-        [LABEL_INSET, 6],
+        [LABEL_INSET, 20], // leaves room for the From and To headers
         [Math.max(LABEL_INSET + 40, width - LABEL_INSET), height - 6],
       ]);
 

@@ -84,7 +84,7 @@ export function TransferLineChart({
   return (
     <AutoSizer height={height}>
       {({ width, height: h }) => (
-        <ReLineChart width={width} height={h} data={chartData} margin={{ top: 12, right: 16, bottom: 4, left: compact ? -16 : 4 }}>
+        <ReLineChart width={width} height={h} data={chartData} margin={{ top: 12, right: 16, bottom: 4, left: compact ? 0 : 4 }}>
           <CartesianGrid stroke={CHART.grid} strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="season"
