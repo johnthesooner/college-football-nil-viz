@@ -108,6 +108,12 @@ models:
       - name: largest_rise_share
         data_type: double
         description: The larger of the two
+      - name: largest_rise_usd
+        data_type: bigint
+        description: The larger of the two rises, in dollars
+      - name: jumped
+        data_type: boolean
+        description: True when either group rose by 5% or more. Empty for the first year
       - name: in_jump_test
         data_type: boolean
         description: False for the five schools that suggested the pattern
@@ -132,6 +138,64 @@ models:
       - {name: prior_average, data_type: double, description: Average of fiscal 2023 and 2024}
       - {name: ratio, data_type: double, description: Fiscal 2025 jumps against that average}
       - {name: jumps_off_pay_line, data_type: integer, description: Fiscal 2025 jumps at schools that did not use the athlete-pay line}
+      - {name: pattern_holds, data_type: boolean, description: True when both parts of the rule are met}
+
+  - name: fct_school_records
+    description: >
+      One row per public school: the athlete-pay line, the cost line that jumped, and what documents
+      say about it. The front page and the school pages read this table.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: school
+        data_type: varchar
+        description: School name
+        data_tests: [not_null, unique]
+      - {name: athlete_pay_usd, data_type: bigint, description: The athlete-pay line in fiscal 2025}
+      - {name: cost_line, data_type: varchar, description: The single cost line that jumped. Empty without a jump}
+      - {name: fy2024_usd, data_type: bigint, description: That line in fiscal 2024}
+      - {name: fy2025_usd, data_type: bigint, description: That line in fiscal 2025}
+      - {name: rise_usd, data_type: bigint, description: The rise between them}
+      - {name: nil_link, data_type: varchar, description: How sure we are that the rise is NIL money}
+      - {name: nil_money_usd, data_type: bigint, description: NIL money that a document or the school describes}
+      - {name: nil_money_kind, data_type: varchar, description: What that amount measures. The kinds cannot be added}
+      - {name: nil_money_note, data_type: varchar, description: The same in a sentence}
+      - {name: nil_money_source_name, data_type: varchar, description: Where the amount was read}
+      - {name: nil_money_source_url, data_type: varchar, description: Its address}
+      - name: what_the_records_say
+        data_type: varchar
+        description: What the documents and the press say
+        data_tests: [not_null]
+
+  - name: mart_jump_history
+    description: >
+      Public schools with a jump in each fiscal year, at the 5% rule. It shows how common jumps were
+      before fiscal 2025.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: fiscal_year
+        data_type: integer
+        description: Fiscal year
+        data_tests: [not_null, unique]
+      - {name: schools, data_type: integer, description: Public schools compared}
+      - {name: schools_with_jump, data_type: integer, description: Schools with a jump}
+      - {name: tested_schools_with_jump, data_type: integer, description: The same among the ten schools in the test}
+
+  - name: mart_jump_test_side_checks
+    description: >
+      The jump test with other definitions of a jump. Three were named in the rules. The fourth,
+      which leaves out facilities and debt, was added after the result was known.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: check_name
+        data_type: varchar
+        description: The check
+        data_tests: [not_null, unique]
+      - {name: position, data_type: integer, description: Order on the page}
+      - {name: named_in_the_rules, data_type: boolean, description: False if it was added after the result was known}
+      - {name: jumps_fy2023, data_type: integer, description: Tested schools with a jump in fiscal 2023}
+      - {name: jumps_fy2024, data_type: integer, description: Tested schools with a jump in fiscal 2024}
+      - {name: jumps_fy2025, data_type: integer, description: Tested schools with a jump in fiscal 2025}
+      - {name: ratio, data_type: double, description: Fiscal 2025 against the average of the two years before}
       - {name: pattern_holds, data_type: boolean, description: True when both parts of the rule are met}
 
   - name: mart_budget_test
@@ -182,6 +246,23 @@ models:
         description: The correlation without it
         data_tests: [not_null]
 
+  - name: mart_budget_test_by_sport
+    description: The main correlation inside each sport. Each has 8 to 15 teams, too few to judge alone.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: sport_key
+        data_type: varchar
+        description: Sport and sex
+        data_tests: [not_null, unique]
+      - {name: sport_label, data_type: varchar, description: The name shown on the site}
+      - {name: teams, data_type: integer, description: Teams in the sport}
+      - name: correlation
+        data_type: double
+        description: Correlation between budget growth and change in finish
+        data_tests:
+          - between:
+              arguments: {min_value: -1, max_value: 1}
+
   - name: mart_budget_test_teams
     description: One row per team in the budget test. The scatter chart on the results page reads this table.
     config: {contract: {enforced: true}}
@@ -223,8 +304,8 @@ exposures:
   - name: finding_page
     label: The finding
     type: dashboard
-    description: School cost lines by year and the cutoff slider.
-    depends_on: [ref('fct_school_cost_lines'), ref('mart_jump_test')]
+    description: The documented amounts, each school's jumps by year, and the jump test.
+    depends_on: [ref('fct_school_records'), ref('school_sources'), ref('fct_school_cost_lines'), ref('mart_jump_history'), ref('mart_jump_test'), ref('mart_jump_test_side_checks')]
     owner: {name: John Seals}
   - name: explore_page
     label: Explore
@@ -236,7 +317,7 @@ exposures:
     label: Budget vs. results
     type: analysis
     description: The budget test and its side checks.
-    depends_on: [ref('mart_budget_test'), ref('mart_budget_test_left_out'), ref('mart_budget_test_teams')]
+    depends_on: [ref('mart_budget_test'), ref('mart_budget_test_left_out'), ref('mart_budget_test_by_sport'), ref('mart_budget_test_teams')]
     owner: {name: John Seals}
   - name: built_page
     label: How it was built
@@ -248,5 +329,5 @@ exposures:
     label: Schools
     type: dashboard
     description: One page per school, with its cost lines and every team's rank.
-    depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('fct_school_cost_lines'), ref('mart_budget_test_teams'), ref('stg_federal__school_totals'), ref('stg_bls__school_year_prices'), ref('report_agreement_by_school')]
+    depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('fct_school_records'), ref('school_sources'), ref('fct_school_cost_lines'), ref('mart_budget_test_teams'), ref('stg_federal__school_totals'), ref('stg_bls__school_year_prices'), ref('report_agreement_by_school')]
     owner: {name: John Seals}

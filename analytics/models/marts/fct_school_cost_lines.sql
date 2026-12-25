@@ -32,5 +32,7 @@ select
     facilities_rise_share,
     other_rise_share,
     greatest(facilities_rise_share, other_rise_share) as largest_rise_share,
+    greatest(facilities_usd - prior_facilities_usd, other_usd - prior_other_usd) as largest_rise_usd,
+    greatest(facilities_rise_share, other_rise_share) >= {{ var('jump_test_cutoff') }} as jumped,
     school not in ('{{ var("jump_test_pilot_schools") | join("', '") }}') as in_jump_test
 from rises

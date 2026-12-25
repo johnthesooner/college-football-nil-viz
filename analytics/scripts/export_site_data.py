@@ -135,6 +135,50 @@ def cost_lines(db):
             order by cutoff
             """,
         ),
+        # Every public school, so no jump is shown without how common jumps were before.
+        "history": rows(db, "select * from marts.mart_jump_history order by fiscal_year"),
+        "side_checks": rows(
+            db,
+            """
+            select
+                check_name,
+                named_in_the_rules,
+                [jumps_fy2023, jumps_fy2024, jumps_fy2025] as jumps,
+                round(ratio, 4) as ratio,
+                pattern_holds
+            from marts.mart_jump_test_side_checks
+            order by position
+            """,
+        ),
+    }
+
+
+def school_records(db):
+    """What each public school's report shows and what documents say, with the sources."""
+    sources = {}
+    for r in rows(db, "select * from raw.school_sources order by school, position"):
+        sources.setdefault(r["school"], []).append({"name": r["source_name"], "url": r["source_url"]})
+    return {
+        "schools": [
+            {
+                "school": r["school"],
+                "athlete_pay_line": r["athlete_pay_usd"],
+                "general_line": r["cost_line"],
+                "general_line_fy2024": r["fy2024_usd"],
+                "general_line_fy2025": r["fy2025_usd"],
+                "nil_link": r["nil_link"],
+                "nil_money": r["nil_money_usd"]
+                and {
+                    "amount": r["nil_money_usd"],
+                    "kind": r["nil_money_kind"],
+                    "note": r["nil_money_note"],
+                    "source": {"name": r["nil_money_source_name"], "url": r["nil_money_source_url"]},
+                },
+                "notes": r["what_the_records_say"],
+                "sources": sources[r["school"]],
+            }
+            for r in rows(db, "select * from marts.fct_school_records order by school")
+        ]
     }
 
 
@@ -160,6 +204,14 @@ def budget_test(db):
             from marts.mart_budget_test_left_out
             group by 1
             order by 1
+            """,
+        ),
+        "by_sport": rows(
+            db,
+            """
+            select sport_key as sport, sport_label as label, teams, round(correlation, 4) as correlation
+            from marts.mart_budget_test_by_sport
+            order by correlation desc
             """,
         ),
         # Changes in finish are averages this project calculated. The standings themselves are not published here.
@@ -273,7 +325,13 @@ def comment(sql):
     return " ".join(lines)
 
 
-FILES = {"explore.json": explore, "cost_lines.json": cost_lines, "budget_test.json": budget_test, "model_map.json": model_map}
+FILES = {
+    "explore.json": explore,
+    "cost_lines.json": cost_lines,
+    "school_records.json": school_records,
+    "budget_test.json": budget_test,
+    "model_map.json": model_map,
+}
 
 
 def render(value):

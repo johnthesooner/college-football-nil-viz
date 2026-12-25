@@ -81,6 +81,18 @@ models:
           - between:
               arguments: {min_value: 0, max_value: 100}
 
+  - name: stg_documents__cost_lines
+    description: The single cost line behind each fiscal 2025 jump, one row per school with both years.
+    columns:
+      - name: school
+        data_tests: [not_null, unique]
+      - name: fy2024_usd
+        description: The line in fiscal 2024
+        data_tests: [not_null]
+      - name: fy2025_usd
+        description: The line in fiscal 2025
+        data_tests: [not_null]
+
 unit_tests:
   - name: relabeled_sports_land_in_one_team
     description: A school that splits cross country from track still gets one row, and a team with no spending gets none.

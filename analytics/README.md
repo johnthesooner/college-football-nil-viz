@@ -18,16 +18,17 @@ The warehouse is one local file, `analytics/warehouse.duckdb`. It is not committ
 
 | Folder | What it does |
 |---|---|
-| `seeds/` | Source files as published, plus one hand-made list that maps sport names |
+| `seeds/` | Source files as published, plus files entered by hand from documents, each row with its source, and a list that maps sport names |
 | `models/staging/` | One model per source. Cleans names, types and labels, and changes no numbers |
 | `models/intermediate/` | The list of sports, and the teams and ranks the budget test uses |
 | `models/marts/` | Final tables, which the export reads |
 | `tests/` | Rules for whole tables, such as team spending plus unassigned costs equals the school's total |
-| `protocol/` | The budget test's rules, committed before the test was run, and its result |
-| `scripts/` | The export and three independent checks |
+| `protocol/` | The rules and results of both tests. Only the budget test's rules were committed before its result |
+| `scripts/` | The export and four checks. Three recalculate figures from the source files without using the SQL |
 
 ## Things to know about the data
 
+- **`documented_nil_money` has no total on purpose.** One row is invoices, one a preliminary total and one a rise in a cost line.
 - **Track, cross country and swimming change labels** across years. `sport_names` maps the variants to one team.
 - **One athlete can be counted up to three times** in track and cross country, so Explore flags spending per athlete there.
 - **Federal and NCAA figures by sport disagree** at Kentucky, Oklahoma, Tennessee and Texas. See `report_agreement_by_school`.

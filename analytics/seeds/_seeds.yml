@@ -62,3 +62,59 @@ seeds:
         data_tests: [not_null, unique]
       - name: sport
         data_tests: [not_null]
+
+  - name: documented_cost_lines
+    description: >
+      The single cost line behind each fiscal 2025 jump, with the year before. Entered by hand from
+      the document named in each row. Mississippi State's amounts are rounded, as the school gave them.
+    config:
+      column_types: {fiscal_year: integer, amount: bigint}
+    columns:
+      - name: cost_group
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["facilities", "other"]}
+      - name: source_url
+        data_tests: [not_null]
+
+  - name: documented_nil_money
+    description: >
+      Money for athletes' name, image and likeness (NIL) deals that a document or the school itself
+      describes. Each row measures something different, so the rows must never be added together.
+    config:
+      column_types: {amount: bigint}
+    columns:
+      - name: school
+        data_tests: [not_null, unique]
+      - name: kind
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["invoices", "preliminary_total", "cost_rise"]}
+      - name: source_url
+        data_tests: [not_null]
+
+  - name: school_records
+    description: >
+      What documents and the press say about athlete pay at each public school, and how sure we are
+      that a cost jump is NIL money. Written by hand from the sources listed for the school.
+    columns:
+      - name: school
+        data_tests: [not_null, unique]
+      - name: nil_link
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["confirmed", "reported", "estimated", "unknown"]}
+      - name: what_the_records_say
+        data_tests: [not_null]
+
+  - name: school_sources
+    description: The documents and articles behind each school's record.
+    config:
+      column_types: {position: integer}
+    columns:
+      - name: school
+        data_tests:
+          - relationships:
+              arguments: {to: ref('school_records'), field: school}
+      - name: source_url
+        data_tests: [not_null]

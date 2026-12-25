@@ -1,14 +1,15 @@
 # Real data
 
-Everything here is real. Everything in `data/seed/` is sample data. Keep the two apart.
+The data behind the site.
 
 | File | Used by | Made by |
 |---|---|---|
-| `sec_finances.json` | Finding and Oklahoma | A script in the study, from its workbook |
-| `explore.json` | Explore | `analytics/scripts/export_site_data.py` |
-| `cost_lines.json` | Finding | The same script |
+| `school_records.json` | Finding and Schools | `analytics/scripts/export_site_data.py` |
+| `explore.json` | Explore and Schools | The same script |
+| `cost_lines.json` | Finding and Schools | The same script |
 | `budget_test.json` | Budget vs. results | The same script |
 | `model_map.json` | How it was built | The same script, from dbt's own output |
+| `sec_finances.json` | Oklahoma, the limits and the second check | A script in the study, from its workbook. The study is not in this repository |
 
 Do not edit any of them by hand.
 
@@ -25,13 +26,11 @@ Do not edit any of them by hand.
 | Section | Rows | What it holds |
 |---|---|---|
 | `_meta` | 1 | Date checked, license and credits |
-| `caveats` | 6 | The limits shown on the page. Validation fails without them |
-| `schools` | 15 | Each public SEC school's athlete-pay line for fiscal 2025, any general cost line that jumped, what documents say, and sources |
-| `jump_test` | 1 | A test set before the ten new schools were compared, and its result |
+| `caveats` | 5 | The limits shown on the page. Validation fails without them |
 | `ou_sports` | 14 | Spending and NCAA results for every Oklahoma team. Spending is federal; `ncaa_report_growth` is the growth in Oklahoma's NCAA report |
 | `ou_sources` | 6 | Sources for the Oklahoma tables |
 | `unpaid_index` | 7 | Spending on Oklahoma's 15 teams that get no shared revenue, against the SEC median and prices, with and without track |
 | `growth_two_ways` | 6 | The same growth in the federal and NCAA reports, which disagree for Oklahoma |
 | `checks` | 1 | What a second check on December 24, 2026 confirmed, in total and for each school |
 
-`nil_link` says how sure we are that a rise is athlete pay. It is `null` when no line jumped.
+In `school_records.json`, `nil_link` says how sure we are that a rise is NIL money. It is `null` when no line jumped in 2025. `nil_money` amounts of different kinds must never be added.

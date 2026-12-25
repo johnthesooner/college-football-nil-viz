@@ -12,6 +12,24 @@
   {"type":"school","lowest":0.3125,"highest":0.3875},
   {"type":"sport","lowest":0.3232,"highest":0.3938}
 ],
+"by_sport": [
+  {"sport":"basketball-women","label":"Women's basketball","teams":15,"correlation":0.7764},
+  {"sport":"soccer-women","label":"Women's soccer","teams":15,"correlation":0.7},
+  {"sport":"gymnastics-women","label":"Women's gymnastics","teams":8,"correlation":0.5952},
+  {"sport":"football-men","label":"Football","teams":15,"correlation":0.4964},
+  {"sport":"softball-women","label":"Softball","teams":14,"correlation":0.4857},
+  {"sport":"tennis-women","label":"Women's tennis","teams":15,"correlation":0.4536},
+  {"sport":"track-and-cross-country-men","label":"Men's track and cross country","teams":15,"correlation":0.4464},
+  {"sport":"baseball-men","label":"Baseball","teams":15,"correlation":0.4107},
+  {"sport":"volleyball-women","label":"Volleyball","teams":14,"correlation":0.3282},
+  {"sport":"golf-women","label":"Women's golf","teams":15,"correlation":0.3143},
+  {"sport":"basketball-men","label":"Men's basketball","teams":15,"correlation":0.2978},
+  {"sport":"swimming-and-diving-women","label":"Women's swimming and diving","teams":13,"correlation":0.2967},
+  {"sport":"golf-men","label":"Men's golf","teams":15,"correlation":0.2321},
+  {"sport":"swimming-and-diving-men","label":"Men's swimming and diving","teams":11,"correlation":0.1182},
+  {"sport":"tennis-men","label":"Men's tennis","teams":14,"correlation":-0.0637},
+  {"sport":"track-and-cross-country-women","label":"Women's track and cross country","teams":15,"correlation":-0.2179}
+],
 "teams": [
   {"school":"Alabama","sport":"baseball-men","is_oklahoma":false,"budget_growth":0.7559,"points_change":38.0,"budget_rank":0.6429,"finish_rank":0.8571},
   {"school":"Arkansas","sport":"baseball-men","is_oklahoma":false,"budget_growth":0.7401,"points_change":-24.67,"budget_rank":0.5714,"finish_rank":0.2857},

@@ -39,5 +39,19 @@
   {"cutoff":0.11,"is_rule_set_in_advance":false,"jumps":[0,1,0,0,1,3],"prior_average":0.5,"ratio":6.0,"pattern_holds":true},
   {"cutoff":0.115,"is_rule_set_in_advance":false,"jumps":[0,1,0,0,0,2],"prior_average":0.0,"ratio":null,"pattern_holds":false},
   {"cutoff":0.12,"is_rule_set_in_advance":false,"jumps":[0,0,0,0,0,2],"prior_average":0.0,"ratio":null,"pattern_holds":false}
+],
+"history": [
+  {"fiscal_year":2020,"schools":15,"schools_with_jump":1,"tested_schools_with_jump":1},
+  {"fiscal_year":2021,"schools":15,"schools_with_jump":1,"tested_schools_with_jump":1},
+  {"fiscal_year":2022,"schools":15,"schools_with_jump":9,"tested_schools_with_jump":5},
+  {"fiscal_year":2023,"schools":15,"schools_with_jump":3,"tested_schools_with_jump":1},
+  {"fiscal_year":2024,"schools":15,"schools_with_jump":6,"tested_schools_with_jump":4},
+  {"fiscal_year":2025,"schools":15,"schools_with_jump":7,"tested_schools_with_jump":4}
+],
+"side_checks": [
+  {"check_name":"cutoff_3_percent","named_in_the_rules":true,"jumps":[4,6,7],"ratio":1.4,"pattern_holds":false},
+  {"check_name":"cutoff_8_percent","named_in_the_rules":true,"jumps":[0,1,3],"ratio":6.0,"pattern_holds":true},
+  {"check_name":"flat_10_million","named_in_the_rules":true,"jumps":[0,3,5],"ratio":3.3333,"pattern_holds":true},
+  {"check_name":"without_facilities","named_in_the_rules":false,"jumps":[0,3,4],"ratio":2.6667,"pattern_holds":true}
 ]
 }
