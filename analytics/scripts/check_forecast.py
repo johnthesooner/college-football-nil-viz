@@ -3,12 +3,17 @@
 It shares no code with forecast.py and doesn't read trends.json: the averages come from
 the team and school tables. Run after dbt build.
 
-Usage: NIL_WAREHOUSE=... python analytics/scripts/check_forecast.py
+Usage: python analytics/scripts/check_forecast.py
+Set NIL_WAREHOUSE to read a warehouse other than analytics/warehouse.duckdb.
 """
 import os
 import sys
+from pathlib import Path
 
 import duckdb
+
+REPO = Path(__file__).resolve().parents[2]
+WAREHOUSE = Path(os.environ.get("NIL_WAREHOUSE", REPO / "analytics" / "warehouse.duckdb"))
 
 SQL = """
 create temp table yearly as
@@ -64,7 +69,7 @@ join yearly a on a.series = m.series and a.money = m.money and a.yr = m.origin_y
 
 
 def main():
-    db = duckdb.connect(os.environ["NIL_WAREHOUSE"], read_only=True)
+    db = duckdb.connect(str(WAREHOUSE), read_only=True)
     db.execute(SQL)
     problems = []
 
