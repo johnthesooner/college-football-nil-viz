@@ -1,0 +1,52 @@
+version: 2
+
+seeds:
+  - name: raw_federal_team_finances
+    description: >
+      Team spending, revenue and athletes at the 16 SEC schools, 2018-19 to 2024-25, from the U.S.
+      Department of Education's Equity in Athletics files. Values are as published. Only the column
+      names changed.
+    config:
+      column_types: {spending_men: bigint, spending_women: bigint, spending_coed: bigint, spending_total: bigint, revenue_men: bigint, revenue_women: bigint, athletes_men: integer, athletes_women: integer}
+
+  - name: raw_federal_school_totals
+    description: >
+      Everything each athletic department spent, and the part it did not assign to a team. Same
+      federal files.
+    config:
+      column_types: {spending_total: bigint, spending_not_by_team: bigint}
+
+  - name: raw_ncaa_cost_groups
+    description: >
+      The cost groups the jump test uses, from 15 public schools' NCAA financial reports for fiscal
+      2019 to 2025, as published by the Knight-Newhouse College Athletics Database. Free for
+      noncommercial use with credit. Total expenses leave out money returned to the university.
+    config:
+      column_types: {amount: bigint}
+    columns:
+      - name: cost_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Facilities, Debt Service, and Equipment", "Other Expenses", "Institutional NIL Revenue Share", "Total expenses"]
+
+  - name: raw_consumer_prices
+    description: Monthly consumer prices (CPI-U, all items), from the U.S. Bureau of Labor Statistics.
+    config:
+      column_types: {cpi_u: double}
+
+  - name: team_results_by_period
+    description: >
+      Each team's average Learfield Directors' Cup points in three periods. The averages are
+      calculated outside this project. The standings are not included, because the site that hosts
+      them does not allow the tables to be republished.
+    config:
+      column_types: {points_2017_19: double, points_2022_25: double, points_2023_26: double}
+
+  - name: sport_names
+    description: One name for each sport. The federal files relabeled track and swimming in 2021-22.
+    columns:
+      - name: source_label
+        data_tests: [not_null, unique]
+      - name: sport
+        data_tests: [not_null]

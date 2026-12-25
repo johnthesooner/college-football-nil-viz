@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_federal__team_seasons
+    description: One row per team per season, men's and women's teams apart, with one name per sport.
+    columns:
+      - name: school
+        description: School name
+        data_tests: [not_null]
+      - name: sport
+        description: Sport, with one name across all seven seasons
+        data_tests: [not_null]
+      - name: sex
+        description: men or women
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["men", "women"]}
+      - name: season
+        description: School year, such as 2024-25
+        data_tests: [not_null]
+      - name: spending_usd
+        description: Everything the school assigned to the team
+        data_tests:
+          - between:
+              arguments: {min_value: 1, max_value: 200000000}
+
+  - name: stg_federal__school_totals
+    description: One row per school per season, with total athletic spending and the part not assigned to a team.
+    columns:
+      - name: spending_usd
+        description: Everything the athletic department spent
+        data_tests: [not_null]
+      - name: spending_not_by_team_usd
+        description: Spending not assigned to any team
+        data_tests: [not_null]
+
+  - name: stg_ncaa__school_costs
+    description: One row per public school per fiscal year, with one column per cost group.
+    columns:
+      - name: school
+        description: School name
+        data_tests: [not_null]
+      - name: facilities_usd
+        description: Facilities, debt service and equipment. Includes overhead and maintenance
+        data_tests: [not_null]
+      - name: other_usd
+        description: Other expenses. Includes fundraising, marketing and other operating costs
+        data_tests: [not_null]
+      - name: athlete_pay_usd
+        description: The line for pay to athletes, new in fiscal 2025. Empty before that
+      - name: total_usd
+        description: All expenses except money returned to the university
+        data_tests: [not_null]
+
+  - name: stg_bls__school_year_prices
+    description: Average consumer prices for each school year, July to June.
+    columns:
+      - name: season_end_year
+        description: The year the school year ends
+        data_tests: [not_null, unique]
+      - name: cpi_u
+        description: Average price index
+        data_tests: [not_null]
+
+  - name: stg_standings__team_averages
+    description: Average Directors' Cup points per team in each period of the budget test.
+    columns:
+      - name: points_before
+        description: Average for 2017-18 and 2018-19
+        data_tests:
+          - between:
+              arguments: {min_value: 0, max_value: 100}
+      - name: points_after
+        description: Average for 2022-23 to 2024-25
+        data_tests:
+          - between:
+              arguments: {min_value: 0, max_value: 100}
+      - name: points_after_year_later
+        description: Average for 2023-24 to 2025-26
+        data_tests:
+          - between:
+              arguments: {min_value: 0, max_value: 100}
+
+unit_tests:
+  - name: relabeled_sports_land_in_one_team
+    description: A school that splits cross country from track still gets one row, and a team with no spending gets none.
+    model: stg_federal__team_seasons
+    given:
+      - input: ref('raw_federal_team_finances')
+        rows:
+          - {school: "A", year: "2020-2021", sport: "All Track Combined", spending_men: 100, spending_women: 200, revenue_men: 0, revenue_women: 0, athletes_men: 10, athletes_women: 20}
+          - {school: "A", year: "2020-2021", sport: "Track and Field, X-Country", spending_men: 5, spending_women: 0, revenue_men: 0, revenue_women: 0, athletes_men: 1, athletes_women: 0}
+      - input: ref('sport_names')
+        rows:
+          - {source_label: "All Track Combined", sport: "Track and cross country"}
+          - {source_label: "Track and Field, X-Country", sport: "Track and cross country"}
+    expect:
+      rows:
+        - {school: "A", sport: "Track and cross country", sex: "men", season: "2020-21", season_end_year: 2021, spending_usd: 105, athletes: 11}
+        - {school: "A", sport: "Track and cross country", sex: "women", season: "2020-21", season_end_year: 2021, spending_usd: 200, athletes: 20}

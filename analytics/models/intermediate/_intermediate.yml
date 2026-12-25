@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_budget_test_teams
+    description: >
+      The teams that qualify for the budget test, with budget growth and change in national finish.
+      The rules were set before any result was calculated. Oklahoma's rows are here for one side
+      check. The main test leaves them out.
+    columns:
+      - name: budget_growth
+        description: Average spending in 2022-23 to 2024-25 against 2018-19 and 2019-20
+        data_tests: [not_null]
+      - name: points_change
+        description: Change in average Directors' Cup points
+        data_tests:
+          - not_null
+          - between:
+              arguments: {min_value: -100, max_value: 100}
+
+  - name: int_budget_test_ranks
+    description: >
+      Every check in the budget test, repeated without each school in turn, with teams ranked within
+      their sport from 0 to 1.
+    columns:
+      - name: budget_rank
+        description: Rank on budget growth within the sport, 0 to 1
+        data_tests:
+          - not_null
+          - between:
+              arguments: {min_value: 0, max_value: 1}
+      - name: finish_rank
+        description: Rank on change in finish within the sport, 0 to 1
+        data_tests:
+          - not_null
+          - between:
+              arguments: {min_value: 0, max_value: 1}
