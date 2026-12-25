@@ -2,7 +2,9 @@
 
 export const SITE = {
   name: "NIL in the Books",
-  /** The main finding, as the front page and the share image state it. */
+  /** The opening line of the front page and the share image. */
+  headline: "The athlete-pay line says $0. That isn't the whole story.",
+  /** The main finding, as the front page's title states it. */
   finding: "At least three schools had NIL money on their books before direct pay began",
   /** One line for search results and link previews. */
   description:

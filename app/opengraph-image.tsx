@@ -1,52 +1,34 @@
 import { ImageResponse } from "next/og";
 import { getDocumentedMoney } from "@/lib/data/finances";
-import { formatMillions } from "@/lib/utils";
+import { heavy, Paper, SHARE_SIZE } from "@/lib/shareImage";
 import { SITE } from "@/lib/site";
+import { joinWords } from "@/lib/utils";
 
-export const alt = `${SITE.name}: ${SITE.finding}`;
-export const size = { width: 1200, height: 630 };
+export const alt = `${SITE.name}: ${SITE.headline}`;
+export const size = SHARE_SIZE;
 export const contentType = "image/png";
 
-/** The picture people see when a link to the site is shared. Its numbers come from the data. */
+/** The picture people see when a link to the site is shared. */
 export default function ShareImage() {
-  const kinds = { invoices: "invoices", preliminary_total: "preliminary total", cost_rise: "rise in one cost line" };
-
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          background: "#0a0f1e",
-          color: "#f9fafb",
-          padding: 64,
-          gap: 56,
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", width: 520, justifyContent: "space-between" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#0a0f1e", color: "#f9fafb" }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 610, padding: "56px 48px 56px 64px" }}>
           <div style={{ display: "flex", fontSize: 30, color: "#f5a623" }}>{SITE.name}</div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-            <div style={{ display: "flex", fontSize: 52, lineHeight: 1.12 }}>
-              {SITE.finding}
-            </div>
-            <div style={{ display: "flex", fontSize: 27, lineHeight: 1.4, color: "#d1d5db" }}>
-              All three show $0 on the athlete-pay line of their NCAA reports.
-            </div>
+          <div style={{ display: "flex", fontSize: 62, lineHeight: 1.08, ...heavy(2, "#f9fafb") }}>
+            {/* A hyphen that never breaks, so "athlete-pay" stays on one line. */}
+            {SITE.headline.replace("-", "\u2011")}
           </div>
-          <div style={{ display: "flex", fontSize: 24, color: "#9ca3af" }}>{SITE.author}</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#d1d5db" }}>Can you spot the NIL money?</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center", gap: 18 }}>
-          {getDocumentedMoney().map((m) => (
-            <div key={m.school} style={{ display: "flex", flexDirection: "column", gap: 2, marginBottom: 14 }}>
-              <div style={{ display: "flex", fontSize: 26, color: "#d1d5db" }}>{m.school}</div>
-              <div style={{ display: "flex", fontSize: 60, color: "#f5a623" }}>
-                {`${m.kind === "cost_rise" ? "+" : ""}${formatMillions(m.amount)}`}
-              </div>
-              <div style={{ display: "flex", fontSize: 24, color: "#9ca3af" }}>{`${kinds[m.kind]}, fiscal 2025`}</div>
-            </div>
-          ))}
-        </div>
+        <Paper width={590} height={630}>
+          <div style={{ position: "absolute", left: 40, top: 48, fontSize: 28 }}>Report to the NCAA, fiscal 2025</div>
+          <div style={{ position: "absolute", left: 40, top: 93, fontSize: 28 }}>Athlete-pay line</div>
+          <div style={{ position: "absolute", right: 48, top: 120, fontSize: 350, lineHeight: 1.1, ...heavy(14) }}>$0</div>
+          <div style={{ position: "absolute", left: 40, top: 543, fontSize: 25 }}>
+            {joinWords(getDocumentedMoney().map((m) => m.school))}
+          </div>
+        </Paper>
       </div>
     ),
     size,

@@ -75,6 +75,13 @@ export function getFinanceSummary(): FinanceSummary {
   };
 }
 
+/** What each documented amount counts. They differ, so nothing on the site adds them. */
+export const MONEY_KIND: Record<NilMoney["kind"], string> = {
+  invoices: "Invoices",
+  preliminary_total: "Preliminary total",
+  cost_rise: "Rise in one cost line",
+};
+
 /** Schools with documented NIL money. There is no total, because each amount measures something else. */
 export function getDocumentedMoney(): ({ school: string } & NilMoney)[] {
   const order: NilMoney["kind"][] = ["invoices", "preliminary_total", "cost_rise"];
