@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 /** The demo sits last and apart, so its sample data never reads as part of the real finding. */
 const LINKS: { href: string; label: string; note?: string }[] = [
   { href: "/", label: "SEC Finances" },
+  { href: "/explore", label: "Explore" },
   { href: "/methodology", label: "Methodology" },
   { href: "/demo", label: "Demo", note: "(sample data)" },
 ];

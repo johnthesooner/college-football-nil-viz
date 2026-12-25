@@ -18,6 +18,15 @@ export const CHART = {
   textSecondary: "#d1d5db",
 } as const;
 
+/**
+ * Up to three highlighted series against gray ones. Every pair stays apart for
+ * color-blind readers on the dark card background (checked with a palette validator).
+ */
+export const HIGHLIGHT = ["#338ced", "#e76624", "#00a888"] as const;
+
+/** Series shown only as context. */
+export const CONTEXT = "#4b5563";
+
 /** Ordered categorical palette for bar charts / multi-series. */
 export const CATEGORICAL: string[] = [
   "#f5a623", // accent

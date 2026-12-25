@@ -35,6 +35,18 @@ seeds:
     config:
       column_types: {cpi_u: double}
 
+  - name: report_agreement_by_school
+    description: >
+      How closely each school's federal team spending matches its own NCAA financial report, sport by
+      sport, for 2024-25. Calculated outside this project from the federal files and College Sports
+      Finance. A gap of 0.05 means the federal figure is 5% higher. College Sports Finance does not
+      cover Auburn or Florida, and Vanderbilt is private and does not publish its report.
+    config:
+      column_types: {sports_compared: integer, sports_within_1_percent: integer, median_gap: double, lowest_gap: double, highest_gap: double}
+    columns:
+      - name: school
+        data_tests: [not_null, unique]
+
   - name: team_results_by_period
     description: >
       Each team's average Learfield Directors' Cup points in three periods. The averages are

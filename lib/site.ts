@@ -1,0 +1,21 @@
+// The site's name, author and address, in one place.
+
+export const SITE = {
+  name: "NIL in the Books",
+  /** One line for search results and link previews. */
+  description:
+    "Colleges can now pay athletes. This project reads the financial reports of the Southeastern Conference to see where the money shows up, across 261 team budgets and seven years.",
+  author: "John Seals",
+  linkedin: "https://www.linkedin.com/in/johnparkerseals/",
+  github: "https://github.com/johnthesooner",
+  repo: "https://github.com/johnthesooner/college-football-nil-viz",
+} as const;
+
+/** The public address, for link previews and the sitemap. Vercel sets the second one. */
+export function siteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  return "http://localhost:3010";
+}
