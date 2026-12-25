@@ -284,6 +284,87 @@ models:
       - {name: budget_rank, data_type: double, description: Rank on budget growth within the sport}
       - {name: finish_rank, data_type: double, description: Rank on change in finish within the sport}
 
+  - name: fct_team_history
+    description: >
+      One row per SEC team per season since 2000-01, in reported and 2024-25 dollars. Partial filings
+      are left out: Alabama in 2000-01 and Texas in 2001-02.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: team_season_key
+        data_type: varchar
+        description: School, sport and season
+        data_tests: [not_null, unique]
+      - {name: school, data_type: varchar, description: School name}
+      - {name: sport_key, data_type: varchar, description: Sport and sex}
+      - {name: season, data_type: varchar, description: School year}
+      - {name: season_end_year, data_type: integer, description: The year the school year ends}
+      - {name: spending_usd, data_type: bigint, description: Everything the school assigned to the team}
+      - {name: spending_2025_usd, data_type: bigint, description: The same in 2024-25 dollars}
+      - {name: revenue_usd, data_type: bigint, description: "Revenue the school assigned to the team, which can include university money"}
+      - {name: revenue_2025_usd, data_type: bigint, description: The same in 2024-25 dollars}
+      - {name: revenue_equals_spending, data_type: boolean, description: True when revenue matches spending to the dollar}
+
+  - name: mart_trends
+    description: >
+      Average spending and revenue per school or per team since 2000-01, for the 16 schools now in the
+      SEC and for 91 other FBS schools. The Trends page reads this table.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: trend_row_key
+        data_type: varchar
+        description: Group, sport and year
+        data_tests: [not_null, unique]
+      - name: school_group
+        data_type: varchar
+        description: SEC or Other FBS
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["SEC", "Other FBS"]}
+      - {name: trend_key, data_type: varchar, description: "A sport, all teams together, or the whole department"}
+      - {name: season_end_year, data_type: integer, description: The year the school year ends}
+      - {name: season, data_type: varchar, description: School year}
+      - {name: counted, data_type: integer, description: Schools or teams in the average}
+      - name: average_spending_usd
+        data_type: bigint
+        description: Average spending
+        data_tests: [not_null]
+      - {name: average_spending_2025_usd, data_type: bigint, description: The same in 2024-25 dollars}
+      - {name: average_revenue_usd, data_type: bigint, description: Average revenue}
+      - {name: average_revenue_2025_usd, data_type: bigint, description: The same in 2024-25 dollars}
+      - {name: share_revenue_equals_spending, data_type: double, description: Share of SEC teams whose revenue equals spending to the dollar}
+
+  - name: mart_unassigned_jumps
+    description: >
+      How many of the 16 schools had a jump in spending not assigned to any team, each year since fiscal
+      2005 and at each cutoff. A different measure from the jump test, so the two are never combined.
+    config: {contract: {enforced: true}}
+    columns:
+      - {name: cutoff, data_type: double, description: "How large a rise has to be, as a share of last year's total spending"}
+      - {name: fiscal_year, data_type: integer, description: The year the school year ends}
+      - {name: schools, data_type: integer, description: Schools with usable figures in both years}
+      - {name: schools_with_jump, data_type: integer, description: Schools with a rise that large}
+
+  - name: mart_title_game_viewers
+    description: Average audience of each sport's title game or final series since 2000, with its source.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: event_key
+        data_type: varchar
+        description: Sport and year
+        data_tests: [not_null, unique]
+      - {name: sport_key, data_type: varchar, description: Sport and sex}
+      - {name: year, data_type: integer, description: Calendar year of the event}
+      - {name: viewers, data_type: bigint, description: Average U.S. audience}
+      - {name: network, data_type: varchar, description: Network}
+      - {name: counting_method, data_type: varchar, description: Who Nielsen counted at the time}
+      - {name: source_name, data_type: varchar, description: Where the figure was published}
+      - {name: source_url, data_type: varchar, description: Link to it}
+      - {name: source_date, data_type: varchar, description: When it was published}
+      - {name: other_count, data_type: bigint, description: A second published count}
+      - {name: other_source_name, data_type: varchar, description: Where that was published}
+      - {name: other_source_url, data_type: varchar, description: Link to it}
+      - {name: note, data_type: varchar, description: What a reader needs to know about the figure}
+
 unit_tests:
   - name: a_rise_is_measured_against_last_years_total
     description: A $5 rise at a school that spent $100 the year before is 5%, whatever it spent this year.
@@ -304,8 +385,8 @@ exposures:
   - name: finding_page
     label: The finding
     type: dashboard
-    description: The documented amounts, each school's jumps by year, and the jump test.
-    depends_on: [ref('fct_school_records'), ref('school_sources'), ref('fct_school_cost_lines'), ref('mart_jump_history'), ref('mart_jump_test'), ref('mart_jump_test_side_checks')]
+    description: The documented amounts, each school's jumps by year, the jump test, and a longer history of jumps.
+    depends_on: [ref('fct_school_records'), ref('school_sources'), ref('fct_school_cost_lines'), ref('mart_jump_history'), ref('mart_jump_test'), ref('mart_jump_test_side_checks'), ref('mart_unassigned_jumps')]
     owner: {name: John Seals}
   - name: explore_page
     label: Explore
@@ -330,4 +411,10 @@ exposures:
     type: dashboard
     description: One page per school, with its cost lines and every team's rank.
     depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('fct_school_records'), ref('school_sources'), ref('fct_school_cost_lines'), ref('mart_budget_test_teams'), ref('stg_federal__school_totals'), ref('stg_bls__school_year_prices'), ref('report_agreement_by_school')]
+    owner: {name: John Seals}
+  - name: trends_page
+    label: Trends
+    type: dashboard
+    description: Spending, revenue and title-game audiences since 2000.
+    depends_on: [ref('mart_trends'), ref('fct_team_history'), ref('mart_title_game_viewers'), ref('money_events'), ref('stg_bls__school_year_prices'), ref('int_history_quality')]
     owner: {name: John Seals}

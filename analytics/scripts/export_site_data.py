@@ -137,6 +137,16 @@ def cost_lines(db):
         ),
         # Every public school, so no jump is shown without how common jumps were before.
         "history": rows(db, "select * from marts.mart_jump_history order by fiscal_year"),
+        # A different measure over a longer time: spending not assigned to any team, at the same 5% cutoff.
+        "unassigned_history": rows(
+            db,
+            """
+            select fiscal_year, schools, schools_with_jump
+            from marts.mart_unassigned_jumps
+            where cutoff = 0.05
+            order by fiscal_year
+            """,
+        ),
         "side_checks": rows(
             db,
             """
@@ -230,6 +240,109 @@ def budget_test(db):
             order by sport_key, school
             """,
         ),
+    }
+
+
+def trends(db):
+    """Average spending and revenue since 2000-01, for the SEC, other FBS schools and each school."""
+    seasons = [r["season"] for r in rows(db, "select distinct season, season_end_year from marts.mart_trends order by season_end_year")]
+    first = 2001
+    prices = rows(
+        db,
+        f"""
+        select max(case when season_end_year = 2025 then cpi_u end) over () / cpi_u as factor
+        from staging.stg_bls__school_year_prices
+        where season_end_year between {first} and 2025
+        order by season_end_year
+        """,
+    )
+
+    def series(sql, keys, columns):
+        out = {}
+        for r in rows(db, sql):
+            item = out.setdefault(
+                tuple(r[k] for k in keys),
+                {**{k: r[k] for k in keys}, **{c: [None] * len(seasons) for c in columns}},
+            )
+            for c in columns:
+                item[c][r["season_end_year"] - first] = r[c]
+        return list(out.values())
+
+    # Sports with at least four SEC teams today. An average of fewer says little.
+    sports = rows(
+        db,
+        """
+        select sport_key as key, sport_label as label
+        from intermediate.int_sports
+        where teams_2024_25 >= 4 and sport <> 'Other sports'
+        order by sport_label
+        """,
+    )
+    shown = ", ".join(f"'{s['key']}'" for s in sports)
+    return {
+        "seasons": seasons,
+        "to_2025_dollars": [round(p["factor"], 12) for p in prices],
+        "other_schools": db.execute("select max(schools) from staging.stg_federal__other_school_history").fetchone()[0],
+        "events": rows(db, "select season, short_label as label, what_happened as text, source_name, source_url from raw.money_events order by season"),
+        "gaps": rows(db, "select school, season from intermediate.int_history_quality where partial_filing order by school"),
+        # Share of SEC teams whose revenue equals their spending to the dollar.
+        "matching_revenue": [
+            r["share"]
+            for r in rows(
+                db,
+                """
+                select round(avg(case when revenue_equals_spending then 1.0 else 0.0 end), 4) as share
+                from marts.fct_team_history
+                group by season_end_year
+                order by season_end_year
+                """,
+            )
+        ],
+        "sports": sports,
+        "groups": series(
+            f"""
+            select
+                school_group as "group", trend_key as key, season_end_year, counted,
+                average_spending_usd as spending, average_revenue_usd as revenue,
+                round(share_revenue_equals_spending, 4) as matching
+            from marts.mart_trends
+            where trend_key in ('all-teams', 'department', {shown})
+            order by school_group desc, trend_key, season_end_year
+            """,
+            ["group", "key"],
+            ["counted", "spending", "revenue", "matching"],
+        ),
+        "schools": series(
+            f"""
+            select school, 'all-teams' as key, season_end_year, team_spending_usd as spending, team_revenue_usd as revenue
+            from intermediate.int_history_quality where not partial_filing
+            union all
+            select school, 'department', season_end_year, spending_usd, revenue_usd
+            from intermediate.int_history_quality where totals_usable
+            union all
+            select school, sport_key, season_end_year, spending_usd, revenue_usd
+            from marts.fct_team_history where sport_key in ({shown})
+            order by 1, 2, 3
+            """,
+            ["school", "key"],
+            ["spending", "revenue"],
+        ),
+    }
+
+
+def viewers(db):
+    """Title-game audiences by sport, each with its source."""
+    return {
+        "games": rows(
+            db,
+            """
+            select
+                sport_key as sport, year, viewers, network, counting_method as counted, source_name, source_url,
+                source_date, other_count, other_source_name, other_source_url, note
+            from marts.mart_title_game_viewers
+            order by sport_key, year
+            """,
+        )
     }
 
 
@@ -330,6 +443,8 @@ FILES = {
     "cost_lines.json": cost_lines,
     "school_records.json": school_records,
     "budget_test.json": budget_test,
+    "trends.json": trends,
+    "viewers.json": viewers,
     "model_map.json": model_map,
 }
 

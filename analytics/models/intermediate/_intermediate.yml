@@ -59,3 +59,13 @@ models:
           - not_null
           - between:
               arguments: {min_value: 0, max_value: 1}
+
+  - name: int_history_quality
+    description: Which school-years since 2000-01 can be used, by two rules that apply to every school.
+    columns:
+      - name: partial_filing
+        description: True when an early filing holds under half of the next year's team spending
+        data_tests: [not_null]
+      - name: totals_usable
+        description: True when teams plus unassigned costs equal the school's total, from 2003-04 on
+        data_tests: [not_null]

@@ -31,7 +31,7 @@ seeds:
                 values: ["Facilities, Debt Service, and Equipment", "Other Expenses", "Institutional NIL Revenue Share", "Total expenses"]
 
   - name: raw_consumer_prices
-    description: Monthly consumer prices (CPI-U, all items), from the U.S. Bureau of Labor Statistics.
+    description: Monthly consumer prices (CPI-U, all items) since 1999, from the U.S. Bureau of Labor Statistics.
     config:
       column_types: {cpi_u: double}
 
@@ -56,7 +56,7 @@ seeds:
       column_types: {points_2017_19: double, points_2022_25: double, points_2023_26: double}
 
   - name: sport_names
-    description: One name for each sport. The federal files relabeled track and swimming in 2021-22.
+    description: One name for each sport. The federal files changed their labels for track, swimming and diving more than once.
     columns:
       - name: source_label
         data_tests: [not_null, unique]
@@ -116,5 +116,54 @@ seeds:
         data_tests:
           - relationships:
               arguments: {to: ref('school_records'), field: school}
+      - name: source_url
+        data_tests: [not_null]
+
+  - name: raw_federal_history_teams
+    description: >
+      Team spending, revenue and athletes at the 16 schools now in the SEC, 2000-01 to 2024-25, from
+      the U.S. Department of Education's Equity in Athletics files. Values and labels are as published.
+      Texas A&M, Missouri, Oklahoma and Texas are included in every year, before and after they joined.
+    config:
+      column_types: {spending_men: bigint, spending_women: bigint, revenue_men: bigint, revenue_women: bigint, athletes_men: integer, athletes_women: integer}
+
+  - name: raw_federal_history_school_totals
+    description: >
+      Everything each of those athletic departments spent and took in, and the parts not assigned to a
+      team. Same files. The first three years are incomplete, and empty cells are left empty.
+    config:
+      column_types: {spending_total: bigint, spending_not_by_team: bigint, revenue_total: bigint, revenue_not_by_team: bigint}
+
+  - name: raw_federal_history_other_schools
+    description: >
+      The same figures added up by sport for 91 schools outside the SEC that were in the top division
+      (FBS) in all 25 years. Added up outside this project, leaving out 7 partial filings from before
+      2004-05, by the same rule used for the SEC schools.
+    config:
+      column_types: {schools: integer, teams: integer, spending: bigint, revenue: bigint}
+    columns:
+      - name: sex
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["men", "women"]}
+
+  - name: title_game_viewers
+    description: >
+      Average U.S. audience of each sport's title game or final series, entered by hand from the page
+      named in each row. A second published count is given where one was found. Years without a figure
+      we could check are left empty.
+    config:
+      column_types: {year: integer, viewers_millions: double, other_count_millions: double, source_date: varchar, note: varchar, network: varchar}
+    columns:
+      - name: sport_key
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["football-men", "basketball-men", "basketball-women", "softball-women", "baseball-men"]}
+
+  - name: money_events
+    description: Dated events marked on the Trends charts.
+    columns:
+      - name: season
+        data_tests: [not_null, unique]
       - name: source_url
         data_tests: [not_null]
