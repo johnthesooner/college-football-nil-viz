@@ -7,13 +7,14 @@ Colleges could start paying athletes directly on July 1, 2025. Before that, Miss
 This is an interactive analysis built on dbt, SQL and Next.js. It covers 261 teams at 16 schools over seven years, with trends back to 2000-01, title-game viewers for five sports, and a forecast that shows its own past misses.
 
 <p align="center">
-  <img src="docs/screenshots/explore.png" alt="The Explore page: filters for sport, schools and measure above a trend chart and a ranking" width="100%">
+  <img src="docs/clip.gif" alt="A tour: Oklahoma's $0 athlete-pay line turns over to show a preliminary $32.0 million, a round of the spot-it game, a drawn guess against the real spending line, and Oklahoma against Texas sport by sport" width="100%">
 </p>
 
 | Page | What you can do there |
 |---|---|
-| **Finding** `/` | See the documents, every cost jump by school and year, and a test you can try to break |
+| **Finding** `/` | Turn over the $0 line, try to spot the NIL money from the cost charts alone, and draw your guess at how spending grew. The documents and every school's record follow |
 | **Schools** `/schools` | Open a page for any of the 16 schools: its athlete-pay record, its cost lines, and how every team's budget ranks |
+| **Rivals** `/rivals` | Put any two schools side by side, sport by sport. Each of the 120 pairings has its own link |
 | **Explore** `/explore` | Compare team budgets by sport, school and measure. Read the SQL behind the view, share it as a link, or download the data |
 | **Trends** `/trends` | Follow spending and revenue by sport since 2000-01, after inflation, and see how many people watched each title game |
 | **Forecast** `/forecast` | See a dated forecast, how its method would have done in the past, and a what-if panel to 2034-35 |
@@ -63,6 +64,7 @@ Schools file a yearly report with the NCAA that has a line for athlete pay. For 
 ### Decisions that mattered
 
 - **Lead with documents, not the pattern.** An early version led with the empty athlete-pay line and the 2025 jumps. The first was close to true by definition, and the second left out how common jumps are. A review of the project caught both.
+- **Let readers test the finding themselves.** The front page asks which of three unnamed schools has documented NIL money before it says that charts can't tell you. The other schools are marked "not explained", "payer unknown" or "outside the books", never as free of NIL money.
 - **Rules before results.** The [budget test's rules](analytics/protocol/budget-vs-results.md) were committed before any spending was compared with results. The [cost-line test's rules](analytics/protocol/cost-line-jumps.md) were kept in a private file until after the result, so their order can't be checked here. Oklahoma was left out of the budget test because its numbers had already been seen.
 - **Keep the pass mark after a near miss.** The forecast's [rules](analytics/protocol/forecast.md) and code were committed before it was run on real figures. Missing by one result was tempting to argue with, and three of five side checks would have passed. The mark stayed.
 - **The same 16 schools in every year.** Oklahoma, Texas, Texas A&M and Missouri joined the SEC later. Counting them throughout keeps new members from looking like growth.
@@ -79,6 +81,7 @@ Schools file a yearly report with the NCAA that has a line for athlete pay. For 
 | Every figure Explore can show, SQL against the page | 57,582 compared, 0 differ |
 | The same figures, recalculated in plain Python from the source files | 57,582 compared, 0 differ |
 | Every figure calculated for the 16 school pages, redone the same way | 6,713 compared, 0 differ |
+| Every figure on the 120 rivals pages, redone the same way | 4,846 compared, 0 differ |
 | The budget test, redone the same way | 56 compared, 0 differ |
 | The forecast and its past-data test, recalculated in SQL by a script that shares no code | 1,104 past forecasts and 8 locked figures match |
 | Ten school-years before 2017-18, picked at random and traced to the original federal files, outside this repository | 114 figures, all found |
@@ -126,22 +129,25 @@ npm run analytics:check
 |---|---|
 | `npm run analytics:build` | Builds and tests every table |
 | `npm run analytics:export` | Writes the site's data from those tables |
-| `npm run analytics:check` | Rechecks the budget test, the forecast, the site's data, and every Explore and school-page figure |
+| `npm run analytics:check` | Rechecks the budget test, the forecast, the site's data, and every Explore, school-page and rivals figure |
 | `npm test` | Runs the app's unit tests |
 | `npm run validate` | Checks the site's data files |
 | `npm run check:pages` | Opens every page in Chrome at four widths and checks accessibility, links, keyboard use and errors. Start the app on port 3010 first (`npm run dev -- -p 3010`) |
-| `npm run screenshots` | Retakes the pictures in this README, also from port 3010 |
+| `npm run screenshots` | Retakes the page pictures in `docs/`, also from port 3010 |
+| `npm run clip` | Records the clip above. Needs Chrome and ffmpeg |
 
 ## Where things are
 
 ```
 analytics/        dbt project: source files, models, tests, test rules, export and check scripts
 app/              pages
-components/       charts and controls (explore, trends, forecast, finding, schools, results, built)
+components/       charts and controls (story, rivals, explore, trends, forecast, finding, schools, results, built)
 lib/explore/      Explore's filters, links, calculations and SQL, as plain tested functions
 lib/trends/       averages, views and downloads for Trends
 lib/forecast/     the locked forecast and the what-if arithmetic
 lib/schools/      what each school page shows
+lib/story/        the spot-it game and draw-your-guess, as plain tested functions
+lib/rivals/       pairings, addresses and sport-by-sport comparisons
 lib/data/         typed access to the site's data
 data/real/        the site's data, with its own license
 ```

@@ -23,7 +23,8 @@ const CHROME_PATH =
 
 // The main pages are long, so their captures stop after the first screen or so.
 const PAGES = [
-  { name: "home", path: "/", wait: "svg.recharts-surface", height: 950 },
+  { name: "home", path: "/", wait: "#game svg", height: 1330 },
+  { name: "rivals", path: "/rivals", wait: "table", height: 1330 },
   { name: "explore", path: "/explore", wait: "svg.recharts-surface", height: 1330 },
   { name: "school", path: "/schools/oklahoma", wait: "svg.recharts-surface" },
   { name: "trends", path: "/trends", wait: "svg.recharts-surface", height: 1330 },
