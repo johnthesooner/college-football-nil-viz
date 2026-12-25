@@ -44,7 +44,7 @@ for (const path of PAGES) {
     });
     await page.setViewport({ width, height: 900 });
     const response = await page.goto(BASE_URL + path, { waitUntil: "networkidle2", timeout: 60000 });
-    if (!response?.ok()) problems.push(`${where}: status ${response?.status()}`);
+    if (!response || response.status() >= 400) problems.push(`${where}: status ${response?.status()}`);
     // Open everything that starts closed, so it is checked too.
     await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
 
