@@ -32,12 +32,14 @@ export function ModelMap() {
                 if (!parent) return null;
                 const on = related.has(n.name) && related.has(name);
                 const [x1, y1] = [x(parent) + BOX.width, y(parent) + BOX.height / 2];
-                const [x2, y2] = [x(n), y(n) + BOX.height / 2];
-                const bend = Math.min(60, (x2 - x1) / 2);
+                // Two tables in one column are joined around the outside, on the right.
+                const sameColumn = parent.column === n.column;
+                const [x2, y2] = [sameColumn ? x1 : x(n), y(n) + BOX.height / 2];
+                const bend = sameColumn ? 24 : Math.min(60, (x2 - x1) / 2);
                 return (
                   <path
                     key={`${name}-${n.name}`}
-                    d={`M${x1},${y1} C${x1 + bend},${y1} ${x2 - bend},${y2} ${x2},${y2}`}
+                    d={`M${x1},${y1} C${x1 + bend},${y1} ${sameColumn ? x2 + bend : x2 - bend},${y2} ${x2},${y2}`}
                     fill="none"
                     stroke={on ? CHART.accent : CHART.border}
                     strokeWidth={on ? 1.75 : 1}
@@ -123,7 +125,7 @@ export function ModelMap() {
                 role="region"
                 aria-label={`Columns of ${node.name}`}
               >
-                <table className="w-full text-left text-xs">
+                <table className="w-full min-w-[30rem] text-left text-xs">
                   <thead className="sticky top-0 bg-surface-2 text-muted">
                     <tr>
                       <th scope="col" className="px-3 py-2 font-medium">Column</th>
