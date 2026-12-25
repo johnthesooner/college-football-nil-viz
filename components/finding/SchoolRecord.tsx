@@ -5,7 +5,7 @@ import { AutoSizer } from "@/components/charts/AutoSizer";
 import { ChartLegend } from "@/components/charts/ChartLegend";
 import { CHART, HIGHLIGHT } from "@/components/charts/palette";
 import { Sources } from "@/components/ui/Sources";
-import { COST_YEARS, type SchoolCostLines } from "@/lib/data/costLines";
+import { COST_YEARS, getEarlierJumps, type SchoolCostLines } from "@/lib/data/costLines";
 import { getRise } from "@/lib/data/finances";
 import { formatDollars } from "@/lib/explore/compute";
 import { niceAxis } from "@/lib/explore/scale";
@@ -38,22 +38,24 @@ export function SchoolRecord({
   showAmounts?: boolean;
 }) {
   const rise = getRise(school);
+  const earlier = getEarlierJumps(school.school);
   return (
     <div>
       {(showAmounts || school.nil_link) && (
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
           {showAmounts && (
             <>
               <Fact label="Athlete-pay line">
                 {school.athlete_pay_line === 0 ? "$0" : formatDollars(school.athlete_pay_line)}
               </Fact>
-              <Fact label="General line that jumped">
+              <Fact label="Cost line that jumped in 2025">
                 {rise === null ? "None" : `${school.general_line}, +${formatDollars(rise)}`}
               </Fact>
+              <Fact label="Earlier jumps">{earlier.length > 0 ? earlier.join(", ") : "None since 2020"}</Fact>
             </>
           )}
           {school.nil_link && (
-            <Fact label={showAmounts ? "Is it NIL money?" : "Is the jump NIL money?"}>
+            <Fact label="Is the 2025 jump NIL money?">
               <span className="inline-flex items-center gap-1.5">
                 <span
                   aria-hidden

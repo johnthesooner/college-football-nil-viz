@@ -2,9 +2,11 @@
 
 export const SITE = {
   name: "NIL in the Books",
+  /** The main finding, as the front page and the share image state it. */
+  finding: "At least three schools had NIL money on their books before direct pay began",
   /** One line for search results and link previews. */
   description:
-    "Colleges can now pay athletes. This project reads the financial reports of the Southeastern Conference to see where the money shows up, across 261 team budgets and seven years.",
+    "Colleges can now pay athletes. This project reads the financial reports of Southeastern Conference schools to see where the money shows up, across 261 team budgets and seven years.",
   author: "John Seals",
   linkedin: "https://www.linkedin.com/in/johnparkerseals/",
   github: "https://github.com/johnthesooner",

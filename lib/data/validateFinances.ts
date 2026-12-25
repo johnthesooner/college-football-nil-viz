@@ -1,5 +1,5 @@
-// Integrity rules for the REAL finance data. Shared by scripts/validate-seed.ts
-// (predev/prebuild) and finances.test.ts, like the sample-data rules.
+// Integrity rules for the school finance data. Shared by scripts/validate-data.ts
+// (predev/prebuild) and finances.test.ts.
 import type { SecFinancesFile, SourceRef } from "@/lib/types";
 
 function isHttpUrl(value: string): boolean {
@@ -13,7 +13,7 @@ function isHttpUrl(value: string): boolean {
 /** Every problem in the file, as readable strings. Empty means valid. */
 export function collectFinanceErrors(file: SecFinancesFile): string[] {
   const errors: string[] = [];
-  const { _meta: meta, schools, jump_test: test, ou_sports: sports, unpaid_index: index } = file;
+  const { _meta: meta, schools, ou_sports: sports, unpaid_index: index } = file;
   const checkSource = (label: string, s: SourceRef) => {
     if (!s.name.trim()) errors.push(`${label}: a source has no name`);
     if (!isHttpUrl(s.url)) errors.push(`${label}: source url is not http(s): "${s.url}"`);
@@ -48,14 +48,12 @@ export function collectFinanceErrors(file: SecFinancesFile): string[] {
     if (s.general_line_fy2024 !== null && s.general_line_fy2025 !== null && s.general_line_fy2025 <= s.general_line_fy2024) {
       errors.push(`${s.school}: a jump must be a rise`);
     }
-    if ((s.known_nil_money === null) !== (s.known_nil_money_note === null)) {
-      errors.push(`${s.school}: known_nil_money needs a note that says what it counts`);
+    if (s.nil_money) {
+      if (s.nil_money.amount <= 0) errors.push(`${s.school}: nil_money must be a positive amount`);
+      if (!s.nil_money.note.trim()) errors.push(`${s.school}: nil_money needs a note that says what it counts`);
+      checkSource(`${s.school} nil_money`, s.nil_money.source);
     }
   }
-
-  if (test.years.length < 3) errors.push("jump_test: need the latest year and the two before it");
-  if (test.years.some((y) => y.jumps < 0 || y.jumps > test.schools_tested)) errors.push("jump_test: impossible count");
-  if (test.near_miss.rise >= test.cutoff) errors.push("jump_test: a near miss must be under the cutoff");
 
   if (file.ou_sources.length === 0) errors.push("ou_sources: no source");
   for (const ref of file.ou_sources) checkSource("ou_sources", ref);

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { getEarlierJumps } from "@/lib/data/costLines";
 import { getRise } from "@/lib/data/finances";
 import { formatChange, formatDollars, ordinal } from "@/lib/explore/compute";
 import { FIRST_SEASON, LATEST_SEASON } from "@/lib/explore/data";
@@ -26,7 +27,7 @@ export default async function SchoolImage({ params }: { params: Promise<{ slug: 
           },
           {
             value: rise === null ? "No jump" : `+${formatDollars(rise)}`,
-            label: rise === null ? "in any general cost line" : `in ${finance.general_line?.toLowerCase()}`,
+            label: `${rise === null ? "in general costs" : `in ${finance.general_line?.toLowerCase()}`}, 2025. Earlier jumps: ${getEarlierJumps(school).join(", ") || "none"}`,
           },
         ]
       : []),

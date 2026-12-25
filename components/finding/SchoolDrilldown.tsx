@@ -2,63 +2,94 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChartLegend } from "@/components/charts/ChartLegend";
-import { LINK, SchoolRecord } from "@/components/finding/SchoolRecord";
-import { getSchoolCostLines } from "@/lib/data/costLines";
-import { getRise, getSchoolFinances } from "@/lib/data/finances";
-import { formatDollars } from "@/lib/explore/compute";
+import { SchoolRecord } from "@/components/finding/SchoolRecord";
+import { getSchoolCostLines, JUMP_HISTORY, JUMP_RULE, JUMP_YEARS } from "@/lib/data/costLines";
+import { getSchoolFinances } from "@/lib/data/finances";
 import { schoolSlug } from "@/lib/explore/view";
-import type { ConfidenceLevel } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, formatPercent } from "@/lib/utils";
 
-/** Pick a school on the left, see its cost lines and what the records say on the right. */
+/** Every jump at every school, by year. Picking a school shows its cost lines and what the records say. */
 export function SchoolDrilldown() {
   const schools = getSchoolFinances();
   const [picked, setPicked] = useState(schools[0].school);
   const school = schools.find((s) => s.school === picked) ?? schools[0];
-  const largest = Math.max(...schools.map((s) => getRise(s) ?? 0));
-  const levels = (Object.keys(LINK) as ConfidenceLevel[]).filter((l) => schools.some((s) => s.nil_link === l));
 
   return (
-    <div className="grid gap-8 lg:grid-cols-5">
-      <div className="min-w-0 lg:col-span-2">
-        <h3 className="mb-2 text-sm font-semibold text-text-primary">Rise in one general cost line, fiscal 2025</h3>
-        <ChartLegend items={levels.map((l) => LINK[l])} />
-        <ul>
-          {schools.map((s) => {
-            const rise = getRise(s);
-            const active = s.school === school.school;
-            return (
-              <li key={s.school}>
-                <button
-                  type="button"
-                  aria-pressed={active}
+    <div className="grid gap-8 lg:grid-cols-2">
+      <div className="min-w-0">
+        <table className="w-full table-fixed border-separate border-spacing-x-0.5 border-spacing-y-0.5 text-xs">
+          <caption className="mb-3 text-left text-xs leading-relaxed text-muted">
+            A filled square is a jump: a broad cost group rose by at least {formatPercent(JUMP_RULE.cutoff)} of
+            everything the school spent the year before.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" className="w-28 pb-1 text-left font-medium text-muted sm:w-36">
+                School
+              </th>
+              {JUMP_YEARS.map((y) => (
+                <th key={y} scope="col" className="pb-1 text-center font-medium text-muted">
+                  {y}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {schools.map((s) => {
+              const active = s.school === school.school;
+              const rises = getSchoolCostLines(s.school)?.rise_share.slice(1) ?? [];
+              return (
+                <tr
+                  key={s.school}
                   onClick={() => setPicked(s.school)}
-                  className={cn(
-                    "grid w-full grid-cols-[7.5rem_1fr_4rem] items-center gap-2 rounded px-2 text-left text-xs transition-colors",
-                    active ? "bg-surface-2 text-text-primary" : "text-text-secondary hover:bg-surface-2",
-                  )}
+                  className={cn("cursor-pointer", active ? "bg-surface-2" : "hover:bg-surface-2")}
                 >
-                  <span className={cn("truncate", active && "font-semibold")}>{s.school}</span>
-                  <span className="relative block h-6" aria-hidden>
-                    {rise !== null && s.nil_link && (
-                      <span
-                        className="absolute inset-y-1 left-0 rounded-r"
-                        style={{ width: `${(rise / largest) * 100}%`, background: LINK[s.nil_link].color }}
-                      />
-                    )}
-                  </span>
-                  <span className={cn("text-right tabular-nums", rise === null && "text-muted")}>
-                    {rise === null ? "no jump" : `+${formatDollars(rise)}`}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                  <th scope="row" className="p-0 text-left font-normal">
+                    <button
+                      type="button"
+                      aria-pressed={active}
+                      className={cn(
+                        "block min-h-6 w-full truncate rounded px-1.5 text-left",
+                        active ? "font-semibold text-accent" : "text-text-secondary",
+                      )}
+                    >
+                      {s.school}
+                    </button>
+                  </th>
+                  {rises.map((rise, i) => {
+                    const jumped = (rise ?? 0) >= JUMP_RULE.cutoff;
+                    return (
+                      <td
+                        key={JUMP_YEARS[i]}
+                        className={cn(
+                          "h-6 rounded-sm text-center tabular-nums",
+                          jumped ? "bg-accent font-semibold text-background" : "bg-surface-2/60",
+                        )}
+                      >
+                        {jumped ? formatPercent(rise ?? 0) : <span className="sr-only">No jump</span>}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+          <tfoot>
+            <tr className="text-sm font-semibold text-text-primary">
+              <th scope="row" className="px-1.5 pt-2 text-left">
+                Schools
+              </th>
+              {JUMP_HISTORY.map((y) => (
+                <td key={y.fiscal_year} className="pt-2 text-center tabular-nums">
+                  {y.schools_with_jump}
+                </td>
+              ))}
+            </tr>
+          </tfoot>
+        </table>
       </div>
 
-      <div className="min-w-0 lg:col-span-3" aria-live="polite">
+      <div className="min-w-0" aria-live="polite">
         <h3 className="mb-2 text-lg font-semibold text-text-primary">{school.school}</h3>
         <SchoolRecord school={school} lines={getSchoolCostLines(school.school)} />
         <p className="mt-3 text-sm">

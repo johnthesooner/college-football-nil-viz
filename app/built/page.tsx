@@ -14,7 +14,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "How it was built",
   description:
-    "The SQL models, tests and checks behind every number: a dbt project on DuckDB that builds the site's data and fails if the two disagree.",
+    "The SQL models, tests and checks behind the numbers: a dbt project on DuckDB that builds the site's data and fails if the two disagree.",
   alternates: { canonical: "/built" },
 };
 
@@ -22,12 +22,12 @@ const STEPS = [
   {
     icon: FlaskConical,
     title: "Rules come first",
-    text: "Each test had its rules written down before the comparison was made. One of the two failed, and the site says so.",
+    text: "Both tests had rules first, and one failed. You can check the order for the budget test in the code history. For the cost-line test, you have only our word.",
   },
   {
     icon: Boxes,
     title: "SQL feeds the charts",
-    text: "dbt models turn the source files into tables. The charts read an export of those tables.",
+    text: "dbt models turn the source files into tables. The pages read an export of those tables.",
   },
   {
     icon: ListChecks,
@@ -36,8 +36,8 @@ const STEPS = [
   },
   {
     icon: GitCommitHorizontal,
-    title: "Each change is rechecked",
-    text: "GitHub rebuilds the tables, runs every query the Explore page can show, and fails if a number differs.",
+    title: "One command rechecks it all",
+    text: "It runs every query Explore can show, recalculates the figures from the source files, and fails if one differs. GitHub is set to run it on each change.",
   },
 ];
 
@@ -50,7 +50,7 @@ export default function BuiltPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <PageHeader
         title="How it was built"
-        subtitle={`${models} SQL models with ${TEST_COUNT} tests, written in dbt and run on DuckDB, make the charts on every page but Oklahoma. Single cost lines and school statements were read from documents, and each is listed with its source.`}
+        subtitle={`${models} SQL models with ${TEST_COUNT} tests, written in dbt and run on DuckDB, feed every page but Oklahoma. That page, and the counts under “What a second check confirmed”, come from study files that aren't in this project's code. Amounts from documents were entered by hand, each with its source.`}
       />
 
       <div className="space-y-6">

@@ -1,23 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Banknote, CircleHelp, Landmark, TrendingUp } from "lucide-react";
-import type { ConfidenceLevel } from "@/lib/types";
+import { ArrowRight } from "lucide-react";
+import type { ConfidenceLevel, NilMoney } from "@/lib/types";
 import { CutoffTest } from "@/components/finding/CutoffTest";
 import { SchoolDrilldown } from "@/components/finding/SchoolDrilldown";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { ConfidenceBadge } from "@/components/ui/ConfidenceBadge";
+import { SourceLink } from "@/components/ui/SourceLink";
 import { Sources } from "@/components/ui/Sources";
-import { StatCard } from "@/components/ui/StatCard";
-import { getCaveats, getFinancesMeta, getFinanceSummary, getJumpTest, getRise, getSchoolFinances } from "@/lib/data/finances";
+import { getEarlierJumps, getNearMiss, JUMP_HISTORY, JUMP_RULE } from "@/lib/data/costLines";
+import { getCaveats, getDocumentedMoney, getFinancesMeta, getFinanceSummary, getRise, getSchoolFinances } from "@/lib/data/finances";
 import { SITE } from "@/lib/site";
-import { formatLongDate, formatMillions, formatPercent, joinWords } from "@/lib/utils";
+import { formatLongDate, formatMillions, formatPercent, joinWords, lowerFirst } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: { absolute: `${SITE.name}: athlete pay rarely shows in college finance reports` },
+  title: { absolute: `${SITE.name}: ${lowerFirst(SITE.finding)}` },
   description:
-    "Where 15 public Southeastern Conference schools recorded athlete pay in fiscal 2025, from their NCAA financial reports.",
+    "Missouri, Oklahoma and Mississippi State counted money for athletes' deals among their own costs before July 1, 2025. The athlete-pay line in their NCAA reports shows $0.",
   alternates: { canonical: "/" },
+};
+
+/** What each documented amount counts. They differ, so the page never adds them. */
+const KIND: Record<NilMoney["kind"], string> = {
+  invoices: "Invoices",
+  preliminary_total: "Preliminary total",
+  cost_rise: "Rise in one cost line",
 };
 
 /** Hover text for the badge, which on this page rates the link to NIL, not the amount. */
@@ -32,58 +40,64 @@ export default function HomePage() {
   const meta = getFinancesMeta();
   const summary = getFinanceSummary();
   const schools = getSchoolFinances();
-  const test = getJumpTest();
+  const money = getDocumentedMoney();
+  const miss = getNearMiss();
+  const [before, last, now] = JUMP_HISTORY.slice(-3).map((y) => y.schools_with_jump);
+  const rebound = JUMP_HISTORY.find((y) => y.fiscal_year === 2022)!.schools_with_jump;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <PageHeader
-        title="Athlete pay rarely shows in college finance reports"
-        subtitle={`Schools file a yearly financial report with the NCAA. It has a line for paying athletes for their name, image and likeness (NIL). In fiscal 2025, ${summary.on_pay_line.length} of ${summary.schools} public schools in the Southeastern Conference (SEC) used it. Meanwhile, a general cost line jumped at ${summary.jumped}.`}
+        title={SITE.finding}
+        subtitle={`Colleges could start paying athletes directly on July 1, 2025. Before that, ${joinWords(money.map((m) => m.school))} already counted money for athletes' name, image and likeness (NIL) deals among their own costs. Their yearly reports to the NCAA have a line for athlete pay, and it shows $0 at all three.`}
       />
 
       <div className="space-y-6">
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard
-            label="Used the athlete-pay line"
-            value={`${summary.on_pay_line.length} of ${summary.schools}`}
-            icon={Landmark}
-            caption={`${joinWords(summary.on_pay_line)}, for ${formatMillions(summary.pay_line_total)}. The other ${summary.schools - summary.on_pay_line.length} show $0. Most closed their books the day before direct pay began.`}
-          />
-          <StatCard
-            label="Had a general cost line jump"
-            value={`${summary.jumped} of ${summary.schools}`}
-            icon={TrendingUp}
-            caption={`One line rose in a year by at least ${formatPercent(test.cutoff)} of everything the school spent the year before.`}
-          />
-          <StatCard
-            label="Have tied the jump to NIL"
-            value={`${summary.explained.length} of ${summary.jumped}`}
-            icon={CircleHelp}
-            caption={`${joinWords(summary.explained)}.`}
-          />
-          <StatCard
-            label="NIL money off the line"
-            value={`About $${Math.round(summary.off_pay_line / 1e6)}M`}
-            icon={Banknote}
-            badge={<ConfidenceBadge level="estimated" />}
-            caption={`Fiscal 2025, at ${joinWords(summary.off_pay_line_schools)}. A mix of invoices, a cost rise and a preliminary total.`}
-          />
+        <section aria-label="Documented NIL money, fiscal 2025">
+          <ul className="grid gap-4 md:grid-cols-3">
+            {money.map((m) => (
+              <li key={m.school} className="flex flex-col rounded-xl border border-border bg-surface p-5">
+                <span className="text-sm font-semibold text-text-primary">{m.school}</span>
+                <span className="mt-2 text-3xl font-bold text-accent">
+                  {m.kind === "cost_rise" && "+"}
+                  {formatMillions(m.amount)}
+                </span>
+                <span className="text-sm font-medium text-text-secondary">{KIND[m.kind]}</span>
+                <span className="mb-2 mt-2 text-sm leading-relaxed text-text-secondary">{m.note}</span>
+                <span className="mt-auto">
+                  <SourceLink url={m.source.url} name={m.source.name} />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-text-secondary">
+            Each amount measures something different, so they can&apos;t be added together.
+          </p>
         </section>
 
-        <Card title="Where did the money go? Pick a school" subtitle="All 15 public SEC schools, from their NCAA reports.">
+        <Card
+          title="Can you spot it in the books? Not reliably"
+          subtitle={`General costs jumped at ${now} of ${summary.schools} public schools in the Southeastern Conference (SEC) in 2025. They also jumped at ${last} in 2024, ${before} in 2023 and ${rebound} in 2022, when spending came back after COVID. Pick a school to see its record.`}
+        >
           <SchoolDrilldown />
-          <details className="mt-6 border-t border-border pt-4 text-sm text-text-secondary">
+          <p className="mt-6 border-t border-border pt-4 text-sm leading-relaxed text-text-secondary">
+            Only {joinWords(summary.on_pay_line)} used the athlete-pay line, for {formatMillions(summary.pay_line_total)}{" "}
+            in July and August 2025. A $0 at the other {summary.schools - summary.on_pay_line.length} doesn&apos;t mean a
+            report is wrong. Most of them closed their books on June 30, the day before direct pay began.
+          </p>
+          <details className="mt-4 text-sm text-text-secondary">
             <summary className="cursor-pointer font-medium text-accent">Show all 15 schools in a table</summary>
             <p className="my-3 text-xs text-muted">
-              The badge rates how sure we are that the rise is NIL money, not the dollar amount.
+              The badge rates how sure we are that the 2025 rise is NIL money, not the dollar amount.
             </p>
-          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="All 15 schools">
+          <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="All 15 schools">
             <table className="w-full min-w-[52rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
                   <th scope="col" className="py-2 pr-4 font-medium">School</th>
                   <th scope="col" className="py-2 pr-4 text-right font-medium">Athlete-pay line</th>
-                  <th scope="col" className="py-2 pr-4 font-medium">General line that jumped</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">Cost line that jumped in 2025</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">Earlier jumps</th>
                   <th scope="col" className="py-2 pr-4 font-medium">Is it NIL?</th>
                   <th scope="col" className="py-2 pr-4 font-medium">What the records say</th>
                   <th scope="col" className="py-2 font-medium">Sources</th>
@@ -110,6 +124,9 @@ export default function HomePage() {
                           </>
                         )}
                       </td>
+                      <td className="py-3 pr-4 tabular-nums text-text-secondary">
+                        {getEarlierJumps(s.school).join(", ") || "None"}
+                      </td>
                       <td className="py-3 pr-4">
                         {s.nil_link && <ConfidenceBadge level={s.nil_link} title={LINK_MEANING[s.nil_link]} />}
                       </td>
@@ -127,31 +144,31 @@ export default function HomePage() {
         </Card>
 
         <Card
-          title={`Is 2025 really different? ${test.passed ? "Yes, by our rule" : "By our rule, narrowly not"}`}
-          subtitle="Move the cutoff to see how much the answer depends on it."
+          title="Our test of the pattern failed, narrowly"
+          subtitle="Move the cutoff to see how easily the answer changes."
         >
           <p className="mb-6 max-w-3xl text-sm leading-relaxed text-text-secondary">
-            If cost lines jump every year, a jump says little. So before comparing {test.schools_tested} more schools we
-            set a rule: at a {formatPercent(test.cutoff)} cutoff, jumps had to be at least twice as common in fiscal
-            2025 as in the two years before. They were {test.ratio.toFixed(1)} times as common.{" "}
-            {test.near_miss.school} just missed the cutoff, at {(test.near_miss.rise * 100).toFixed(2)}%. A result
-            this easy to flip can&apos;t settle the question, so we rely on what schools say themselves.
+            Our rule: among ten schools we hadn&apos;t looked at yet, jumps had to be at least twice as common in 2025
+            as in the two years before. They were {JUMP_RULE.ratio?.toFixed(1)} times as common. {miss.school} missed
+            the {formatPercent(JUMP_RULE.cutoff)} cutoff at {(miss.rise * 100).toFixed(2)}%, and counting it would
+            have passed the test. A result this fragile can&apos;t settle the question, so this page leads with
+            documents instead.
           </p>
-          <CutoffTest tested={test.schools_tested} ratioNeeded={test.ratio_needed} />
+          <CutoffTest />
         </Card>
 
         <section aria-label="Go deeper" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <NextStep href="/schools" title="Find your school">
-            One page for each of the 16 SEC schools, with its athlete-pay record and every team.
+            A page for each of the 16 SEC schools.
           </NextStep>
           <NextStep href="/explore" title="Explore 261 team budgets">
-            Compare any team across all 16 SEC schools over seven years, and share the view.
+            Compare any team across seven years.
           </NextStep>
-          <NextStep href="/results" title="Did bigger budgets buy better finishes?">
-            We tested 224 teams under rules set in advance. Faster growth went with better finishes.
+          <NextStep href="/results" title="Do growing budgets go with better finishes?">
+            A test across 224 teams.
           </NextStep>
           <NextStep href="/oklahoma" title="Oklahoma, team by team">
-            Budgets for teams that get no shared revenue grew more slowly than at SEC peers.
+            One school in depth.
           </NextStep>
         </section>
 

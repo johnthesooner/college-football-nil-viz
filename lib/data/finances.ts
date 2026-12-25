@@ -1,21 +1,22 @@
-// School-finance data access. REAL figures from data/real/, kept apart from the
-// sample seed files. Pure functions over static JSON.
+// School-finance data access: pure functions over the JSON in data/real/.
 import type {
   Caveat,
   CostJump,
   DataChecks,
   GrowthComparison,
-  JumpTest,
   OUSport,
+  NilMoney,
   RealDataMeta,
   SchoolFinance,
   SecFinancesFile,
   SourceRef,
   SpendingIndexPoint,
 } from "@/lib/types";
+import recordsJson from "@/data/real/school_records.json";
 import financesJson from "@/data/real/sec_finances.json";
 
-const file = financesJson as unknown as SecFinancesFile;
+/** The school records come from the dbt project. The rest comes from the study behind it. */
+const file = { ...financesJson, ...recordsJson } as unknown as SecFinancesFile;
 
 export function getFinancesFile(): SecFinancesFile {
   return file;
@@ -57,14 +58,11 @@ export interface FinanceSummary {
   pay_line_total: number;
   jumped: number;
   explained: string[];
-  off_pay_line: number;
-  off_pay_line_schools: string[];
 }
 
 export function getFinanceSummary(): FinanceSummary {
   const all = getSchoolFinances();
   const paid = all.filter((s) => s.athlete_pay_line > 0);
-  const known = all.filter((s) => s.known_nil_money !== null);
   return {
     schools: all.length,
     on_pay_line: paid.map((s) => s.school),
@@ -74,34 +72,15 @@ export function getFinanceSummary(): FinanceSummary {
     explained: all
       .filter((s) => s.nil_link === "reported" || s.nil_link === "confirmed")
       .map((s) => s.school),
-    off_pay_line: known.reduce((sum, s) => sum + (s.known_nil_money ?? 0), 0),
-    off_pay_line_schools: known.map((s) => s.school),
   };
 }
 
-export interface JumpTestResult extends JumpTest {
-  latest: number;
-  prior_average: number;
-  ratio: number;
-  passed: boolean;
-  /** Whether the test would pass if the near miss counted as a jump. */
-  passes_with_near_miss: boolean;
-}
-
-/** Latest year against the average of the two years before it. */
-export function getJumpTest(): JumpTestResult {
-  const t = file.jump_test;
-  const [a, b, latest] = t.years.slice(-3).map((y) => y.jumps);
-  const prior_average = (a + b) / 2;
-  const ratio = latest / prior_average;
-  return {
-    ...t,
-    latest,
-    prior_average,
-    ratio,
-    passed: ratio >= t.ratio_needed,
-    passes_with_near_miss: (latest + 1) / prior_average >= t.ratio_needed,
-  };
+/** Schools with documented NIL money. There is no total, because each amount measures something else. */
+export function getDocumentedMoney(): ({ school: string } & NilMoney)[] {
+  const order: NilMoney["kind"][] = ["invoices", "preliminary_total", "cost_rise"];
+  return file.schools
+    .flatMap((s) => (s.nil_money ? [{ school: s.school, ...s.nil_money }] : []))
+    .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 }
 
 /** Growth in Oklahoma's spending on a sport, 2018-19 to 2024-25. */

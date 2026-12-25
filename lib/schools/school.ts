@@ -1,7 +1,7 @@
 // Everything a school's own page shows. Built from the same functions as Explore and the
 // front page, and checked against the SQL tables (npm run analytics:check).
 import { BUDGET_TEAMS } from "@/lib/data/budgetTest";
-import { getSchoolCostLines, type SchoolCostLines } from "@/lib/data/costLines";
+import { getEarlierJumps, getSchoolCostLines, type SchoolCostLines } from "@/lib/data/costLines";
 import { getFinanceSummary, getRise, getSchoolFinances } from "@/lib/data/finances";
 import {
   formatDollars,
@@ -16,7 +16,7 @@ import {
 import { ALL_TEAMS, EXPLORE, LATEST_SEASON, SCHOOLS, SEASONS } from "@/lib/explore/data";
 import { DEFAULT_VIEW, schoolSlug, serializeView, type MeasureKey, type View } from "@/lib/explore/view";
 import type { SchoolFinance } from "@/lib/types";
-import { lowerFirst } from "@/lib/utils";
+import { joinWords, lowerFirst } from "@/lib/utils";
 
 /** Below this many schools, a rank or a median says little, so it can't be a highlight. */
 export const MIN_SCHOOLS_TO_RANK = 5;
@@ -121,6 +121,12 @@ export function getSchoolProfile(slug: string): SchoolProfile | null {
   };
 }
 
+/** Jumps before fiscal 2025, in a sentence. It goes beside every 2025 jump, or lack of one. */
+export function describeEarlierJumps(school: string): string {
+  const years = getEarlierJumps(school);
+  return years.length > 0 ? `General costs also jumped in ${joinWords(years.map(String))}.` : "General costs had not jumped since at least 2020.";
+}
+
 /** Where the school's athlete pay shows up, in a sentence or two. */
 export function describeRecord({ school, finance }: Pick<SchoolProfile, "school" | "finance">): string {
   if (!finance) return `${school} is private, so its NCAA financial report is not covered here.`;
@@ -132,7 +138,7 @@ export function describeRecord({ school, finance }: Pick<SchoolProfile, "school"
     return `${school} recorded ${formatDollars(finance.athlete_pay_line)} on the athlete-pay line in fiscal 2025${alone}.${also}`;
   }
   return rise === null
-    ? `${school} shows $0 on the athlete-pay line for fiscal 2025, and no general cost line jumped.`
+    ? `${school} shows $0 on the athlete-pay line for fiscal 2025, and its general costs did not jump that year.`
     : `${school} shows $0 on the athlete-pay line for fiscal 2025, while its ${line} costs rose ${formatDollars(rise)}.`;
 }
 

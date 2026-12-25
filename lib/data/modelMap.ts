@@ -37,7 +37,7 @@ export const TEST_COUNT = file.tests;
 export const REPORT_AGREEMENT = file.report_agreement;
 
 export const LAYERS: { key: Layer; label: string; note: string }[] = [
-  { key: "source", label: "Source files", note: "As published" },
+  { key: "source", label: "Source files", note: "Published or hand-entered" },
   { key: "staging", label: "Staging", note: "Cleaned, one job each" },
   { key: "intermediate", label: "Intermediate", note: "Shared steps" },
   { key: "marts", label: "Final tables", note: "Ready to read" },

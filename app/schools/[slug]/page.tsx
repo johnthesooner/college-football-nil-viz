@@ -14,6 +14,7 @@ import { formatChange, formatDollars, ordinal } from "@/lib/explore/compute";
 import { FIRST_SEASON, LATEST_SEASON } from "@/lib/explore/data";
 import {
   describeBudgets,
+  describeEarlierJumps,
   describeRecord,
   exploreHref,
   getHighlights,
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!profile) return {};
   return {
     title: `${profile.school}: athlete pay and team budgets`,
-    description: `${describeRecord(profile)} ${describeBudgets(profile)}`,
+    description: `${describeRecord(profile)} ${profile.finance ? `${describeEarlierJumps(profile.school)} ` : ""}${describeBudgets(profile)}`,
     alternates: { canonical: `/schools/${profile.slug}` },
   };
 }
@@ -66,18 +67,18 @@ export default async function SchoolPage({ params }: Props) {
             caption={
               finance
                 ? "Fiscal 2025, in the school's NCAA report. A $0 does not mean athletes went unpaid or that the report is wrong."
-                : "Private schools don't have to release their NCAA reports."
+                : "Vanderbilt is private, and we found no public copy of its NCAA report."
             }
           />
           <StatCard
-            label="General cost line jump"
+            label="Cost line jump, 2025"
             icon={TrendingUp}
             value={!finance ? "Not covered" : rise === null ? "None" : `+${formatDollars(rise)}`}
             caption={
               rise !== null
-                ? `${finance?.general_line}, fiscal 2025 against 2024.`
+                ? `${finance?.general_line}, against fiscal 2024. ${describeEarlierJumps(school)}`
                 : finance
-                  ? "No line rose by 5% or more of the school's spending."
+                  ? `No general cost rose by 5% or more of the school's spending. ${describeEarlierJumps(school)}`
                   : "This also comes from the NCAA report."
             }
           />

@@ -6,13 +6,15 @@ import { TeamScatter } from "@/components/results/TeamScatter";
 import { Card } from "@/components/ui/Card";
 import { SourceLink } from "@/components/ui/SourceLink";
 import { StatCard } from "@/components/ui/StatCard";
-import { getCheck, getLeftOut, SIDE_CHECKS } from "@/lib/data/budgetTest";
+import { SportBars } from "@/components/results/SportBars";
+import { BY_SPORT, getCheck, getLeftOut, SIDE_CHECKS } from "@/lib/data/budgetTest";
 import { SITE } from "@/lib/site";
+import { joinWords, lowerFirst } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Did bigger budgets buy better finishes?",
+  title: "Do growing budgets go with better finishes?",
   description:
-    "Across 224 Southeastern Conference teams, faster budget growth went with better national finishes. The rules were fixed before the test was run. It shows a link, not a cause.",
+    "Across 224 Southeastern Conference teams, teams whose budgets grew faster improved more in national finish. The rules were fixed before the test was run. It shows a link, not a cause.",
   alternates: { canonical: "/results" },
 };
 
@@ -28,12 +30,15 @@ export default function ResultsPage() {
     return { label, value: c.correlation, low: c.correlation_low, high: c.correlation_high, main: isMain };
   };
   const gap = main.points_gap ?? 0;
+  const opposite = BY_SPORT.filter((s) => s.correlation < 0);
+  const sizes = BY_SPORT.map((s) => s.teams);
+  const [fewest, most] = [Math.min(...sizes), Math.max(...sizes)];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <PageHeader
-        title="Teams whose budgets grew faster also finished higher"
-        subtitle="Did the college teams that got more money do better than rivals in the same sport? Companies ask the same thing about ad spend. We wrote the rules and committed them before comparing any budgets with results."
+        title="Teams whose budgets grew faster also improved more"
+        subtitle="Did the college teams that got more money improve more than rivals in the same sport? Companies ask the same thing about ad spend. We committed the rules before comparing any spending with results."
       />
 
       <div className="space-y-6">
@@ -57,15 +62,19 @@ export default function ResultsPage() {
             caption={`${main.sports} sports at ${main.schools} schools. Oklahoma is left out, because its numbers suggested the idea.`}
           />
           <StatCard
-            label="Side checks that agree"
+            label="Variations that agree"
             icon={ShieldCheck}
             value={`${SIDE_CHECKS.filter((c) => getCheck(c.name).correlation_low > 0).length} of ${SIDE_CHECKS.length}`}
-            caption="Each has its whole range above zero. All were chosen in advance."
+            caption="All were chosen in advance. They reuse mostly the same teams, so they aren't separate confirmations."
           />
         </section>
 
         <Card title="This is a link, not proof that money wins" className="border-accent/40">
-          <ul className="grid gap-x-8 gap-y-3 text-sm leading-relaxed text-text-secondary md:grid-cols-3">
+          <ul className="grid gap-x-8 gap-y-3 text-sm leading-relaxed text-text-secondary md:grid-cols-2">
+            <li>
+              <strong className="text-text-primary">We can&apos;t say which came first.</strong> Spending and
+              finishes were measured over the same years.
+            </li>
             <li>
               <strong className="text-text-primary">Winning costs money.</strong> Deep postseason runs bring travel and
               bonuses, so better results can raise a budget too.
@@ -89,7 +98,7 @@ export default function ResultsPage() {
           >
             <TeamScatter />
           </Card>
-          <Card title="The answer holds in every check" className="min-w-0">
+          <Card title="The result holds in every variation" className="min-w-0">
             <RangeChart
               needed={NEEDED}
               rows={[
@@ -111,6 +120,13 @@ export default function ResultsPage() {
           </Card>
         </div>
 
+        <Card
+          title={`${opposite.length} of ${BY_SPORT.length} sports point the other way`}
+          subtitle={`They are ${joinWords(opposite.map((s) => lowerFirst(s.label)))}. Each sport has only ${fewest} to ${most} teams, too few to judge on its own.`}
+        >
+          <SportBars rows={BY_SPORT} />
+        </Card>
+
         <div className="grid gap-6 lg:grid-cols-2">
           <Card title="What to do with this">
             <p className="text-sm leading-relaxed text-text-secondary">
@@ -122,6 +138,7 @@ export default function ResultsPage() {
           </Card>
           <Card title="How the test was set up">
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-text-secondary">
+              <li>A budget here is what the school reported spending on the team.</li>
               <li>
                 Teams are ranked only against rivals in the same sport, so football&apos;s budget never meets
                 golf&apos;s.

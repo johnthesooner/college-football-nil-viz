@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { getEarlierJumps } from "@/lib/data/costLines";
 import { getRise } from "@/lib/data/finances";
 import { formatChange, formatDollars, ordinal } from "@/lib/explore/compute";
 import { FIRST_SEASON, LATEST_SEASON } from "@/lib/explore/data";
@@ -36,9 +37,13 @@ export default function SchoolsPage() {
                   <span className="text-right tabular-nums text-text-primary">
                     {!finance ? "Not covered" : finance.athlete_pay_line === 0 ? "$0" : formatDollars(finance.athlete_pay_line)}
                   </span>
-                  <span className="text-muted">Cost line jump</span>
+                  <span className="text-muted">Cost line jump, 2025</span>
                   <span className="text-right tabular-nums text-text-primary">
                     {!finance ? "Not covered" : rise === null ? "None" : `+${formatDollars(rise)}`}
+                  </span>
+                  <span className="text-muted">Earlier jumps</span>
+                  <span className="text-right tabular-nums text-text-primary">
+                    {!finance ? "Not covered" : getEarlierJumps(school).join(", ") || "None"}
                   </span>
                   <span className="text-muted">{teams.length} team budgets</span>
                   <span className="text-right tabular-nums text-text-primary">
@@ -53,7 +58,7 @@ export default function SchoolsPage() {
         })}
       </ul>
       <p className="mt-4 text-sm leading-relaxed text-muted">
-        Athlete pay and cost lines are for fiscal 2025, from NCAA reports. Vanderbilt is private, so its report is not
+        Athlete pay and cost lines are from NCAA reports for fiscal 2025. Earlier jumps cover fiscal 2020 to 2024. Vanderbilt is private, so its report is not
         covered. Team budgets are for {LATEST_SEASON}, from federal reports, and leave out costs a school doesn&apos;t
         assign to a team.
       </p>

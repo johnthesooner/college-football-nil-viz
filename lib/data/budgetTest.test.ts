@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getCheck, getLeftOut, SIDE_CHECKS, TESTED_SPORTS, TESTED_TEAMS } from "@/lib/data/budgetTest";
+import { BY_SPORT, getCheck, getLeftOut, SIDE_CHECKS, TESTED_SPORTS, TESTED_TEAMS } from "@/lib/data/budgetTest";
 import { pearson } from "@/lib/utils";
 
 describe("budget test", () => {
@@ -29,6 +29,18 @@ describe("budget test", () => {
     for (const type of ["school", "sport"] as const) {
       expect(getLeftOut(type).lowest).toBeLessThanOrEqual(main.correlation);
       expect(getLeftOut(type).highest).toBeGreaterThanOrEqual(main.correlation);
+    }
+  });
+  it("shows every sport, including the two that point the other way", () => {
+    expect(BY_SPORT).toHaveLength(16);
+    expect(BY_SPORT.reduce((n, s) => n + s.teams, 0)).toBe(224);
+    expect(BY_SPORT.filter((s) => s.correlation < 0).map((s) => s.label)).toEqual([
+      "Men's tennis",
+      "Women's track and cross country",
+    ]);
+    for (const { sport, correlation } of BY_SPORT) {
+      const teams = TESTED_TEAMS.filter((t) => t.sport === sport);
+      expect(pearson(teams.map((t) => t.budget_rank), teams.map((t) => t.finish_rank)), sport).toBeCloseTo(correlation, 3);
     }
   });
 });

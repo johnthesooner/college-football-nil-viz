@@ -3,6 +3,7 @@ import { SCHOOLS } from "@/lib/explore/data";
 import { parseView } from "@/lib/explore/view";
 import {
   describeBudgets,
+  describeEarlierJumps,
   describeRecord,
   exploreHref,
   getHighlights,
@@ -43,10 +44,15 @@ describe("school pages", () => {
     expect(describeRecord(page("georgia"))).toBe(
       "Georgia shows $0 on the athlete-pay line for fiscal 2025, while its fundraising and marketing costs rose $38.9M.",
     );
-    expect(describeRecord(page("alabama"))).toContain("no general cost line jumped");
+    expect(describeRecord(page("alabama"))).toContain("general costs did not jump that year");
     expect(describeRecord(page("texas"))).toContain("the only public SEC school to use it");
     expect(describeRecord(page("vanderbilt"))).toContain("is private");
     expect(describeBudgets(page("oklahoma"))).toBe("Its 17 team budgets add up to $144M, 2nd of 16 in the conference.");
+  });
+
+  it("says which earlier years also had a jump", () => {
+    expect(describeEarlierJumps("Texas")).toBe("General costs also jumped in 2022 and 2024.");
+    expect(describeEarlierJumps("Georgia")).toBe("General costs had not jumped since at least 2020.");
   });
 
   it("has no NCAA figures for Vanderbilt, and has them for every other school", () => {

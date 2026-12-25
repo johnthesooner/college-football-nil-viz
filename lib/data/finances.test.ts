@@ -2,10 +2,10 @@ import { describe, it, expect } from "vitest";
 import {
   getChecks,
   getCostJumps,
+  getDocumentedMoney,
   getFinancesFile,
   getFinanceSummary,
   getGrowthTwoWays,
-  getJumpTest,
   getOUSports,
   getRise,
   getSchoolFinances,
@@ -31,10 +31,24 @@ describe("school finances: the findings match the study", () => {
     expect([...s.explained].sort()).toEqual(["Mississippi State", "Missouri"]);
   });
 
-  it("adds the documented money that is off the pay line", () => {
-    const s = getFinanceSummary();
-    expect(s.off_pay_line).toBe(88_611_750);
-    expect([...s.off_pay_line_schools].sort()).toEqual(["Mississippi State", "Missouri", "Oklahoma"]);
+  it("shows the three documented amounts, each as a different kind and with a source", () => {
+    const money = getDocumentedMoney();
+    expect(money.map((m) => [m.school, m.amount, m.kind])).toEqual([
+      ["Missouri", 31_711_750, "invoices"],
+      ["Oklahoma", 32_000_000, "preliminary_total"],
+      ["Mississippi State", 24_900_000, "cost_rise"],
+    ]);
+    for (const m of money) expect(m.source.url, m.school).toMatch(/^https:/);
+  });
+
+  it("the three schools with documented money show $0 on the athlete-pay line, as the headline says", () => {
+    const names = getDocumentedMoney().map((m) => m.school);
+    expect(getSchoolFinances().filter((s) => names.includes(s.school)).map((s) => s.athlete_pay_line)).toEqual([0, 0, 0]);
+  });
+
+  it("Mississippi State's amount is the rise in its cost line", () => {
+    const s = getSchoolFinances().find((x) => x.school === "Mississippi State")!;
+    expect(getRise(s)).toBe(s.nil_money!.amount);
   });
 
   it("Oklahoma's link is our inference, so it never counts as explained", () => {
@@ -51,20 +65,6 @@ describe("school finances: the findings match the study", () => {
     const rises = getCostJumps().map((j) => j.rise);
     expect(rises).toEqual([...rises].sort((a, b) => b - a));
     expect(getSchoolFinances().slice(7).every((s) => getRise(s) === null)).toBe(true);
-  });
-});
-
-describe("the test set in advance", () => {
-  it("failed: 1.6 times as common, not 2", () => {
-    const t = getJumpTest();
-    expect(t.ratio).toBeCloseTo(1.6, 5);
-    expect(t.passed).toBe(false);
-  });
-
-  it("was close enough that one school would flip it", () => {
-    const t = getJumpTest();
-    expect(t.near_miss.rise).toBeLessThan(t.cutoff);
-    expect(t.passes_with_near_miss).toBe(true);
   });
 });
 
@@ -189,6 +189,15 @@ describe("validation of the real data", () => {
     const bad = clone();
     bad.growth_two_ways = bad.growth_two_ways.filter((g) => g.report === "federal");
     expect(collectFinanceErrors(bad).some((e) => e.includes("ncaa report"))).toBe(true);
+  });
+
+  it("rejects NIL money without a note or a source", () => {
+    const bad = clone();
+    const missouri = bad.schools.find((s) => s.school === "Missouri")!;
+    missouri.nil_money = { ...missouri.nil_money!, note: "", source: { name: "x", url: "none" } };
+    const errors = collectFinanceErrors(bad);
+    expect(errors.some((e) => e.includes("says what it counts"))).toBe(true);
+    expect(errors.some((e) => e.includes("Missouri nil_money: source url"))).toBe(true);
   });
 
   it("rejects a jump that has no rating for how it links to NIL", () => {

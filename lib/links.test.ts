@@ -32,7 +32,7 @@ describe("addresses", () => {
 
   it("sends every old address to a page, and keeps no page at the old one", async () => {
     const moves = await nextConfig.redirects!();
-    expect(moves.map((m) => m.source)).toEqual(["/finances", "/methodology", "/timeline", "/flow", "/nil", "/players"]);
+    expect(moves.map((m) => m.source)).toEqual(["/finances", "/methodology"]);
     for (const m of moves) {
       expect(isPage(m.destination), m.destination).toBe(true);
       expect(isPage(m.source), m.source).toBe(false);
@@ -40,36 +40,24 @@ describe("addresses", () => {
   });
 });
 
-describe("the front page and the demo", () => {
-  const usesSample = (file: string): boolean =>
-    /from "@\/lib\/data\/(players|nil|seasons|schools)"/.test(readFileSync(join(ROOT, file), "utf8"));
-  const pages = sources("app").filter((f) => f.endsWith("page.tsx"));
-
+describe("pages", () => {
   it("ships the front page visible, not behind a loading skeleton", () => {
     expect(existsSync(join(ROOT, "app/loading.tsx"))).toBe(false);
   });
 
-  it("opens on real data only", () => {
-    expect(usesSample("app/page.tsx")).toBe(false);
-  });
-
-  it("keeps the demo out of the menu, the sitemap and search results", () => {
-    const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
-    expect(read("components/layout/Nav.tsx")).not.toContain("/demo");
-    expect(sitemap().some((p) => p.url.includes("/demo"))).toBe(false);
-    expect(read("app/demo/layout.tsx")).toContain("robots: { index: false }");
-  });
-
-  it("lists every real page in the sitemap", () => {
-    const real = pages
-      .filter((f) => !f.startsWith(join("app", "demo")))
+  it("lists every page in the sitemap", () => {
+    const pages = sources("app")
+      .filter((f) => f.endsWith("page.tsx"))
       .map((f) => f.replace(/^app/, "").replace(/\/?page\.tsx$/, "") || "/")
       .flatMap((path) => (path === "/schools/[slug]" ? SCHOOL_PAGES : [path]));
-    expect(sitemap().map((p) => new URL(p.url).pathname).sort()).toEqual(real.sort());
+    expect(sitemap().map((p) => new URL(p.url).pathname).sort()).toEqual(pages.sort());
   });
 
-  it("shows sample data only under /demo, where the layout labels it", () => {
-    expect(pages.filter(usesSample).filter((f) => !f.startsWith(join("app", "demo")))).toEqual([]);
-    expect(readFileSync(join(ROOT, "app/demo/layout.tsx"), "utf8")).toContain("<DemoBar />");
+  it("points only at repository files that exist", () => {
+    const paths = [...sources("app"), ...sources("components")].flatMap((file) =>
+      [...readFileSync(join(ROOT, file), "utf8").matchAll(/\/blob\/main\/([\w./-]+)/g)].map((m) => m[1]),
+    );
+    expect(paths).toHaveLength(2);
+    for (const path of paths) expect(existsSync(join(ROOT, path)), path).toBe(true);
   });
 });

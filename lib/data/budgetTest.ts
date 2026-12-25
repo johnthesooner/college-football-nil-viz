@@ -32,14 +32,24 @@ export interface BudgetTeam {
   finish_rank: number;
 }
 
+export interface SportCorrelation {
+  sport: string;
+  label: string;
+  teams: number;
+  correlation: number;
+}
+
 interface BudgetTestFile {
   checks: BudgetCheck[];
   left_out: { type: string; lowest: number; highest: number }[];
+  by_sport: SportCorrelation[];
   teams: BudgetTeam[];
 }
 
 const file = budgetTestJson as BudgetTestFile;
 
+/** The main test inside each sport, strongest first. Too few teams each to judge alone. */
+export const BY_SPORT = file.by_sport;
 export const BUDGET_TEAMS = file.teams;
 export const TESTED_TEAMS = file.teams.filter((t) => !t.is_oklahoma);
 
