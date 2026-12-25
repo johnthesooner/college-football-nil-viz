@@ -171,7 +171,7 @@ Credit where due: the **causation** trap is handled better than most — `/metho
 - Reframe "20 years" copy (#3). ✅ done (landing)
 
 **3-day fixes**
-- Replace confirmed-tier sample sources with neutral "example" labels, or remove the confirmed tier from sample data (#2/#9).
+- Replace confirmed-tier sample sources with neutral "example" labels, or remove the confirmed tier from sample data (#2/#9). ✅ done (reported tier too; the validator now enforces it)
 - Grey/dash the pre-2018 transfer line as low-confidence; cite a source for 2018+ (#4).
 - Add an origin→destination **matrix/heatmap** alternative to the conference Sankey (#viz).
 - Component/interaction tests (filter→chart, row expand, empty states).

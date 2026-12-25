@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { loadSeed, collectSeedErrors, validateSeed, type SeedBundle } from "@/lib/data/validate";
 import type { NILDeal } from "@/lib/types";
+import { isExampleUrl } from "@/lib/utils";
 
 describe("seed integrity — real data", () => {
   it("the committed seed passes validation", () => {
@@ -106,5 +107,48 @@ describe("seed integrity — provenance & display rules", () => {
       source_name: null,
     }));
     expect(collectSeedErrors(bad).some((e) => e.includes('amount_type "exact" (would imply precision)'))).toBe(true);
+  });
+});
+
+describe("seed integrity — made-up rows never credit a real outlet", () => {
+  const REAL = { source_name: "A Real News Site", source_url: "https://www.a-real-news-site.com/" };
+  const EXAMPLE = { source_name: "Example: local news report", source_url: null };
+
+  it("labels every sourced sample deal as an example, with no real link", () => {
+    const sourced = loadSeed().nilDeals.data.filter((d) => d.source_name || d.source_url);
+    expect(sourced.length).toBeGreaterThan(0);
+    for (const d of sourced) {
+      expect(d.source_name).toMatch(/^Example: /);
+      if (d.source_url) expect(isExampleUrl(d.source_url)).toBe(true);
+    }
+  });
+
+  it.each([
+    ["name", { ...EXAMPLE, source_name: REAL.source_name }],
+    ["link", { ...EXAMPLE, source_url: REAL.source_url }],
+  ])("fails when a sample deal, player or season uses a real source's %s", (_, source) => {
+    const seed = loadSeed();
+    const withSource = <T,>(rows: T[]): T[] => rows.map((r, i) => (i === 0 ? { ...r, ...source } : r));
+    const errors = collectSeedErrors({
+      ...seed,
+      nilDeals: { ...seed.nilDeals, data: withSource(seed.nilDeals.data) },
+      players: { ...seed.players, data: withSource(seed.players.data) },
+      seasons: { ...seed.seasons, data: withSource(seed.seasons.data) },
+    }).filter((e) => e.includes("credits a real source"));
+    expect(errors.map((e) => e.split(":")[0]).sort()).toEqual(["nil_deals", "players", "season_summary"]);
+  });
+
+  it("fails when a file marked real still cites an example, and accepts a real source there", () => {
+    const seed = loadSeed();
+    const markedReal = (source: Partial<NILDeal>): SeedBundle => ({
+      ...seed,
+      nilDeals: {
+        _meta: { ...seed.nilDeals._meta, is_sample_data: false },
+        data: seed.nilDeals.data.map((d) => ({ ...d, ...source })),
+      },
+    });
+    const leftovers = collectSeedErrors(markedReal(EXAMPLE)).filter((e) => e.includes("still cites an example"));
+    expect(leftovers).toHaveLength(seed.nilDeals.data.length);
+    expect(collectSeedErrors(markedReal(REAL))).toEqual([]);
   });
 });

@@ -13,9 +13,9 @@
       "reported_amount": 75000,
       "amount_type": "exact",
       "confidence_level": "confirmed",
-      "source_url": "https://www.on3.com/nil/",
-      "source_name": "On3 NIL",
-      "notes": "Illustrative confirmed-tier example in a SAMPLE dataset. The source link points to a real NIL-data organization, but the dollar figure is a placeholder for layout, not a real reported amount. See /methodology."
+      "source_url": "https://example.com/",
+      "source_name": "Example: school announcement",
+      "notes": "Made-up example of a confirmed deal. The player, amount and source are not real. In real data, this row would link to the official announcement that states the amount."
     },
     {
       "deal_id": "d002",
@@ -25,9 +25,9 @@
       "reported_amount": 110000,
       "amount_type": "exact",
       "confidence_level": "confirmed",
-      "source_url": "https://opendorse.com/",
-      "source_name": "Opendorse",
-      "notes": "Illustrative confirmed-tier example in a SAMPLE dataset. The source link points to a real NIL-data organization, but the dollar figure is a placeholder for layout, not a real reported amount. See /methodology."
+      "source_url": "https://example.com/",
+      "source_name": "Example: brand announcement",
+      "notes": "Made-up example of a confirmed deal. The player, amount and source are not real. In real data, this row would link to the official announcement that states the amount."
     },
     {
       "deal_id": "d003",
@@ -37,9 +37,9 @@
       "reported_amount": 970000,
       "amount_type": "exact",
       "confidence_level": "confirmed",
-      "source_url": "https://www.espn.com/college-football/",
-      "source_name": "ESPN",
-      "notes": "Illustrative confirmed-tier example in a SAMPLE dataset. The source link points to a real NIL-data organization, but the dollar figure is a placeholder for layout, not a real reported amount. See /methodology."
+      "source_url": "https://example.com/",
+      "source_name": "Example: school announcement",
+      "notes": "Made-up example of a confirmed deal. The player, amount and source are not real. In real data, this row would link to the official announcement that states the amount."
     },
     {
       "deal_id": "d004",
@@ -49,9 +49,9 @@
       "reported_amount": 510000,
       "amount_type": "exact",
       "confidence_level": "confirmed",
-      "source_url": "https://www.on3.com/nil/",
-      "source_name": "On3 NIL",
-      "notes": "Illustrative confirmed-tier example in a SAMPLE dataset. The source link points to a real NIL-data organization, but the dollar figure is a placeholder for layout, not a real reported amount. See /methodology."
+      "source_url": "https://example.com/",
+      "source_name": "Example: brand announcement",
+      "notes": "Made-up example of a confirmed deal. The player, amount and source are not real. In real data, this row would link to the official announcement that states the amount."
     },
     {
       "deal_id": "d005",
@@ -61,9 +61,9 @@
       "reported_amount": 880000,
       "amount_type": "exact",
       "confidence_level": "confirmed",
-      "source_url": "https://opendorse.com/",
-      "source_name": "Opendorse",
-      "notes": "Illustrative confirmed-tier example in a SAMPLE dataset. The source link points to a real NIL-data organization, but the dollar figure is a placeholder for layout, not a real reported amount. See /methodology."
+      "source_url": "https://example.com/",
+      "source_name": "Example: school announcement",
+      "notes": "Made-up example of a confirmed deal. The player, amount and source are not real. In real data, this row would link to the official announcement that states the amount."
     },
     {
       "deal_id": "d006",
@@ -73,9 +73,9 @@
       "reported_amount": 390000,
       "amount_type": "estimated",
       "confidence_level": "reported",
-      "source_url": "https://www.nytimes.com/athletic/college-football/",
-      "source_name": "Athletic reporting (aggregated)",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: local news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d007",
@@ -85,9 +85,9 @@
       "reported_amount": 245000,
       "amount_type": "estimated",
       "confidence_level": "reported",
-      "source_url": "https://www.nytimes.com/athletic/college-football/",
-      "source_name": "Athletic reporting (aggregated)",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: local news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d008",
@@ -97,9 +97,9 @@
       "reported_amount": 200000,
       "amount_type": "range",
       "confidence_level": "reported",
-      "source_url": "https://www.nytimes.com/athletic/college-football/",
-      "source_name": "Athletic reporting (aggregated)",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: local news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d009",
@@ -109,9 +109,9 @@
       "reported_amount": 755000,
       "amount_type": "range",
       "confidence_level": "reported",
-      "source_url": "https://www.on3.com/nil/",
-      "source_name": "On3 NIL",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: national news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d010",
@@ -121,9 +121,9 @@
       "reported_amount": 525000,
       "amount_type": "range",
       "confidence_level": "reported",
-      "source_url": "https://www.nytimes.com/athletic/college-football/",
-      "source_name": "Athletic reporting (aggregated)",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: local news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d011",
@@ -133,9 +133,9 @@
       "reported_amount": 610000,
       "amount_type": "estimated",
       "confidence_level": "reported",
-      "source_url": "https://247sports.com/",
-      "source_name": "247Sports",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: national news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d012",
@@ -145,9 +145,9 @@
       "reported_amount": 420000,
       "amount_type": "range",
       "confidence_level": "reported",
-      "source_url": "https://www.nytimes.com/athletic/college-football/",
-      "source_name": "Athletic reporting (aggregated)",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: local news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d013",
@@ -157,9 +157,9 @@
       "reported_amount": 435000,
       "amount_type": "range",
       "confidence_level": "reported",
-      "source_url": "https://www.nytimes.com/athletic/college-football/",
-      "source_name": "Athletic reporting (aggregated)",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: local news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d014",
@@ -169,9 +169,9 @@
       "reported_amount": 270000,
       "amount_type": "estimated",
       "confidence_level": "reported",
-      "source_url": "https://www.on3.com/nil/",
-      "source_name": "On3 NIL",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: national news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d015",
@@ -181,9 +181,9 @@
       "reported_amount": 105000,
       "amount_type": "range",
       "confidence_level": "reported",
-      "source_url": "https://www.nytimes.com/athletic/college-football/",
-      "source_name": "Athletic reporting (aggregated)",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: local news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d016",
@@ -193,9 +193,9 @@
       "reported_amount": 335000,
       "amount_type": "estimated",
       "confidence_level": "reported",
-      "source_url": "https://www.on3.com/nil/",
-      "source_name": "On3 NIL",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: national news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d017",
@@ -205,9 +205,9 @@
       "reported_amount": 80000,
       "amount_type": "range",
       "confidence_level": "reported",
-      "source_url": "https://247sports.com/",
-      "source_name": "247Sports",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: local news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d018",
@@ -217,9 +217,9 @@
       "reported_amount": 775000,
       "amount_type": "estimated",
       "confidence_level": "reported",
-      "source_url": "https://www.nytimes.com/athletic/college-football/",
-      "source_name": "Athletic reporting (aggregated)",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: local news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d019",
@@ -229,9 +229,9 @@
       "reported_amount": 170000,
       "amount_type": "range",
       "confidence_level": "reported",
-      "source_url": "https://247sports.com/",
-      "source_name": "247Sports",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: national news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d020",
@@ -241,9 +241,9 @@
       "reported_amount": 255000,
       "amount_type": "estimated",
       "confidence_level": "reported",
-      "source_url": "https://247sports.com/",
-      "source_name": "247Sports",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: local news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d021",
@@ -253,9 +253,9 @@
       "reported_amount": 95000,
       "amount_type": "range",
       "confidence_level": "reported",
-      "source_url": "https://www.on3.com/nil/",
-      "source_name": "On3 NIL",
-      "notes": "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only."
+      "source_url": null,
+      "source_name": "Example: national news report",
+      "notes": "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed."
     },
     {
       "deal_id": "d022",

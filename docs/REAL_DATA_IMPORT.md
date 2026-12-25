@@ -148,6 +148,8 @@ the dataset is still illustrative.
 - **Confidence & provenance:** the rules in step 3, plus valid http(s) `source_url`s,
   `unknown ⇔ null amount`, non-negative amounts, ≤ 5 `confirmed` deals, and
   non-empty `notes`.
+- **Example sources:** sample files may cite only `Example: …` sources, and files marked
+  real may not keep any, so leftover sample rows are caught after a swap.
 
 - **Real finance data:** `lib/data/validateFinances.ts` requires all 15 schools, a
   source on each, credits and caveats, and a rating for every cost jump's link to NIL.

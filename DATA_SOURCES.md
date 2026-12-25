@@ -205,7 +205,9 @@ Additional invariants the validator enforces: every `NILDeal` has non-empty
 `notes`; `reported_amount` is never negative; `amount_type: "unknown" ⇔
 reported_amount === null`; any `source_url` is a valid http(s) URL with a label;
 NIL deals are NIL-era (≥ 2021) and reference a real player/school; ≤ 5
-`confirmed` deals.
+`confirmed` deals. In a file marked as sample data, every source must be an example
+(`Example: …`, with no link beyond `example.com`), so no real outlet is credited with
+a made-up figure. In a file marked real, example sources are rejected.
 
 ---
 

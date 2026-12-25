@@ -6,6 +6,7 @@ import {
   formatCurrency,
   formatNilAmount,
   clamp,
+  isExampleUrl,
   pearson,
   titleCase,
 } from "@/lib/utils";
@@ -57,6 +58,17 @@ describe("clamp", () => {
     expect(clamp(5, 0, 10)).toBe(5);
     expect(clamp(-1, 0, 10)).toBe(0);
     expect(clamp(11, 0, 10)).toBe(10);
+  });
+});
+
+describe("isExampleUrl", () => {
+  it("accepts only addresses reserved for examples", () => {
+    for (const url of ["https://example.com", "http://www.example.org/a?b=c", "https://news.example/story"]) {
+      expect(isExampleUrl(url), url).toBe(true);
+    }
+    for (const url of ["https://notexample.com/", "https://example.com.co/", "https://news.com/example.com", "example.com"]) {
+      expect(isExampleUrl(url), url).toBe(false);
+    }
   });
 });
 

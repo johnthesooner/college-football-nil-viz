@@ -13,10 +13,11 @@ confidence at every level.**
 </p>
 
 > ⚠️ **The front page uses real data. The demo uses illustrative sample data.** In
-> the demo (`/demo`), player names are fictional and player-level NIL dollar figures
-> are placeholders — never real reported amounts. Those pages show the *method* for
-> presenting data confidence honestly, not findings. Every demo page says so at the
-> top, and the in-app Methodology page (`/methodology`) documents it in full.
+> the demo (`/demo`), player names are fictional, sources are examples, and
+> player-level NIL dollar figures are placeholders — never real reported amounts.
+> Those pages show the *method* for presenting data confidence honestly, not findings.
+> Every demo page says so at the top, and the in-app Methodology page
+> (`/methodology`) documents it in full.
 
 ---
 
@@ -144,7 +145,7 @@ to these.
 | Styling | Tailwind CSS **v4** — tokens via `@theme` in `globals.css` (no config file) |
 | Charts | Recharts **3** (line/bar) + `d3-sankey` **0.12** for Sankey *layout math only* |
 | Icons | lucide-react |
-| Testing | Vitest (90 unit tests) |
+| Testing | Vitest (95 unit tests) |
 | Data | local JSON files, sample and real kept apart (no database) |
 
 Requires **Node ≥ 20**, **npm ≥ 10** (built and verified on Node 26 / npm 11).
@@ -201,8 +202,9 @@ This is the heart of the project.
 `npm run validate` (also a `predev`/`prebuild` hook **and** a Vitest test)
 enforces these plus counts, enums, referential integrity, valid http(s) URLs, the
 `unknown ⇔ null amount` rule, ≤ 5 `confirmed` deals, and that the sample's
-per-season distribution tracks the volume table (Pearson ≥ 0.7). It also rejects
-the real finance file if a school lacks a source, a cost jump lacks a rating for
+per-season distribution tracks the volume table (Pearson ≥ 0.7). A sample row that
+credits a real outlet fails, and so does an example source in a file marked real. It
+also rejects the real finance file if a school lacks a source, a cost jump lacks a rating for
 its link to NIL, the credits or caveats are missing, or the check counts do not add
 up. Run `npm run check:data` to see which files are sample and which are real. A test
 also fails if the front page reads sample data, or if sample data is charted outside
@@ -264,7 +266,7 @@ npm run dev          # dev server (validates seed first)
 npm run build        # production build (validates seed first)
 npm run start        # serve the production build
 npm run validate     # integrity check for the sample and real data
-npm run test         # Vitest unit suite (90 tests)
+npm run test         # Vitest unit suite (95 tests)
 npm run lint         # ESLint (zero warnings)
 npm run generate:seed   # regenerate the deterministic sample data
 npm run check:data      # report SAMPLE vs REAL data status (add -- --require-real to gate)

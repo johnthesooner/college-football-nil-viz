@@ -16,7 +16,7 @@ import type {
   ConfidenceLevel,
   AmountType,
 } from "@/lib/types";
-import { pearson } from "@/lib/utils";
+import { EXAMPLE_SOURCE_PREFIX, isExampleUrl, pearson } from "@/lib/utils";
 
 import playersJson from "@/data/seed/players.json";
 import nilJson from "@/data/seed/nil_deals.json";
@@ -88,6 +88,31 @@ function checkMeta(label: string, meta: SeedMeta | undefined, errors: string[]):
   if (!meta.last_updated) errors.push(`${label}: _meta.last_updated is empty`);
   if (!meta.disclaimer || meta.disclaimer.trim().length === 0) {
     errors.push(`${label}: _meta.disclaimer is empty`);
+  }
+}
+
+/**
+ * Made-up rows may cite only made-up sources, so no real outlet is ever credited
+ * with a sample figure. The reverse holds too: a file marked real can't keep a
+ * leftover example source.
+ */
+function checkExampleSource(
+  label: string,
+  meta: SeedMeta | undefined,
+  row: { source_url: string | null; source_name: string | null },
+  errors: string[],
+): void {
+  const isExample: boolean[] = [];
+  if (row.source_name?.trim()) isExample.push(row.source_name.startsWith(EXAMPLE_SOURCE_PREFIX));
+  if (row.source_url) isExample.push(isExampleUrl(row.source_url));
+
+  if (meta?.is_sample_data === true && isExample.includes(false)) {
+    errors.push(
+      `${label} is sample data but credits a real source ("${row.source_name}", ${row.source_url}) — use an "${EXAMPLE_SOURCE_PREFIX}…" label`,
+    );
+  }
+  if (meta?.is_sample_data === false && isExample.includes(true)) {
+    errors.push(`${label} is in a file marked real but still cites an example source`);
   }
 }
 
@@ -169,6 +194,7 @@ export function collectSeedErrors(bundle: SeedBundle): string[] {
     if (row.source_url !== null && !isValidHttpUrl(row.source_url)) {
       errors.push(`season_summary: ${yr} source_url is not a valid http(s) URL: "${row.source_url}"`);
     }
+    checkExampleSource(`season_summary: ${yr}`, seasons._meta, row, errors);
   }
 
   // --- players -------------------------------------------------------------
@@ -199,6 +225,7 @@ export function collectSeedErrors(bundle: SeedBundle): string[] {
     if (p.source_url !== null && !isValidHttpUrl(p.source_url)) {
       errors.push(`players: ${p.player_id} source_url is not a valid http(s) URL: "${p.source_url}"`);
     }
+    checkExampleSource(`players: ${p.player_id}`, players._meta, p, errors);
   }
 
   // --- distribution matches the volume table -------------------------------
@@ -268,6 +295,7 @@ export function collectSeedErrors(bundle: SeedBundle): string[] {
         errors.push(`nil_deals: ${d.deal_id} has a source_url but an empty source_name`);
       }
     }
+    checkExampleSource(`nil_deals: ${d.deal_id}`, nilDeals._meta, d, errors);
 
     // NIL AMOUNT DISPLAY RULE: an estimated/unknown-confidence deal must not be
     // dressed up with an "exact" amount type (that would read as precise).

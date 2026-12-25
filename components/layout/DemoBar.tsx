@@ -23,8 +23,8 @@ export function DemoBar() {
         <p role="note" className="flex items-start gap-2 text-sm leading-relaxed text-text-secondary">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden />
           <span>
-            <span className="font-semibold text-warning">Demo on sample data.</span> Players are fictional, NIL
-            amounts are placeholders and totals are illustrative. Nothing here is a finding. Real figures are on{" "}
+            <span className="font-semibold text-warning">Demo on sample data.</span> Players, NIL amounts
+            and sources are made up, and totals are illustrative. Nothing here is a finding. Real figures are on{" "}
             <Link href="/" className="font-medium text-accent underline-offset-2 hover:underline">
               SEC Finances
             </Link>

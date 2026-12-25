@@ -133,8 +133,8 @@ export default function MethodologyPage() {
                   demo
                 </Link>{" "}
                 has {playerCount} transfer records, {dealCount} NIL deals, {seasonCount} season summaries, and{" "}
-                {schoolCount} schools. Its player names are fictional and its player-level NIL figures are
-                placeholders for layout — never real reported amounts. In the demo the point is the{" "}
+                {schoolCount} schools. Its player names are fictional, its sources are examples, and its
+                player-level NIL figures are placeholders for layout — never real reported amounts. In the demo the point is the{" "}
                 <em>method</em> for showing data confidence honestly, not the numbers themselves.
               </p>
             </div>

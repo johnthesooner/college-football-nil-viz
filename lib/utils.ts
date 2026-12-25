@@ -65,6 +65,14 @@ export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
+/** Every made-up source starts with this, so it can't pass for a real one. */
+export const EXAMPLE_SOURCE_PREFIX = "Example: ";
+
+/** True for web addresses reserved for examples (RFC 2606), which no real site can use. */
+export function isExampleUrl(url: string): boolean {
+  return /^https?:\/\/([^/?#]+\.)?example(\.(com|net|org))?([/:?#]|$)/i.test(url);
+}
+
 /** Pearson correlation coefficient for two equal-length numeric series. */
 export function pearson(xs: number[], ys: number[]): number {
   if (xs.length !== ys.length || xs.length === 0) {

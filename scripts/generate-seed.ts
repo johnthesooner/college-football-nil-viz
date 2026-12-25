@@ -271,24 +271,17 @@ for (const cfg of SEASON_CONFIG) {
 
 // --- NIL deal generation ----------------------------------------------------
 // NIL deals only exist in the NIL era (2021+). Mostly estimated/reported, with
-// exactly 5 "confirmed" examples that each carry a real source URL (to a public
-// NIL-data organization's landing page) so the confirmed-tier UI can be
-// demonstrated. The dollar figures are illustrative placeholders, stated as
-// such in each deal's notes.
+// exactly 5 "confirmed" examples so the confirmed tier can be demonstrated. The
+// dollar figures are illustrative placeholders, stated as such in each deal's
+// notes.
 const nilEraPlayers = players.filter((p) => p.season >= 2021);
 
-// Real, stable public landing pages for NIL-tracking organizations. Used only
-// for the 5 confirmed-tier sample rows so <SourceLink> has a genuine target.
-const CONFIRMED_SOURCES: { name: string; url: string }[] = [
-  { name: "On3 NIL", url: "https://www.on3.com/nil/" },
-  { name: "Opendorse", url: "https://opendorse.com/" },
-  { name: "ESPN", url: "https://www.espn.com/college-football/" },
-];
-const REPORTED_SOURCES: { name: string; url: string }[] = [
-  { name: "On3 NIL", url: "https://www.on3.com/nil/" },
-  { name: "247Sports", url: "https://247sports.com/" },
-  { name: "Athletic reporting (aggregated)", url: "https://www.nytimes.com/athletic/college-football/" },
-];
+// The deals are made up, so their sources are example labels and never name a
+// real outlet; the validator rejects anything else. A confirmed deal must carry
+// a URL, so those use example.com, which is reserved for examples.
+const CONFIRMED_SOURCES = ["Example: school announcement", "Example: brand announcement"];
+const REPORTED_SOURCES = ["Example: national news report", "Example: local news report"];
+const EXAMPLE_URL = "https://example.com/";
 
 const nilDeals: NILDeal[] = [];
 const NIL_DEAL_COUNT = 44;
@@ -310,28 +303,22 @@ for (let i = 0; i < NIL_DEAL_COUNT; i++) {
   let notes: string;
 
   if (i < CONFIRMED_COUNT) {
-    // ASSUMPTION: the 5 "confirmed" sample deals point source_url at a real NIL-
-    // data org's public landing page so the confirmed-tier UI (badge + source
-    // link) can be demonstrated; the dollar figure is still illustrative and
-    // said so in notes. No real person's amount is fabricated — names are synthetic.
-    // Confirmed-tier demonstration row. Real source link; illustrative amount.
+    // Confirmed-tier demonstration row: example source, illustrative amount.
     confidence_level = "confirmed";
     amount_type = "exact";
     reported_amount = roundTo(randInt(75_000, 1_200_000), 5_000);
-    const src = CONFIRMED_SOURCES[i % CONFIRMED_SOURCES.length];
-    source_name = src.name;
-    source_url = src.url;
+    source_name = CONFIRMED_SOURCES[i % CONFIRMED_SOURCES.length];
+    source_url = EXAMPLE_URL;
     notes =
-      "Illustrative confirmed-tier example in a SAMPLE dataset. The source link points to a real NIL-data organization, but the dollar figure is a placeholder for layout, not a real reported amount. See /methodology.";
+      "Made-up example of a confirmed deal. The player, amount and source are not real. In real data, this row would link to the official announcement that states the amount.";
   } else if (i < CONFIRMED_COUNT + REPORTED_COUNT) {
     confidence_level = "reported";
     amount_type = rand() < 0.5 ? "range" : "estimated";
     reported_amount = roundTo(randInt(25_000, 800_000), 5_000);
-    const src = pick(REPORTED_SOURCES);
-    source_name = src.name;
-    source_url = src.url;
+    source_name = pick(REPORTED_SOURCES);
+    source_url = null;
     notes =
-      "Reported-tier sample value. In real data this would reflect a media-reported figure that has not been independently confirmed. Figure here is illustrative only.";
+      "Made-up example of a reported deal. The player, amount and source are not real. In real data, this row would cite a news report whose amount has not been independently confirmed.";
   } else {
     confidence_level = "estimated";
     const unknown = rand() < 0.22;

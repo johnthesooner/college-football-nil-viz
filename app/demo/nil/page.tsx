@@ -51,7 +51,7 @@ export default function NILPage() {
         {/* Top reported deals table */}
         <Card
           title="Top reported deals"
-          subtitle="Ranked by reported amount. Every figure here — including rows badged “confirmed” — is illustrative sample data; hover the ⓘ on any row for its specific caveat. Unknown-amount deals are excluded from this ranking."
+          subtitle="Ranked by reported amount. Every player, amount and source here is made up, including on rows badged “confirmed”; hover the ⓘ on any row for its specific caveat. Unknown-amount deals are excluded from this ranking."
           action={<ConfidenceBadge level={worstConfidence(topDeals.map((d) => d.confidence_level))} />}
         >
           {topDeals.length === 0 ? (
@@ -152,10 +152,9 @@ export default function NILPage() {
 
         <p className="text-xs leading-relaxed text-muted">
           Dollar totals sum only deals that disclose an amount; unknown amounts are never counted as
-          $0. Each chart&apos;s badge reflects the least-certain deal in that view. Source links on
-          &ldquo;confirmed&rdquo; sample rows point to a real organization&apos;s home page to
-          demonstrate the sourced-tier UI — they do <strong>not</strong> document the specific
-          (illustrative) dollar figure, and the per-conference/school/position rankings reflect the
+          $0. Each chart&apos;s badge reflects the least-certain deal in that view. Sources are examples
+          too, so they don&apos;t link anywhere; with real data, a &ldquo;confirmed&rdquo; row would link
+          to the announcement behind its amount. The conference, school and position rankings reflect the
           dataset&apos;s built-in sampling assumptions rather than a measured finding. See the{" "}
           <Link href="/methodology" className="text-accent underline-offset-2 hover:underline">
             Methodology
