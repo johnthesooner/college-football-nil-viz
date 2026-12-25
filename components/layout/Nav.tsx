@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 const LINKS = [
   { href: "/", label: "Finding" },
+  { href: "/schools", label: "Schools" },
   { href: "/explore", label: "Explore" },
   { href: "/results", label: "Budget vs. results" },
   { href: "/built", label: "How it was built" },

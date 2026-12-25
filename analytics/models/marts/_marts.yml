@@ -244,3 +244,9 @@ exposures:
     description: This map, and how closely each school's two reports agree.
     depends_on: [ref('report_agreement_by_school')]
     owner: {name: John Seals}
+  - name: schools_page
+    label: Schools
+    type: dashboard
+    description: One page per school, with its cost lines and every team's rank.
+    depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('fct_school_cost_lines'), ref('mart_budget_test_teams'), ref('stg_federal__school_totals'), ref('stg_bls__school_year_prices'), ref('report_agreement_by_school')]
+    owner: {name: John Seals}

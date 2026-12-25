@@ -18,6 +18,9 @@ const PAGES = [
   "/explore",
   "/explore?sport=all&measure=growth&schools=tennessee,oklahoma&dollars=2025",
   "/explore?sport=bowling-women&measure=revenue&schools=",
+  "/schools",
+  ...["alabama", "arkansas", "auburn", "florida", "georgia", "kentucky", "lsu", "mississippi-state"].map((s) => `/schools/${s}`),
+  ...["missouri", "oklahoma", "ole-miss", "south-carolina", "tennessee", "texas", "texas-am", "vanderbilt"].map((s) => `/schools/${s}`),
   "/results",
   "/built",
   "/oklahoma",
@@ -76,7 +79,7 @@ for (const href of links) {
 }
 
 // Tab through each main page. Every visible control must take focus.
-for (const path of ["/", "/explore", "/results", "/built"]) {
+for (const path of ["/", "/schools/georgia", "/explore", "/results", "/built"]) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(BASE_URL + path, { waitUntil: "networkidle2" });

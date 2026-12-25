@@ -16,7 +16,7 @@
     "check:pages": "node scripts/check-pages.mjs",
     "analytics:build": "dbt build --project-dir analytics --profiles-dir analytics",
     "analytics:export": "python analytics/scripts/export_site_data.py",
-    "analytics:check": "python analytics/scripts/recheck_budget_test.py && python analytics/scripts/export_site_data.py --check && tsx scripts/explore-queries.ts | python analytics/scripts/check_page_queries.py",
+    "analytics:check": "python analytics/scripts/recheck_budget_test.py && python analytics/scripts/export_site_data.py --check && tsx scripts/explore-queries.ts | python analytics/scripts/check_page_queries.py && tsx scripts/school-figures.ts | python analytics/scripts/check_school_pages.py",
     "ingest:cfbd": "tsx scripts/ingest-cfbd.ts",
     "predev": "npm run validate",
     "prebuild": "npm run validate",

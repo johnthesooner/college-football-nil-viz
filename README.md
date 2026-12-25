@@ -13,6 +13,7 @@ This is an interactive analysis built on dbt, SQL and Next.js. It covers 261 tea
 | Page | What you can do there |
 |---|---|
 | **Finding** `/` | See the answer, open any school's cost lines, and move the cutoff to see whether the result holds |
+| **Schools** `/schools` | Open a page for any of the 16 schools: its athlete-pay record, its cost lines, and how every team's budget ranks |
 | **Explore** `/explore` | Compare team budgets by sport, school and measure. Read the SQL behind the view, share it as a link, or download the data |
 | **Budget vs. results** `/results` | See whether teams whose budgets grew faster also finished higher |
 | **How it was built** `/built` | Trace any table from source file to page, and read its SQL and tests |
@@ -62,6 +63,7 @@ Schools could begin paying athletes directly on July 1, 2025, and many were alre
 | dbt tests, including totals that must match each school's federal report in all 112 school-years | 64 pass |
 | Every figure Explore can show, SQL against the page | 57,582 compared, 0 differ |
 | The same figures, recalculated from the original files | 57,582 compared, 0 differ |
+| Every figure calculated for the 16 school pages, redone in plain Python from the source files | 6,713 compared, 0 differ |
 | The budget test, recalculated in plain Python | 56 compared, 0 differ |
 | School reports read a second time | 1,075 of 1,076 matched, and the other is fixed |
 
@@ -101,7 +103,7 @@ npm run analytics:check
 |---|---|
 | `npm run analytics:build` | Builds and tests every table |
 | `npm run analytics:export` | Writes the site's data from those tables |
-| `npm run analytics:check` | Rechecks the budget test, the site's data and every Explore query |
+| `npm run analytics:check` | Rechecks the budget test, the site's data, every Explore query and every school page |
 | `npm test` | Runs the app's unit tests |
 | `npm run validate` | Checks the real and sample data files |
 | `npm run check:pages` | Opens every page in Chrome at four widths and checks accessibility, links, keyboard use and errors. Start the app on port 3010 first (`npm run dev -- -p 3010`) |
@@ -112,8 +114,9 @@ npm run analytics:check
 ```
 analytics/        dbt project: source files, models, tests, test rules, export and check scripts
 app/              pages
-components/       charts and controls (explore, finding, results, built)
+components/       charts and controls (explore, finding, schools, results, built)
 lib/explore/      Explore's filters, links, calculations and SQL, as plain tested functions
+lib/schools/      what each school page shows
 lib/data/         typed access to the site's data
 data/real/        the site's data, with its own license
 data/seed/, app/demo/   an early demo on made-up data (see docs/DEMO.md)

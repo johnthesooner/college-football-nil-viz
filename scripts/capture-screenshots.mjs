@@ -25,6 +25,7 @@ const CHROME_PATH =
 const PAGES = [
   { name: "home", path: "/", wait: "svg.recharts-surface", height: 950 },
   { name: "explore", path: "/explore", wait: "svg.recharts-surface", height: 1330 },
+  { name: "school", path: "/schools/oklahoma", wait: "svg.recharts-surface" },
   { name: "results", path: "/results", wait: "svg", height: 1000 },
   { name: "built", path: "/built", wait: "svg", height: 1000 },
   { name: "demo", path: "/demo", wait: "svg.recharts-surface" },

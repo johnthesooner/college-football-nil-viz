@@ -140,7 +140,10 @@ export default function HomePage() {
           <CutoffTest tested={test.schools_tested} ratioNeeded={test.ratio_needed} />
         </Card>
 
-        <section aria-label="Go deeper" className="grid gap-4 md:grid-cols-3">
+        <section aria-label="Go deeper" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <NextStep href="/schools" title="Find your school">
+            One page for each of the 16 SEC schools, with its athlete-pay record and every team.
+          </NextStep>
           <NextStep href="/explore" title="Explore 261 team budgets">
             Compare any team across all 16 SEC schools over seven years, and share the view.
           </NextStep>

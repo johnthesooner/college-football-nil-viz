@@ -168,9 +168,9 @@ export default function OklahomaPage() {
         </Card>
 
         <p className="text-sm text-text-secondary">
-          Compare any of these teams with its rivals on the{" "}
-          <Link href="/explore" className="font-medium text-accent underline-offset-2 hover:underline">
-            Explore page
+          See how each of these teams ranks on{" "}
+          <Link href="/schools/oklahoma" className="font-medium text-accent underline-offset-2 hover:underline">
+            Oklahoma&apos;s school page
           </Link>
           .
         </p>

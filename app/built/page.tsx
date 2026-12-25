@@ -50,7 +50,7 @@ export default function BuiltPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <PageHeader
         title="How it was built"
-        subtitle={`${models} SQL models with ${TEST_COUNT} tests, written in dbt and run on DuckDB, make the charts on Explore, Budget vs. results and the front page. Single cost lines and school statements were read from documents, and each is listed with its source.`}
+        subtitle={`${models} SQL models with ${TEST_COUNT} tests, written in dbt and run on DuckDB, make the charts on every page but Oklahoma. Single cost lines and school statements were read from documents, and each is listed with its source.`}
       />
 
       <div className="space-y-6">

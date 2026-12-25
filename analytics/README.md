@@ -1,6 +1,6 @@
 # The dbt project
 
-Everything the charts on Finding, Explore and Budget vs. results show is built here, on DuckDB. The site's [How it was built](../app/built/page.tsx) page is a clickable version of this project.
+Everything the charts on Finding, Schools, Explore and Budget vs. results show is built here, on DuckDB. The site's [How it was built](../app/built/page.tsx) page is a clickable version of this project.
 
 ## Build it
 
@@ -24,7 +24,7 @@ The warehouse is one local file, `analytics/warehouse.duckdb`. It is not committ
 | `models/marts/` | Final tables, which the export reads |
 | `tests/` | Rules for whole tables, such as team spending plus unassigned costs equals the school's total |
 | `protocol/` | The budget test's rules, committed before the test was run, and its result |
-| `scripts/` | The export and two independent checks |
+| `scripts/` | The export and three independent checks |
 
 ## Things to know about the data
 

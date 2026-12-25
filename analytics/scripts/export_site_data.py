@@ -171,7 +171,7 @@ def budget_test(db):
                 sport_key as sport,
                 is_oklahoma,
                 round(budget_growth, 4) as budget_growth,
-                round(points_change, 1) as points_change,
+                round(points_change, 2) as points_change,
                 round(budget_rank, 4) as budget_rank,
                 round(finish_rank, 4) as finish_rank
             from marts.mart_budget_test_teams
