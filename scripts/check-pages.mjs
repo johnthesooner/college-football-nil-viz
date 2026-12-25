@@ -24,12 +24,6 @@ const PAGES = [
   "/results",
   "/built",
   "/oklahoma",
-  "/demo",
-  "/demo/timeline",
-  "/demo/flow",
-  "/demo/nil",
-  "/demo/players",
-  "/demo/methodology",
 ];
 const WIDTHS = [375, 768, 1280, 1920];
 

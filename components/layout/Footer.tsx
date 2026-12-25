@@ -26,11 +26,6 @@ export function Footer() {
               LinkedIn
             </a>
           </li>
-          <li>
-            <Link href="/demo" className="underline-offset-2 hover:underline">
-              Early demo (sample data)
-            </Link>
-          </li>
         </ul>
       </div>
     </footer>

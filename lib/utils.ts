@@ -33,44 +33,9 @@ export function formatCompactCurrency(value: number): string {
   return `${sign}$${Math.round(abs)}`;
 }
 
-/** Full currency formatting, e.g. 250000 -> "$250,000". */
-export function formatCurrency(value: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
-/**
- * Render a NIL dollar value for display. Returns a guaranteed-non-null string,
- * surfacing "Not disclosed" when the amount is unknown rather than "$0" — we
- * never imply a value we don't have.
- */
-export function formatNilAmount(
-  amount: number | null,
-  compact = false,
-): string {
-  if (amount === null || amount === undefined) return "Not disclosed";
-  return compact ? formatCompactCurrency(amount) : formatCurrency(amount);
-}
-
 /** Round to at most two decimals and drop a trailing ".0" / ".00". */
 function trimZeros(n: number): string {
   return parseFloat(n.toFixed(2)).toString();
-}
-
-/** Clamp a number into [min, max]. */
-export function clamp(value: number, min: number, max: number): number {
-  return Math.min(Math.max(value, min), max);
-}
-
-/** Every made-up source starts with this, so it can't pass for a real one. */
-export const EXAMPLE_SOURCE_PREFIX = "Example: ";
-
-/** True for web addresses reserved for examples (RFC 2606), which no real site can use. */
-export function isExampleUrl(url: string): boolean {
-  return /^https?:\/\/([^/?#]+\.)?example(\.(com|net|org))?([/:?#]|$)/i.test(url);
 }
 
 /** Pearson correlation coefficient for two equal-length numeric series. */
@@ -93,14 +58,6 @@ export function pearson(xs: number[], ys: number[]): number {
   }
   const den = Math.sqrt(denX * denY);
   return den === 0 ? 0 : num / den;
-}
-
-/** Title-case a slug or lowercased phrase for display. */
-export function titleCase(value: string): string {
-  return value
-    .split(/[\s_-]+/)
-    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w))
-    .join(" ");
 }
 
 /** "Men's golf" -> "men's golf", for use inside a sentence. */

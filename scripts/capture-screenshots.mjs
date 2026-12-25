@@ -28,11 +28,6 @@ const PAGES = [
   { name: "school", path: "/schools/oklahoma", wait: "svg.recharts-surface" },
   { name: "results", path: "/results", wait: "svg", height: 1000 },
   { name: "built", path: "/built", wait: "svg", height: 1000 },
-  { name: "demo", path: "/demo", wait: "svg.recharts-surface" },
-  { name: "timeline", path: "/demo/timeline", wait: "svg.recharts-surface" },
-  { name: "flow", path: "/demo/flow", wait: 'svg[aria-label*="Sankey"]' },
-  { name: "nil", path: "/demo/nil", wait: "table tbody tr" },
-  { name: "players", path: "/demo/players", wait: "table tbody tr" },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

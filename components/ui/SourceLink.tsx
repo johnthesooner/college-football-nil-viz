@@ -1,21 +1,8 @@
 import { ExternalLink } from "lucide-react";
-import { cn, isExampleUrl } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
-interface SourceLinkProps {
-  url: string | null;
-  name: string | null;
-  className?: string;
-}
-
-/**
- * Renders a labeled external source link. With nothing real to open, it shows
- * plain text instead: the source's name, a sample row's example label, or "No
- * source" — we never imply a source we don't have.
- */
-export function SourceLink({ url, name, className }: SourceLinkProps) {
-  if (!url || isExampleUrl(url)) {
-    return <span className={cn("text-xs text-muted", className)}>{name || "No source"}</span>;
-  }
+/** A labeled link to an outside source. */
+export function SourceLink({ url, name, className }: { url: string; name: string; className?: string }) {
   return (
     <a
       href={url}
@@ -26,7 +13,7 @@ export function SourceLink({ url, name, className }: SourceLinkProps) {
         className,
       )}
     >
-      {name ?? "Source"}
+      {name}
       <ExternalLink className="h-3 w-3" aria-hidden />
     </a>
   );

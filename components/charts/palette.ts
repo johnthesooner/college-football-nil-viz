@@ -26,17 +26,3 @@ export const HIGHLIGHT = ["#338ced", "#e76624", "#00a888"] as const;
 
 /** Series shown only as context. */
 export const CONTEXT = "#4b5563";
-
-/** Ordered categorical palette for bar charts / multi-series. */
-export const CATEGORICAL: string[] = [
-  "#f5a623", // accent
-  "#38bdf8", // info
-  "#10b981", // success
-  "#a78bfa", // violet
-  "#f472b6", // pink
-  "#f59e0b", // warning
-  "#34d399", // emerald
-  "#60a5fa", // blue
-  "#fb7185", // rose
-  "#c084fc", // purple
-];
