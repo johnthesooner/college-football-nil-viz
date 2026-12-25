@@ -183,11 +183,16 @@ export default function MethodologyPage() {
             candidate sources:
           </p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5">
-            <li>Transfer portal entries and outcomes from recruiting outlets (247Sports, On3, Rivals).</li>
-            <li>NIL valuations and deal reporting (On3 NIL, Opendorse), always labeled by confidence.</li>
-            <li>Official school and conference announcements for confirmed figures.</li>
-            <li>National reporting (ESPN, The Athletic) for reported-but-unconfirmed numbers.</li>
+            <li>Transfer records from the College Football Data API.</li>
+            <li>Official school, brand or collective announcements for confirmed amounts.</li>
+            <li>News reports, each cited by its article, for reported amounts.</li>
+            <li>Opendorse&rsquo;s published market report for the size of the NIL market, labeled estimated.</li>
           </ul>
+          <p className="mt-3">
+            The portal databases and NIL valuations that On3 and 247Sports publish are not on that list. Their
+            terms barred scraping or republishing them when we checked in June 2026, and the valuations are
+            estimates, not completed deals.
+          </p>
           <p className="mt-3">
             The sample data is shaped to match publicly reported <em>trends</em> (e.g. the post-2018
             portal surge and post-2021 NIL era) without copying any specific real figures.
