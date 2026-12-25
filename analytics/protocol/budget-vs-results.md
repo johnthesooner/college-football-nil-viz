@@ -92,3 +92,23 @@ Spending had not been put next to results for any school except Oklahoma.
 ## Change log
 
 None yet.
+
+## Result
+
+Run once, on December 24, 2026, with no change to the rules above.
+
+**Verdict: faster growth went with better finishes.** The correlation is 0.35, with a 95% range of 0.18 to 0.53. Teams in the faster-growing half of their sport gained 15.7 more points than the slower half (range 2.5 to 28.9).
+
+| Side check | Correlation | 95% range |
+|---|---|---|
+| Results a year later | 0.31 | 0.13 to 0.49 |
+| Same starting point | 0.34 | 0.16 to 0.52 |
+| Without football | 0.34 | 0.16 to 0.53 |
+| Dollar growth | 0.32 | 0.14 to 0.51 |
+| With Oklahoma | 0.31 | 0.12 to 0.49 |
+| Without each school in turn | 0.31 to 0.39 | |
+| Without each sport in turn | 0.32 to 0.39 | |
+
+Second question: teams that spend more finish higher. The correlation is 0.54, with a range of 0.36 to 0.72.
+
+`scripts/recheck_budget_test.py` recalculates all of this in plain Python and compares it with the SQL.

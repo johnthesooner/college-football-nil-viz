@@ -137,7 +137,50 @@ def cost_lines(db):
     }
 
 
-FILES = {"explore.json": explore, "cost_lines.json": cost_lines}
+def budget_test(db):
+    """The budget test: the result, every side check, and where each team ranked in its sport."""
+    figures = ["correlation", "correlation_low", "correlation_high", "points_gap", "points_gap_low", "points_gap_high"]
+    return {
+        "checks": rows(
+            db,
+            f"""
+            select check_name, teams, sports, schools, {", ".join(f"round({f}, 4) as {f}" for f in figures)}, verdict
+            from marts.mart_budget_test
+            order by check_name
+            """,
+        ),
+        "left_out": rows(
+            db,
+            """
+            select
+                left_out_type as type,
+                round(min(correlation), 4) as lowest,
+                round(max(correlation), 4) as highest
+            from marts.mart_budget_test_left_out
+            group by 1
+            order by 1
+            """,
+        ),
+        # Changes in finish are averages this project calculated. The standings themselves are not published here.
+        "teams": rows(
+            db,
+            """
+            select
+                school,
+                sport_key as sport,
+                is_oklahoma,
+                round(budget_growth, 4) as budget_growth,
+                round(points_change, 1) as points_change,
+                round(budget_rank, 4) as budget_rank,
+                round(finish_rank, 4) as finish_rank
+            from marts.mart_budget_test_teams
+            order by sport_key, school
+            """,
+        ),
+    }
+
+
+FILES = {"explore.json": explore, "cost_lines.json": cost_lines, "budget_test.json": budget_test}
 
 
 def render(value):
