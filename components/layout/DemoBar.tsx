@@ -11,6 +11,7 @@ const TABS: { href: string; label: string }[] = [
   { href: "/demo/flow", label: "Flow Map" },
   { href: "/demo/nil", label: "NIL Money" },
   { href: "/demo/players", label: "Players" },
+  { href: "/demo/methodology", label: "Labels" },
 ];
 
 /** Sits on top of every demo page: says the data is a sample, then links the demo pages. */
@@ -24,9 +25,9 @@ export function DemoBar() {
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden />
           <span>
             <span className="font-semibold text-warning">Demo on sample data.</span> Players, NIL amounts
-            and sources are made up, and totals are illustrative. Nothing here is a finding. Real figures are on{" "}
+            and sources are made up, and totals are illustrative. Nothing here is a finding. Real figures are on the{" "}
             <Link href="/" className="font-medium text-accent underline-offset-2 hover:underline">
-              SEC Finances
+              front page
             </Link>
             .
           </span>

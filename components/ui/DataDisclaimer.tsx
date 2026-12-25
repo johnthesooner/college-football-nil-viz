@@ -27,11 +27,11 @@ export function DataDisclaimer({ children, className }: DataDisclaimerProps) {
           <>
             <span className="font-semibold text-warning">Illustrative sample data.</span>{" "}
             Player-level NIL dollar figures shown here are <strong>not confirmed</strong> and must not
-            be treated as real reported amounts. Each value carries a confidence badge. See the{" "}
-            <Link href="/methodology" className="font-medium text-accent underline-offset-2 hover:underline">
-              Methodology
-            </Link>{" "}
-            page for definitions and sourcing.
+            be treated as real reported amounts. Each value carries a confidence badge. See{" "}
+            <Link href="/demo/methodology" className="font-medium text-accent underline-offset-2 hover:underline">
+              how the demo labels its data
+            </Link>
+            .
           </>
         )}
       </div>

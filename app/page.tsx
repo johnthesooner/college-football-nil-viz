@@ -77,7 +77,7 @@ export default function HomePage() {
             <p className="my-3 text-xs text-muted">
               The badge rates how sure we are that the rise is NIL money, not the dollar amount.
             </p>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="All 15 schools">
             <table className="w-full min-w-[52rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
@@ -140,9 +140,12 @@ export default function HomePage() {
           <CutoffTest tested={test.schools_tested} ratioNeeded={test.ratio_needed} />
         </Card>
 
-        <section aria-label="Go deeper" className="grid gap-4 sm:grid-cols-2">
+        <section aria-label="Go deeper" className="grid gap-4 md:grid-cols-3">
           <NextStep href="/explore" title="Explore 261 team budgets">
             Compare any team across all 16 SEC schools over seven years, and share the view.
+          </NextStep>
+          <NextStep href="/results" title="Did bigger budgets buy better finishes?">
+            We tested 224 teams under rules set in advance. Faster growth went with better finishes.
           </NextStep>
           <NextStep href="/oklahoma" title="Oklahoma, team by team">
             Budgets for teams that get no shared revenue grew more slowly than at SEC peers.
@@ -165,7 +168,12 @@ export default function HomePage() {
         </Card>
 
         <p className="text-xs leading-relaxed text-muted">
-          Real figures, checked against their sources on {formatLongDate(meta.last_updated)}. {meta.license}
+          Real figures, checked against their sources on {formatLongDate(meta.last_updated)}. See{" "}
+          <Link href="/built#checks" className="font-medium text-accent underline-offset-2 hover:underline">
+            what we could confirm
+          </Link>
+          . School finance data: Knight-Newhouse College Athletics Database and College Sports Finance, for
+          noncommercial use with credit.
         </p>
       </div>
     </div>

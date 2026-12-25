@@ -56,3 +56,5 @@ data/seed/*.cfbd.json
 /analytics/.user.yml
 /analytics/*.duckdb
 /analytics/*.duckdb.wal
+
+.venv/

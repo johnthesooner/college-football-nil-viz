@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { DemoBar } from "@/components/layout/DemoBar";
 
 export const metadata: Metadata = {
-  title: "Demo (sample data) — NIL & Transfer Portal",
+  title: "Demo (sample data)",
+  // Made-up data shouldn't turn up in search results.
+  robots: { index: false },
   description:
     "Interactive views of college football transfers and NIL deals, built on sample data. Players are fictional and dollar amounts are placeholders.",
 };

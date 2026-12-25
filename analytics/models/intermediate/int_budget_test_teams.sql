@@ -51,7 +51,7 @@ select
     round(scored.points_after - scored.points_before, 2) as points_change,
     round(scored.points_after_year_later - scored.points_before, 2) as points_change_year_later
 from scored
-inner join {{ ref('dim_sports') }} as sports
+inner join {{ ref('int_sports') }} as sports
     on scored.sport = sports.sport
     and scored.sex = sports.sex
 where scored.teams_without_oklahoma >= 5

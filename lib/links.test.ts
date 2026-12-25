@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import sitemap from "@/app/sitemap";
 import nextConfig from "@/next.config";
 
 const ROOT = join(__dirname, "..");
@@ -28,7 +29,7 @@ describe("addresses", () => {
 
   it("sends every old address to a page, and keeps no page at the old one", async () => {
     const moves = await nextConfig.redirects!();
-    expect(moves.map((m) => m.source)).toEqual(["/finances", "/timeline", "/flow", "/nil", "/players"]);
+    expect(moves.map((m) => m.source)).toEqual(["/finances", "/methodology", "/timeline", "/flow", "/nil", "/players"]);
     for (const m of moves) {
       expect(isPage(m.destination), m.destination).toBe(true);
       expect(isPage(m.source), m.source).toBe(false);
@@ -49,11 +50,22 @@ describe("the front page and the demo", () => {
     expect(usesSample("app/page.tsx")).toBe(false);
   });
 
+  it("keeps the demo out of the menu, the sitemap and search results", () => {
+    const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
+    expect(read("components/layout/Nav.tsx")).not.toContain("/demo");
+    expect(sitemap().some((p) => p.url.includes("/demo"))).toBe(false);
+    expect(read("app/demo/layout.tsx")).toContain("robots: { index: false }");
+  });
+
+  it("lists every real page in the sitemap", () => {
+    const real = pages
+      .filter((f) => !f.startsWith(join("app", "demo")))
+      .map((f) => f.replace(/^app/, "").replace(/\/?page\.tsx$/, "") || "/");
+    expect(sitemap().map((p) => new URL(p.url).pathname).sort()).toEqual(real.sort());
+  });
+
   it("shows sample data only under /demo, where the layout labels it", () => {
-    // Methodology is the one exception: it counts the sample's rows to describe them.
-    expect(pages.filter(usesSample).filter((f) => !f.startsWith(join("app", "demo")))).toEqual([
-      join("app", "methodology", "page.tsx"),
-    ]);
+    expect(pages.filter(usesSample).filter((f) => !f.startsWith(join("app", "demo")))).toEqual([]);
     expect(readFileSync(join(ROOT, "app/demo/layout.tsx"), "utf8")).toContain("<DemoBar />");
   });
 });

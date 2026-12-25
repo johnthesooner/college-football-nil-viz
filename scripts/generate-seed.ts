@@ -10,7 +10,7 @@
  * fictional (see ASSUMPTION below), and NIL dollar figures are placeholders for
  * layout only — never real reported amounts. All of this is labeled in each
  * file's `_meta.disclaimer`, on every dollar value via <ConfidenceBadge>, and
- * on the /methodology page.
+ * on the /demo/methodology page.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -380,7 +380,7 @@ const seasonSummaries: SeasonSummary[] = SEASON_CONFIG.map((cfg) => {
 // --- write files ------------------------------------------------------------
 const LAST_UPDATED = "2024-12-31";
 const DISCLAIMER =
-  "This is illustrative sample data. Player-level NIL values are not confirmed. See /methodology for details.";
+  "This is illustrative sample data. Player-level NIL values are not confirmed. See /demo/methodology for details.";
 
 function wrap<T>(data: T[]): SeedFile<T> {
   return {

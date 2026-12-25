@@ -104,8 +104,8 @@ export default function FlowPage() {
           movement renders cleanly. Figures are illustrative sample data, and destination popularity
           here is shaped by a built-in &ldquo;conference pull&rdquo; assumption (Power conferences
           weighted to attract more inbound transfers) rather than measured league data — see the{" "}
-          <Link href="/methodology" className="text-accent underline-offset-2 hover:underline">
-            Methodology
+          <Link href="/demo/methodology" className="text-accent underline underline-offset-2">
+            demo labels
           </Link>{" "}
           page.
         </p>

@@ -6,7 +6,7 @@ with team_seasons as (
         sports.sport_key,
         sports.sport_label
     from {{ ref('stg_federal__team_seasons') }} as spending
-    inner join {{ ref('dim_sports') }} as sports
+    inner join {{ ref('int_sports') }} as sports
         on spending.sport = sports.sport
         and spending.sex = sports.sex
 

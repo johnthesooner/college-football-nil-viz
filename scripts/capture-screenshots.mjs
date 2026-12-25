@@ -21,10 +21,12 @@ const CHROME_PATH =
   process.env.CHROME_PATH ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
-// The front page is long and leads the README, so its capture stops below the first chart.
+// The main pages are long, so their captures stop after the first screen or so.
 const PAGES = [
-  { name: "home", path: "/", wait: ".recharts-bar-rectangle", height: 950 },
-  { name: "methodology", path: "/methodology", wait: "table" },
+  { name: "home", path: "/", wait: "svg.recharts-surface", height: 950 },
+  { name: "explore", path: "/explore", wait: "svg.recharts-surface", height: 1330 },
+  { name: "results", path: "/results", wait: "svg", height: 1000 },
+  { name: "built", path: "/built", wait: "svg", height: 1000 },
   { name: "demo", path: "/demo", wait: "svg.recharts-surface" },
   { name: "timeline", path: "/demo/timeline", wait: "svg.recharts-surface" },
   { name: "flow", path: "/demo/flow", wait: 'svg[aria-label*="Sankey"]' },

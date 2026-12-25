@@ -5,10 +5,10 @@ Ready-to-post copy for sharing the app, ranked by fit (per
 <https://github.com/johnthesooner/college-football-nil-viz> — replace `LIVE_URL`
 once the Vercel demo is deployed.
 
-> **Update, December 24, 2026:** the app now opens on real SEC finance data, which is
-> for noncommercial use only, with credit. The sample pages moved to `/demo`. The posts
-> below were written before that and describe the sample pages, so link them to
-> `LIVE_URL/demo`. The guardrail still applies to the demo.
+> **Out of date since December 24, 2026.** The project is now NIL in the Books, an
+> analysis of real SEC finance data for noncommercial use. The posts below describe the
+> old sample-data demo, now at `/demo`. Don't use them to share the project. Lead with
+> the finding instead.
 >
 > **Honesty guardrail — read first.** The demo runs on **illustrative
 > sample data**. That's fine for engineering/design/portfolio channels (Show HN,

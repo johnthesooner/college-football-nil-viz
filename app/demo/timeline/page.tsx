@@ -142,8 +142,8 @@ export default function TimelinePage() {
           portal launched, so that stretch should not be read as measured. The solid 2018+ segment is
           where real ingested data lands. Per-conference and per-position breakdowns are not available
           at the league level, so filters drive the sample series only. See the{" "}
-          <Link href="/methodology" className="text-accent underline-offset-2 hover:underline">
-            Methodology
+          <Link href="/demo/methodology" className="text-accent underline underline-offset-2">
+            demo labels
           </Link>{" "}
           page for details.
         </p>

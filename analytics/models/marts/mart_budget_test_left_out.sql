@@ -23,7 +23,7 @@ without_sport as (
         'sport' as left_out_type,
         sports.sport_label as left_out,
         corr(ranks.budget_rank, ranks.finish_rank) as correlation
-    from {{ ref('dim_sports') }} as sports
+    from {{ ref('int_sports') }} as sports
     inner join ranks
         on ranks.sport_key <> sports.sport_key
     where ranks.left_out_school = 'Nobody'

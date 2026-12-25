@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/finances", destination: "/", permanent: false },
+      { source: "/methodology", destination: "/built", permanent: false },
       ...MOVED_TO_DEMO.map((page) => ({
         source: `/${page}`,
         destination: `/demo/${page}`,

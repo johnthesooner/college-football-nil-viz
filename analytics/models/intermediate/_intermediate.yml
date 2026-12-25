@@ -1,6 +1,31 @@
 version: 2
 
 models:
+  - name: int_sports
+    description: One row per sport, men's and women's apart, with the label the site shows.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: sport_key
+        data_type: varchar
+        description: Sport and sex, such as golf-women
+        data_tests: [not_null, unique]
+      - name: sport
+        data_type: varchar
+        description: Sport name
+      - name: sex
+        data_type: varchar
+        description: men or women
+      - name: sport_label
+        data_type: varchar
+        description: The name shown on the site
+        data_tests: [not_null, unique]
+      - name: teams_2024_25
+        data_type: integer
+        description: SEC schools with the team in 2024-25
+      - name: counts_athletes_more_than_once
+        data_type: boolean
+        description: True for track, where one runner can be counted in three sports
+
   - name: int_budget_test_teams
     description: >
       The teams that qualify for the budget test, with budget growth and change in national finish.

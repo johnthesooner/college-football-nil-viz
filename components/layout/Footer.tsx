@@ -1,28 +1,37 @@
 import Link from "next/link";
-import { Database } from "lucide-react";
+import { SITE } from "@/lib/site";
+
+const LINK = "font-medium text-accent underline-offset-2 hover:underline";
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:px-6">
-        <div className="flex items-center gap-2 text-text-secondary">
-          <Database className="h-4 w-4 text-accent" aria-hidden />
-          <span className="font-medium">What is real here</span>
-        </div>
-        <p className="max-w-3xl leading-relaxed">
-          <Link href="/" className="text-accent underline-offset-2 hover:underline">
-            SEC Finances
-          </Link>{" "}
-          uses real figures from schools’ financial reports. The{" "}
-          <Link href="/demo" className="text-accent underline-offset-2 hover:underline">
-            Demo
-          </Link>{" "}
-          uses sample data: its players are fictional and its NIL amounts are placeholders.{" "}
-          <Link href="/methodology" className="text-accent underline-offset-2 hover:underline">
-            Methodology
-          </Link>{" "}
-          explains the confidence labels and how to load real data.
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-sm leading-relaxed text-muted sm:flex-row sm:items-start sm:justify-between sm:px-6">
+        <p className="max-w-xl">
+          <span className="font-medium text-text-secondary">{SITE.name}</span> is a project by {SITE.author}. Its
+          figures come from schools&apos; own reports and federal data, for noncommercial use with{" "}
+          <Link href="/built#credits" className={LINK}>
+            credit to the sources
+          </Link>
+          .
         </p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          <li>
+            <a href={SITE.repo} target="_blank" rel="noopener noreferrer" className={LINK}>
+              Code
+            </a>
+          </li>
+          <li>
+            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className={LINK}>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <Link href="/demo" className="underline-offset-2 hover:underline">
+              Early demo (sample data)
+            </Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );

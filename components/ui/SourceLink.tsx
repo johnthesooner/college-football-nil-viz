@@ -22,7 +22,7 @@ export function SourceLink({ url, name, className }: SourceLinkProps) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex items-center gap-1 text-xs font-medium text-info underline-offset-2 hover:underline",
+        "inline-flex min-h-6 items-center gap-1 text-xs font-medium text-info underline-offset-2 hover:underline",
         className,
       )}
     >

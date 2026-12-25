@@ -117,11 +117,11 @@ export default function PlayersPage() {
           <EmptyState message="No players match your filters" hint="Try clearing or widening your filters." />
         ) : (
           <div className="rounded-xl border border-border bg-surface">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Players">
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
-                    <th className="py-3 pl-4 pr-3 font-medium" />
+                    <th className="py-3 pl-4 pr-3 font-medium"><span className="sr-only">Details</span></th>
                     <th className="py-3 pr-3 font-medium">Player</th>
                     <th className="py-3 pr-3 font-medium">Pos</th>
                     <th className="py-3 pr-3 font-medium">From</th>

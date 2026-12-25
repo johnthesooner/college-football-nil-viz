@@ -34,7 +34,6 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     title,
     description,
     alternates: { canonical: "/explore" },
-    openGraph: { title, description },
   };
 }
 

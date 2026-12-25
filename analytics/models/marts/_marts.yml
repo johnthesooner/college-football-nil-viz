@@ -1,31 +1,6 @@
 version: 2
 
 models:
-  - name: dim_sports
-    description: One row per sport, men's and women's apart, with the label the site shows.
-    config: {contract: {enforced: true}}
-    columns:
-      - name: sport_key
-        data_type: varchar
-        description: Sport and sex, such as golf-women
-        data_tests: [not_null, unique]
-      - name: sport
-        data_type: varchar
-        description: Sport name
-      - name: sex
-        data_type: varchar
-        description: men or women
-      - name: sport_label
-        data_type: varchar
-        description: The name shown on the site
-        data_tests: [not_null, unique]
-      - name: teams_2024_25
-        data_type: integer
-        description: SEC schools with the team in 2024-25
-      - name: counts_athletes_more_than_once
-        data_type: boolean
-        description: True for track, where one runner can be counted in three sports
-
   - name: fct_team_seasons
     description: >
       One row per team per season: spending, revenue, athletes, and how the team compares with the
@@ -44,7 +19,7 @@ models:
         description: Sport and sex
         data_tests:
           - relationships:
-              arguments: {to: ref('dim_sports'), field: sport_key}
+              arguments: {to: ref('int_sports'), field: sport_key}
       - name: sport_label
         data_type: varchar
         description: The name shown on the site
@@ -255,11 +230,17 @@ exposures:
     label: Explore
     type: dashboard
     description: Team budgets by sport, school and season.
-    depends_on: [ref('fct_team_seasons'), ref('dim_sports')]
+    depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('stg_bls__school_year_prices'), ref('stg_federal__school_totals'), ref('report_agreement_by_school')]
     owner: {name: John Seals}
   - name: results_page
     label: Budget vs. results
     type: analysis
     description: The budget test and its side checks.
     depends_on: [ref('mart_budget_test'), ref('mart_budget_test_left_out'), ref('mart_budget_test_teams')]
+    owner: {name: John Seals}
+  - name: built_page
+    label: How it was built
+    type: analysis
+    description: This map, and how closely each school's two reports agree.
+    depends_on: [ref('report_agreement_by_school')]
     owner: {name: John Seals}

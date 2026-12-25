@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity } from "lucide-react";
+import { BookOpenText } from "lucide-react";
+import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/** The demo sits last and apart, so its sample data never reads as part of the real finding. */
-const LINKS: { href: string; label: string; note?: string }[] = [
-  { href: "/", label: "SEC Finances" },
+const LINKS = [
+  { href: "/", label: "Finding" },
   { href: "/explore", label: "Explore" },
-  { href: "/methodology", label: "Methodology" },
-  { href: "/demo", label: "Demo", note: "(sample data)" },
+  { href: "/results", label: "Budget vs. results" },
+  { href: "/built", label: "How it was built" },
 ];
 
 export function Nav() {
@@ -21,10 +21,10 @@ export function Nav() {
       <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center gap-1 px-4 py-3 sm:px-6">
         <Link href="/" className="mr-4 flex items-center gap-2 shrink-0">
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/15 text-accent">
-            <Activity className="h-4 w-4" aria-hidden />
+            <BookOpenText className="h-4 w-4" aria-hidden />
           </span>
           <span className="sr-only text-sm font-semibold tracking-tight text-text-primary sm:not-sr-only">
-            NIL &amp; Transfer Portal
+            {SITE.name}
           </span>
         </Link>
 
@@ -32,7 +32,7 @@ export function Nav() {
           {LINKS.map((link) => {
             const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
             return (
-              <li key={link.href} className={cn(link.note && "sm:ml-auto")}>
+              <li key={link.href}>
                 <Link
                   href={link.href}
                   aria-current={active ? "page" : undefined}
@@ -44,7 +44,6 @@ export function Nav() {
                   )}
                 >
                   {link.label}
-                  {link.note && <span className="hidden sm:inline"> {link.note}</span>}
                 </Link>
               </li>
             );

@@ -9,10 +9,9 @@ import { getConfidenceMix, getNILDeals } from "@/lib/data/nil";
 import { getPlayers } from "@/lib/data/players";
 import { getSeasonSummaries } from "@/lib/data/seasons";
 import { getSchools } from "@/lib/data/schools";
-import { getSchoolFinances } from "@/lib/data/finances";
 
 export const metadata: Metadata = {
-  title: "Methodology & Data Quality — NIL & Transfer Portal",
+  title: "How the demo labels its data",
   description:
     "How this dataset is built, what each confidence level means, what we don't know, the full data dictionary, and how to load real data.",
 };
@@ -84,19 +83,6 @@ const DICTIONARY: { entity: string; file: string; fields: FieldDoc[] }[] = [
       { name: "latitude / longitude", type: "number", desc: "Approximate campus coordinates." },
     ],
   },
-  {
-    entity: "SchoolFinance (real data)",
-    file: "data/real/sec_finances.json",
-    fields: [
-      { name: "school", type: "string", desc: "One of the 15 public SEC schools." },
-      { name: "athlete_pay_line", type: "number", desc: "USD on the NCAA report's line for paying athletes, fiscal 2025. $0 can also mean the line was left blank." },
-      { name: "general_line", type: "string | null", desc: "The general cost line that jumped, or null if none did." },
-      { name: "general_line_fy2024 / fy2025", type: "number | null", desc: "USD on that line in each year." },
-      { name: "nil_link", type: "ConfidenceLevel | null", desc: "How sure we are that the rise is NIL money. It does not rate the amount." },
-      { name: "known_nil_money / _note", type: "number | null", desc: "Documented NIL money that is off the athlete-pay line, and what the figure counts." },
-      { name: "notes / sources", type: "string / SourceRef[]", desc: "What the records say, with a link for each source. At least one is required." },
-    ],
-  },
 ];
 
 export default function MethodologyPage() {
@@ -105,13 +91,12 @@ export default function MethodologyPage() {
   const playerCount = getPlayers().length;
   const seasonCount = getSeasonSummaries().length;
   const schoolCount = getSchools().length;
-  const financeCount = getSchoolFinances().length;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <PageHeader
-        title="Methodology & Data Quality"
-        subtitle="This project is built to be honest about what it knows. Here is where the data comes from, what each confidence level means, what we can't tell you, and how to swap in real data."
+        title="How the demo labels its data"
+        subtitle="What each confidence level means, what the sample can't tell you, and how to swap in real data."
       />
 
       <div className="space-y-8">
@@ -120,19 +105,9 @@ export default function MethodologyPage() {
           <div className="flex items-start gap-3">
             <Database className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
             <div className="text-sm leading-relaxed text-text-secondary">
-              <p className="font-semibold text-text-primary">
-                SEC Finances uses real data. The demo uses illustrative sample data.
-              </p>
+              <p className="font-semibold text-text-primary">The demo uses illustrative sample data.</p>
               <p className="mt-1">
-                <Link href="/" className="font-medium text-accent underline-offset-2 hover:underline">
-                  SEC Finances
-                </Link>
-                , the front page, shows real figures for {financeCount} schools, with sources and limits. The
-                sample behind the{" "}
-                <Link href="/demo" className="font-medium text-accent underline-offset-2 hover:underline">
-                  demo
-                </Link>{" "}
-                has {playerCount} transfer records, {dealCount} NIL deals, {seasonCount} season summaries, and{" "}
+                It has {playerCount} transfer records, {dealCount} NIL deals, {seasonCount} season summaries, and{" "}
                 {schoolCount} schools. Its player names are fictional, its sources are examples, and its
                 player-level NIL figures are placeholders for layout — never real reported amounts. In the demo the point is the{" "}
                 <em>method</em> for showing data confidence honestly, not the numbers themselves.
@@ -153,7 +128,7 @@ export default function MethodologyPage() {
                 href="https://www.on3.com/nil/news/about-on3-nil-valuation-per-post-value/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent underline-offset-2 hover:underline"
+                className="text-accent underline underline-offset-2"
               >
                 &ldquo;does not act as a tracker of the value of NIL deals an athlete has completed&rdquo;
               </a>
@@ -173,11 +148,6 @@ export default function MethodologyPage() {
         {/* Data sources */}
         <Section icon={BookOpen} title="Data sources">
           <p>
-            The SEC Finances page draws on schools’ NCAA financial reports, as published by two databases,
-            and on federal data. Its credits and terms are listed on the page. We set its main test before
-            comparing the new schools, and we report that it failed.
-          </p>
-          <p className="mt-3">
             The demo pages are samples. In a production build, they would draw transfer records and NIL
             activity from public reporting and databases, each row carrying its own provenance. Good
             candidate sources:
@@ -203,7 +173,7 @@ export default function MethodologyPage() {
         <Section icon={ShieldQuestion} title="Confidence level definitions">
           <p>
             Every NIL dollar figure in the app carries one of four confidence levels. This is the core
-            of the design — a value never appears without its confidence. On the SEC Finances page the badge
+            of the design — a value never appears without its confidence. On the front page the badge
             rates how sure we are that a cost rise is NIL money, not the amount.
           </p>
           <div className="mt-4 space-y-3">
@@ -233,8 +203,8 @@ export default function MethodologyPage() {
         {/* What we don't know */}
         <Section icon={ShieldQuestion} title="What we don&rsquo;t know">
           <p>
-            These gaps are about transfers and NIL deals, the demo’s subject. SEC Finances lists{" "}
-            <Link href="/#limits" className="font-medium text-accent underline-offset-2 hover:underline">
+            These gaps are about transfers and NIL deals, the demo’s subject. The front page lists{" "}
+            <Link href="/#limits" className="font-medium text-accent underline underline-offset-2">
               its own limits
             </Link>
             .
@@ -258,7 +228,7 @@ export default function MethodologyPage() {
                   <h3 className="text-sm font-semibold text-text-primary">{entity.entity}</h3>
                   <code className="text-xs text-muted">{entity.file}</code>
                 </div>
-                <div className="overflow-x-auto rounded-lg border border-border">
+                <div className="overflow-x-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label={`Fields of ${entity.entity}`}>
                   <table className="w-full text-left text-sm">
                     <thead>
                       <tr className="border-b border-border bg-surface-2/40 text-xs uppercase tracking-wide text-muted">

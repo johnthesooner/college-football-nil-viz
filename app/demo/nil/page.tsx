@@ -57,7 +57,7 @@ export default function NILPage() {
           {topDeals.length === 0 ? (
             <EmptyState message="No reported deals available." />
           ) : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Deals">
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
@@ -156,8 +156,8 @@ export default function NILPage() {
           too, so they don&apos;t link anywhere; with real data, a &ldquo;confirmed&rdquo; row would link
           to the announcement behind its amount. The conference, school and position rankings reflect the
           dataset&apos;s built-in sampling assumptions rather than a measured finding. See the{" "}
-          <Link href="/methodology" className="text-accent underline-offset-2 hover:underline">
-            Methodology
+          <Link href="/demo/methodology" className="text-accent underline underline-offset-2">
+            demo labels
           </Link>{" "}
           page for confidence definitions.
         </p>

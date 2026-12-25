@@ -56,7 +56,7 @@ export default function OklahomaPage() {
           </p>
           <details className="mt-3 text-sm text-text-secondary">
             <summary className="cursor-pointer font-medium text-accent">Show the numbers</summary>
-            <div className="mt-2 overflow-x-auto">
+            <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Spending index by year">
               <table className="w-full min-w-[40rem] text-left text-sm">
                 <thead>
                   <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
@@ -89,7 +89,7 @@ export default function OklahomaPage() {
           title="How much slower depends on which report you read"
           subtitle="Schools report spending by sport twice, to the federal government and to the NCAA. Oklahoma’s two reports differ, and it has not said why. Growth from 2018-19 to 2024-25."
         >
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Growth in both reports">
             <table className="w-full min-w-[36rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
@@ -122,7 +122,7 @@ export default function OklahomaPage() {
           title="Spending and national finish, by sport"
           subtitle="Growth runs from 2018-19 to 2024-25, in federal data unless a column says otherwise. The score averages points for NCAA finish: 100 is a title, 0 is not qualifying. Before NIL means 2017-18, 2018-19 and 2020-21."
         >
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Spending and finish by sport">
             <table className="w-full min-w-[62rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">

@@ -83,7 +83,7 @@ export default function DemoPage() {
             Explore the timeline <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
           <Link
-            href="/methodology"
+            href="/demo/methodology"
             className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold text-text-secondary hover:bg-surface-2"
           >
             How the data works

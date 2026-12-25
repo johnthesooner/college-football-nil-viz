@@ -1,0 +1,40 @@
+# The dbt project
+
+Everything the charts on Finding, Explore and Budget vs. results show is built here, on DuckDB. The site's [How it was built](../app/built/page.tsx) page is a clickable version of this project.
+
+## Build it
+
+Run these from the top of the repository, inside the Python environment described in the main README.
+
+```bash
+npm run analytics:build
+npm run analytics:export
+npm run analytics:check
+```
+
+The warehouse is one local file, `analytics/warehouse.duckdb`. It is not committed.
+
+## Layers
+
+| Folder | What it does |
+|---|---|
+| `seeds/` | Source files as published, plus one hand-made list that maps sport names |
+| `models/staging/` | One model per source. Cleans names, types and labels, and changes no numbers |
+| `models/intermediate/` | The list of sports, and the teams and ranks the budget test uses |
+| `models/marts/` | Final tables, which the export reads |
+| `tests/` | Rules for whole tables, such as team spending plus unassigned costs equals the school's total |
+| `protocol/` | The budget test's rules, committed before the test was run, and its result |
+| `scripts/` | The export and two independent checks |
+
+## Things to know about the data
+
+- **Track, cross country and swimming change labels** across years. `sport_names` maps the variants to one team.
+- **One athlete can be counted up to three times** in track and cross country, so Explore flags spending per athlete there.
+- **Federal and NCAA figures by sport disagree** at Kentucky, Oklahoma, Tennessee and Texas. See `report_agreement_by_school`.
+- **Directors' Cup standings are not included.** NACDA publishes them for personal use, so `team_results_by_period` holds only averages calculated for this project.
+
+The SQL has been run only on DuckDB. It has not been tested on Snowflake or BigQuery.
+
+## Updating
+
+Fiscal 2026 filings are due January 15, 2027. Replace the source files, build, export, and run the checks. The budget test stays as it was run. A new year needs new rules, written first.

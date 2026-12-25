@@ -13,6 +13,7 @@ import duckdb
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "data" / "real"
+TARGET = REPO / "analytics" / "target"
 WAREHOUSE = Path(os.environ.get("NIL_WAREHOUSE", REPO / "analytics" / "warehouse.duckdb"))
 
 
@@ -61,7 +62,7 @@ def explore(db):
             db,
             """
             select sport_key as key, sport_label as label, sex, counts_athletes_more_than_once
-            from marts.dim_sports
+            from intermediate.int_sports
             order by sport_label
             """,
         ),
@@ -180,7 +181,99 @@ def budget_test(db):
     }
 
 
-FILES = {"explore.json": explore, "cost_lines.json": cost_lines, "budget_test.json": budget_test}
+RULES = {
+    "not_null": "Never empty",
+    "unique": "No repeats",
+    "accepted_values": "Only expected values",
+    "between": "Within a sensible range",
+    "relationships": "Matches the linked table",
+}
+
+
+def model_map(db):
+    """Every table, how they connect, and the tests on each, read from dbt's own output."""
+    manifest = json.loads((TARGET / "manifest.json").read_text())
+    results = json.loads((TARGET / "run_results.json").read_text())["results"]
+    passed = {r["unique_id"] for r in results if r["status"] in ("pass", "success")}
+    tests = [n for n in manifest["nodes"].values() if n["resource_type"] == "test"]
+    unit_tests = list(manifest["unit_tests"].values())
+    unproven = [t["name"] for t in [*tests, *unit_tests] if t["unique_id"] not in passed]
+    if unproven:
+        sys.exit(f"Run a full dbt build first. These tests have not passed: {', '.join(unproven[:5])}")
+
+    def layer(node):
+        return "source" if node["resource_type"] == "seed" else node["schema"]
+
+    tables = {k: n for k, n in manifest["nodes"].items() if n["resource_type"] in ("seed", "model")}
+    nodes = []
+    for key, n in tables.items():
+        count = db.execute(f'select count(*) from {n["schema"]}."{n["name"]}"').fetchone()[0]
+        types = dict(
+            db.execute(
+                "select column_name, lower(data_type) from information_schema.columns where table_schema = ? and table_name = ? order by ordinal_position",
+                [n["schema"], n["name"]],
+            ).fetchall()
+        )
+        checks = {}
+        for t in tests:
+            if t.get("attached_node") == key and t.get("column_name"):
+                checks.setdefault(t["column_name"], []).append(RULES[t["test_metadata"]["name"]])
+        nodes.append(
+            {
+                "name": n["name"],
+                "layer": layer(n),
+                "description": " ".join(n["description"].split()),
+                "rows": count,
+                "parents": sorted(tables[p]["name"] for p in n["depends_on"].get("nodes", []) if p in tables),
+                "columns": [
+                    {
+                        "name": c,
+                        "type": types[c],
+                        "description": " ".join(n["columns"].get(c, {}).get("description", "").split()),
+                        "tests": sorted(checks.get(c, [])),
+                    }
+                    for c in types
+                ],
+                # The other tests that read this table. Each is a query that must return no rows.
+                "rules": sorted(
+                    [comment(t["raw_code"]) for t in tests if not t.get("test_metadata") and key in t["depends_on"]["nodes"]]
+                    + [" ".join(u["description"].split()) for u in unit_tests if u["model"] == n["name"]]
+                ),
+                "sql": n["raw_code"].strip() if n["resource_type"] == "model" else None,
+            }
+        )
+    for e in manifest["exposures"].values():
+        nodes.append(
+            {
+                "name": e["label"],
+                "layer": "page",
+                "description": e["description"],
+                "rows": None,
+                "parents": sorted(tables[p]["name"] for p in e["depends_on"]["nodes"]),
+                "columns": [],
+                "rules": [],
+                "sql": None,
+            }
+        )
+    order = ["source", "staging", "intermediate", "marts", "page"]
+    return {
+        "tests": len(tests) + len(unit_tests),
+        "report_agreement": rows(db, "select * from raw.report_agreement_by_school order by school"),
+        "nodes": sorted(nodes, key=lambda n: (order.index(n["layer"]), n["name"])),
+    }
+
+
+def comment(sql):
+    """The plain-English note at the top of a test."""
+    lines = []
+    for line in sql.strip().splitlines():
+        if not line.startswith("--"):
+            break
+        lines.append(line[2:].strip())
+    return " ".join(lines)
+
+
+FILES = {"explore.json": explore, "cost_lines.json": cost_lines, "budget_test.json": budget_test, "model_map.json": model_map}
 
 
 def render(value):

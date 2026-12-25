@@ -1,0 +1,148 @@
+import type { Metadata } from "next";
+import { Boxes, FlaskConical, GitCommitHorizontal, ListChecks } from "lucide-react";
+import { ChecksCard } from "@/components/built/ChecksCard";
+import { ModelMap } from "@/components/built/ModelMap";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Card } from "@/components/ui/Card";
+import { SourceLink } from "@/components/ui/SourceLink";
+import { getLeftOut } from "@/lib/data/budgetTest";
+import { getFinancesMeta } from "@/lib/data/finances";
+import { MODEL_NODES, REPORT_AGREEMENT, TEST_COUNT } from "@/lib/data/modelMap";
+import { formatChange } from "@/lib/explore/compute";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "How it was built",
+  description:
+    "The SQL models, tests and checks behind every number: a dbt project on DuckDB that builds the site's data and fails if the two disagree.",
+  alternates: { canonical: "/built" },
+};
+
+const STEPS = [
+  {
+    icon: FlaskConical,
+    title: "Rules come first",
+    text: "Each test had its rules written down before the comparison was made. One of the two failed, and the site says so.",
+  },
+  {
+    icon: Boxes,
+    title: "SQL feeds the charts",
+    text: "dbt models turn the source files into tables. The charts read an export of those tables.",
+  },
+  {
+    icon: ListChecks,
+    title: "Totals tie out",
+    text: "Team budgets plus unassigned costs equal what each school reported, in all 112 school-years.",
+  },
+  {
+    icon: GitCommitHorizontal,
+    title: "Each change is rechecked",
+    text: "GitHub rebuilds the tables, runs every query the Explore page can show, and fails if a number differs.",
+  },
+];
+
+export default function BuiltPage() {
+  const meta = getFinancesMeta();
+  const school = getLeftOut("school");
+  const models = MODEL_NODES.filter((n) => n.sql !== null).length;
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <PageHeader
+        title="How it was built"
+        subtitle={`${models} SQL models with ${TEST_COUNT} tests, written in dbt and run on DuckDB, make the charts on Explore, Budget vs. results and the front page. Single cost lines and school statements were read from documents, and each is listed with its source.`}
+      />
+
+      <div className="space-y-6">
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="rounded-xl border border-border bg-surface p-5">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-text-primary">
+                <Icon className="h-4 w-4 text-accent" aria-hidden />
+                {title}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-text-secondary">{text}</p>
+            </div>
+          ))}
+        </section>
+
+        <Card
+          title="Pick a table to trace it"
+          subtitle="Source files are on the left and pages on the right. The map is drawn from dbt's own output."
+        >
+          <ModelMap />
+        </Card>
+
+        <Card
+          title="Two official reports, and four schools where they disagree"
+          subtitle="Schools report each sport's spending to the federal government and to the NCAA. How far the federal figure sits from the NCAA one, 2024-25."
+        >
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Agreement between the two reports">
+            <table className="w-full min-w-[36rem] text-left text-sm">
+              <thead>
+                <tr className="border-b border-border text-xs text-muted">
+                  <th scope="col" className="py-2 pr-4 font-medium">School</th>
+                  <th scope="col" className="py-2 pr-4 text-right font-medium">Sports within 1%</th>
+                  <th scope="col" className="py-2 pr-4 text-right font-medium">Typical gap</th>
+                  <th scope="col" className="py-2 text-right font-medium">Lowest to highest</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...REPORT_AGREEMENT]
+                  .sort((a, b) => Math.abs(b.median_gap) - Math.abs(a.median_gap) || a.school.localeCompare(b.school))
+                  .map((r) => (
+                    <tr key={r.school} className="border-b border-border/60 last:border-0">
+                      <th scope="row" className="py-2 pr-4 font-medium text-text-primary">{r.school}</th>
+                      <td className="py-2 pr-4 text-right tabular-nums text-text-secondary">
+                        {r.sports_within_1_percent} of {r.sports_compared}
+                      </td>
+                      <td className="py-2 pr-4 text-right tabular-nums text-text-primary">{formatChange(r.median_gap)}</td>
+                      <td className="py-2 text-right tabular-nums text-text-secondary">
+                        {formatChange(r.lowest_gap)} to {formatChange(r.highest_gap)}
+                      </td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+            The Oklahoma findings were run on both reports. Their direction held, but their size did not. The budget
+            test uses federal figures only. Leaving out any one school moves its correlation no further than{" "}
+            {school.lowest.toFixed(2)} to {school.highest.toFixed(2)}. Auburn, Florida and Vanderbilt have no NCAA
+            figures by sport to compare.
+          </p>
+        </Card>
+
+        <ChecksCard />
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Card title="Who did what">
+            <p className="text-sm leading-relaxed text-text-secondary">
+              {SITE.author} set the questions and the standards: rules before results, a source for every figure, and
+              gaps left as gaps. Claude, an AI model, did most of the research, code and drafting to that brief.
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+              <li>
+                <SourceLink url={SITE.repo} name="Code on GitHub" />
+              </li>
+              <li>
+                <SourceLink url={SITE.linkedin} name="LinkedIn" />
+              </li>
+            </ul>
+          </Card>
+
+          <Card id="credits" className="scroll-mt-20" title="Credits and terms" subtitle={meta.license}>
+          <ul className="space-y-1.5 text-sm text-text-secondary">
+            {meta.credits.map((c) => (
+              <li key={c.url} className="flex flex-wrap items-baseline gap-x-2">
+                <SourceLink url={c.url} name={c.name} />
+                <span className="text-xs text-muted">{c.terms}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+        </div>
+      </div>
+    </div>
+  );
+}
