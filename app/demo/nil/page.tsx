@@ -51,7 +51,7 @@ export default function NILPage() {
         {/* Top reported deals table */}
         <Card
           title="Top reported deals"
-          subtitle="Ranked by reported amount. Every player, amount and source here is made up, including on rows badged “confirmed”; hover the ⓘ on any row for its specific caveat. Unknown-amount deals are excluded from this ranking."
+          subtitle="Ranked by reported amount. Every player, amount and source here is made up, including on rows badged “confirmed”; hover or tap the ⓘ on any row for its specific caveat. Unknown-amount deals are excluded from this ranking."
           action={<ConfidenceBadge level={worstConfidence(topDeals.map((d) => d.confidence_level))} />}
         >
           {topDeals.length === 0 ? (
