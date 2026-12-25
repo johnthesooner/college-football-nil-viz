@@ -21,6 +21,10 @@ const PAGES = [
   "/schools",
   ...["alabama", "arkansas", "auburn", "florida", "georgia", "kentucky", "lsu", "mississippi-state"].map((s) => `/schools/${s}`),
   ...["missouri", "oklahoma", "ole-miss", "south-carolina", "tennessee", "texas", "texas-am", "vanderbilt"].map((s) => `/schools/${s}`),
+  "/trends",
+  "/trends?team=basketball-women&money=revenue&school=lsu&dollars=reported",
+  "/forecast",
+  "/forecast?pay=law&offset=0.5&tv=30000000",
   "/results",
   "/built",
   "/oklahoma",
@@ -73,7 +77,7 @@ for (const href of links) {
 }
 
 // Tab through each main page. Every visible control must take focus.
-for (const path of ["/", "/schools/georgia", "/explore", "/results", "/built"]) {
+for (const path of ["/", "/schools/georgia", "/explore", "/trends", "/forecast", "/results", "/built"]) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(BASE_URL + path, { waitUntil: "networkidle2" });
@@ -87,7 +91,12 @@ for (const path of ["/", "/schools/georgia", "/explore", "/results", "/built"]) 
     await page.keyboard.press("Tab");
     await page.evaluate(() => document.activeElement?.setAttribute("data-reached", ""));
   }
-  const missed = await page.$$eval("[data-control]:not([data-reached])", (c) => c.map((x) => x.outerHTML.slice(0, 100)));
+  // Tab enters a radio group once, and the arrow keys move inside it. One reached means all are.
+  const missed = await page.$$eval("[data-control]:not([data-reached])", (c) =>
+    c
+      .filter((x) => !(x.type === "radio" && document.querySelector(`input[name="${x.name}"][data-reached]`)))
+      .map((x) => x.outerHTML.slice(0, 100)),
+  );
   if (missed.length > 0) problems.push(`${path}: keyboard can't reach ${missed.length} of ${total}, such as ${missed[0]}`);
   await page.close();
 }

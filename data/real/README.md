@@ -8,6 +8,9 @@ The data behind the site.
 | `explore.json` | Explore and Schools | The same script |
 | `cost_lines.json` | Finding and Schools | The same script |
 | `budget_test.json` | Budget vs. results | The same script |
+| `trends.json` | Trends and Forecast | The same script |
+| `viewers.json` | Trends | The same script |
+| `forecast.json` | Forecast | The same script, from the locked forecast |
 | `model_map.json` | How it was built | The same script, from dbt's own output |
 | `sec_finances.json` | Oklahoma, the limits and the second check | A script in the study, from its workbook. The study is not in this repository |
 
@@ -20,6 +23,7 @@ Do not edit any of them by hand.
 - U.S. Department of Education, Equity in Athletics, https://ope.ed.gov/athletics/
 - NACDA, Directors' Cup standings, https://nacda.com/ (only averages calculated for this project, not the standings)
 - U.S. Bureau of Labor Statistics, consumer prices, https://www.bls.gov/cpi/
+- Title-game viewers: the network or publication named beside each figure in `viewers.json`
 
 ## What is in `sec_finances.json`
 

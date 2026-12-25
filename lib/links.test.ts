@@ -57,7 +57,7 @@ describe("pages", () => {
     const paths = [...sources("app"), ...sources("components")].flatMap((file) =>
       [...readFileSync(join(ROOT, file), "utf8").matchAll(/\/blob\/main\/([\w./-]+)/g)].map((m) => m[1]),
     );
-    expect(paths).toHaveLength(2);
+    expect(paths).toHaveLength(3);
     for (const path of paths) expect(existsSync(join(ROOT, path)), path).toBe(true);
   });
 });

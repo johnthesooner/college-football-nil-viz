@@ -63,3 +63,14 @@ They don't change the choice.
 ## After the run
 
 The test is run once. The forecast is saved with its date in `seeds/forecast_locked.csv` and is not changed later. When the federal figures for 2025-26 arrive, they are compared with it. A new method would be a new forecast with its own rules and its own file.
+
+## Result
+
+Added December 25, 2026, after the run. Nothing above this line was changed.
+
+- **Method chosen:** slowing growth. Its average error was 0.082 in logs, against 0.143 for average growth and 0.197 for no growth. It was lower at all four horizons.
+- **One year ahead passed:** 87 of 122 past results landed inside the range, 71.3%.
+- **Three years ahead failed:** 74 of 106, 69.8%. One more would have passed.
+- **Five and ten years ahead** held at 85.6% and 96.0%, but the rule needs every shorter horizon to pass.
+- **So the forecast covers 2025-26 only.**
+- **Side checks:** slowing growth was chosen in all five. Three of the five cleared 70% at three years: without 2020-21, with only the latest 10 growth rates, and with growth slowing at 80%. Two did not: slowing at 95%, and the 91 other schools.

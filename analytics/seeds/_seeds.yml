@@ -35,6 +35,23 @@ seeds:
     config:
       column_types: {cpi_u: double}
 
+  - name: forecast_past_tests
+    description: >
+      Every forecast that each of three methods could have made in the past, with what happened.
+      Written once by analytics/scripts/forecast.py, under the rules in analytics/protocol/forecast.md.
+    config:
+      column_types: {origin_year: integer, horizon: integer, low: bigint, forecast: bigint, high: bigint, actual: bigint, error: double, inside: boolean}
+
+  - name: forecast_method_checks
+    description: How each method did at each distance, in the main test and in five side checks.
+    config:
+      column_types: {horizon: integer, tests: integer, average_error: double, share_inside: double, chosen: boolean}
+
+  - name: forecast_locked
+    description: The forecast made on December 25, 2026, from figures through 2024-25. Never edited.
+    config:
+      column_types: {year: integer, horizon: integer, low: bigint, forecast: bigint, high: bigint, locked_on: date, based_on_data_through: integer}
+
   - name: report_agreement_by_school
     description: >
       How closely each school's federal team spending matches its own NCAA financial report, sport by

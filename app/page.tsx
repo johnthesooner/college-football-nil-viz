@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ConfidenceLevel, NilMoney } from "@/lib/types";
 import { CutoffTest } from "@/components/finding/CutoffTest";
+import { LongJumpHistory } from "@/components/finding/LongJumpHistory";
 import { SchoolDrilldown } from "@/components/finding/SchoolDrilldown";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
@@ -157,12 +158,25 @@ export default function HomePage() {
           <CutoffTest />
         </Card>
 
-        <section aria-label="Go deeper" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card
+          title="Twenty-one years of cost jumps"
+          subtitle="A longer look with a different measure, from the schools' federal reports. By fiscal year."
+        >
+          <LongJumpHistory />
+        </Card>
+
+        <section aria-label="Go deeper" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <NextStep href="/schools" title="Find your school">
             A page for each of the 16 SEC schools.
           </NextStep>
           <NextStep href="/explore" title="Explore 261 team budgets">
             Compare any team across seven years.
+          </NextStep>
+          <NextStep href="/trends" title="25 years of trends">
+            Spending, revenue and viewers by sport.
+          </NextStep>
+          <NextStep href="/forecast" title="What comes next?">
+            A forecast with its past misses shown, and a what-if panel.
           </NextStep>
           <NextStep href="/results" title="Do growing budgets go with better finishes?">
             A test across 224 teams.

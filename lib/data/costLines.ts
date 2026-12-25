@@ -43,12 +43,19 @@ export interface JumpSideCheck {
   pattern_holds: boolean;
 }
 
+export interface UnassignedYear {
+  fiscal_year: number;
+  schools: number;
+  schools_with_jump: number;
+}
+
 interface CostLinesFile {
   years: number[];
   schools: SchoolCostLines[];
   jump_test: JumpTestRow[];
   history: JumpYear[];
   side_checks: JumpSideCheck[];
+  unassigned_history: UnassignedYear[];
 }
 
 const file = costLinesJson as CostLinesFile;
@@ -61,6 +68,11 @@ export const PRESET_ROW = file.jump_test.findIndex((r) => r.is_rule_set_in_advan
 
 /** All 15 public schools, year by year. */
 export const JUMP_HISTORY = file.history;
+/**
+ * Jumps in spending not assigned to any team, at all 16 schools since fiscal 2005. A different
+ * measure from the jump test, so the two are never combined.
+ */
+export const UNASSIGNED_HISTORY = file.unassigned_history;
 export const JUMP_SIDE_CHECKS = file.side_checks;
 /** The rule set before the ten schools were compared. */
 export const JUMP_RULE = file.jump_test[PRESET_ROW];

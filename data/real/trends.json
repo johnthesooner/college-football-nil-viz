@@ -4,9 +4,9 @@
 "other_schools": 91,
 "events": [
   {"season":"2012-13","label":"A&M and Missouri join","text":"Texas A&M and Missouri joined the SEC.","source_name":"Wikipedia","source_url":"https://en.wikipedia.org/wiki/2010%E2%80%932014_NCAA_conference_realignment"},
-  {"season":"2014-15","label":"SEC Network","text":"ESPN and the SEC launched the SEC Network on August 14 2014.","source_name":"Wikipedia","source_url":"https://en.wikipedia.org/wiki/SEC_Network"},
-  {"season":"2020-21","label":"COVID","text":"Limited crowds and shortened seasons.","source_name":"U.S. Department of Education","source_url":"https://ope.ed.gov/athletics/"},
-  {"season":"2021-22","label":"NIL","text":"Athletes could be paid for their name image and likeness from July 1 2021.","source_name":"JD Supra","source_url":"https://jdsupra.com/legalnews/ncaa-adopts-name-image-and-likeness-7026125"}
+  {"season":"2014-15","label":"SEC Network","text":"ESPN and the SEC launched the SEC Network on August 14, 2014.","source_name":"Wikipedia","source_url":"https://en.wikipedia.org/wiki/SEC_Network"},
+  {"season":"2020-21","label":"COVID","text":"COVID-19 cut schedules and travel.","source_name":"Wikipedia","source_url":"https://en.wikipedia.org/wiki/2020_NCAA_Division_I_FBS_football_season"},
+  {"season":"2021-22","label":"NIL","text":"Athletes could be paid for their name, image and likeness from July 1, 2021.","source_name":"JD Supra","source_url":"https://jdsupra.com/legalnews/ncaa-adopts-name-image-and-likeness-7026125"}
 ],
 "gaps": [
   {"school":"Alabama","season":"2000-01"},

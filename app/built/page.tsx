@@ -22,7 +22,7 @@ const STEPS = [
   {
     icon: FlaskConical,
     title: "Rules come first",
-    text: "Both tests had rules first, and one failed. You can check the order for the budget test in the code history. For the cost-line test, you have only our word.",
+    text: "Both tests and the forecast had rules first. One test failed, and the forecast stopped at one year. The code history shows the order for the budget test and the forecast. For the cost-line test, you have only our word.",
   },
   {
     icon: Boxes,
@@ -37,7 +37,7 @@ const STEPS = [
   {
     icon: GitCommitHorizontal,
     title: "One command rechecks it all",
-    text: "It runs every query Explore can show, recalculates the figures from the source files, and fails if one differs. GitHub is set to run it on each change.",
+    text: "It runs every query Explore can show, recalculates those figures and the forecast a second way, and fails if one differs. GitHub is set to run it on each change.",
   },
 ];
 

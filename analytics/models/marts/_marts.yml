@@ -365,6 +365,47 @@ models:
       - {name: other_source_url, data_type: varchar, description: Link to it}
       - {name: note, data_type: varchar, description: What a reader needs to know about the figure}
 
+  - name: mart_forecast
+    description: >
+      The locked one-year forecast for the average SEC school, in 2024-25 dollars. It assumes the old
+      pattern continues, so it leaves out direct pay to athletes.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: forecast_key
+        data_type: varchar
+        description: Series, measure and year
+        data_tests: [not_null, unique]
+      - {name: series, data_type: varchar, description: "A sport, all teams, or the whole department"}
+      - {name: money, data_type: varchar, description: Spending or revenue}
+      - {name: season, data_type: varchar, description: School year}
+      - {name: season_end_year, data_type: integer, description: The year the school year ends}
+      - {name: horizon, data_type: integer, description: Years after the last figure}
+      - {name: method, data_type: varchar, description: The method the past-data test chose}
+      - {name: low_usd, data_type: bigint, description: Bottom of the 80% range}
+      - {name: forecast_usd, data_type: bigint, description: Middle of the range}
+      - {name: high_usd, data_type: bigint, description: Top of the 80% range}
+      - {name: locked_on, data_type: date, description: When the forecast was saved}
+
+  - name: mart_forecast_test
+    description: Every forecast the chosen method could have made in the past, with what happened.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: test_key
+        data_type: varchar
+        description: "Series, measure, start year and distance"
+        data_tests: [not_null, unique]
+      - {name: series, data_type: varchar, description: "A sport, all teams, or the whole department"}
+      - {name: money, data_type: varchar, description: Spending or revenue}
+      - {name: origin_year, data_type: integer, description: The last year the method could see}
+      - {name: horizon, data_type: integer, description: Years ahead}
+      - {name: target_year, data_type: integer, description: The year it forecast}
+      - {name: low_usd, data_type: bigint, description: Bottom of the 80% range}
+      - {name: forecast_usd, data_type: bigint, description: Middle of the range}
+      - {name: high_usd, data_type: bigint, description: Top of the 80% range}
+      - {name: actual_usd, data_type: bigint, description: What happened}
+      - {name: error, data_type: double, description: "Distance from the middle to the real figure, in logs"}
+      - {name: inside, data_type: boolean, description: Whether the real figure landed inside the range}
+
 unit_tests:
   - name: a_rise_is_measured_against_last_years_total
     description: A $5 rise at a school that spent $100 the year before is 5%, whatever it spent this year.
@@ -399,6 +440,12 @@ exposures:
     type: analysis
     description: The budget test and its side checks.
     depends_on: [ref('mart_budget_test'), ref('mart_budget_test_left_out'), ref('mart_budget_test_by_sport'), ref('mart_budget_test_teams')]
+    owner: {name: John Seals}
+  - name: forecast_page
+    label: Forecast
+    type: dashboard
+    description: The locked forecast, how it would have done in the past, and a what-if panel.
+    depends_on: [ref('mart_forecast'), ref('mart_forecast_test'), ref('forecast_method_checks'), ref('mart_trends')]
     owner: {name: John Seals}
   - name: built_page
     label: How it was built

@@ -346,6 +346,38 @@ def viewers(db):
     }
 
 
+def forecast(db):
+    """The locked forecast, how its method did in the past, and the starting point for the what-if panel."""
+    return {
+        "locked": rows(
+            db,
+            """
+            select series as key, money, season, horizon, low_usd as low, forecast_usd as middle, high_usd as high,
+                cast(locked_on as varchar) as locked_on
+            from marts.mart_forecast
+            order by series, money, season_end_year
+            """,
+        ),
+        "tests": rows(
+            db,
+            """
+            select series as key, money, origin_year as origin, horizon, low_usd as low, forecast_usd as middle, high_usd as high,
+                actual_usd as actual, inside
+            from marts.mart_forecast_test
+            order by series, money, horizon, origin_year
+            """,
+        ),
+        "checks": rows(
+            db,
+            """
+            select check_name, method, horizon, tests, average_error, share_inside, chosen
+            from raw.forecast_method_checks
+            order by check_name <> 'main', check_name, method, horizon
+            """,
+        ),
+    }
+
+
 RULES = {
     "not_null": "Never empty",
     "unique": "No repeats",
@@ -445,6 +477,7 @@ FILES = {
     "budget_test.json": budget_test,
     "trends.json": trends,
     "viewers.json": viewers,
+    "forecast.json": forecast,
     "model_map.json": model_map,
 }
 
