@@ -36,10 +36,14 @@ describe("addresses", () => {
   });
 });
 
-describe("real and sample data stay apart", () => {
+describe("the front page and the demo", () => {
   const usesSample = (file: string): boolean =>
     /from "@\/lib\/data\/(players|nil|seasons|schools)"/.test(readFileSync(join(ROOT, file), "utf8"));
   const pages = sources("app").filter((f) => f.endsWith("page.tsx"));
+
+  it("ships the front page visible, not behind a loading skeleton", () => {
+    expect(existsSync(join(ROOT, "app/loading.tsx"))).toBe(false);
+  });
 
   it("opens on real data only", () => {
     expect(usesSample("app/page.tsx")).toBe(false);

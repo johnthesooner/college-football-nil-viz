@@ -144,7 +144,7 @@ to these.
 | Styling | Tailwind CSS **v4** — tokens via `@theme` in `globals.css` (no config file) |
 | Charts | Recharts **3** (line/bar) + `d3-sankey` **0.12** for Sankey *layout math only* |
 | Icons | lucide-react |
-| Testing | Vitest (89 unit tests) |
+| Testing | Vitest (90 unit tests) |
 | Data | local JSON files, sample and real kept apart (no database) |
 
 Requires **Node ≥ 20**, **npm ≥ 10** (built and verified on Node 26 / npm 11).
@@ -168,7 +168,7 @@ Requires **Node ≥ 20**, **npm ≥ 10** (built and verified on Node 26 / npm 11
   the chart-level "worst confidence in this view" badges.
 
 ```
-app/            # front page, methodology, demo/ (sample data) + loading / error / not-found boundaries
+app/            # front page, methodology, demo/ (sample data, loading skeleton) + error / not-found boundaries
 components/
   ui/           # ConfidenceBadge, Card, Badge, Skeleton, EmptyState, ErrorBoundary, SourceLink, DataDisclaimer, StatCard …
   charts/       # LineChart, BarChart, SankeyChart, FinanceCharts, AutoSizer, ChartFrame, palette
@@ -264,7 +264,7 @@ npm run dev          # dev server (validates seed first)
 npm run build        # production build (validates seed first)
 npm run start        # serve the production build
 npm run validate     # integrity check for the sample and real data
-npm run test         # Vitest unit suite (89 tests)
+npm run test         # Vitest unit suite (90 tests)
 npm run lint         # ESLint (zero warnings)
 npm run generate:seed   # regenerate the deterministic sample data
 npm run check:data      # report SAMPLE vs REAL data status (add -- --require-real to gate)

@@ -1,6 +1,9 @@
 import { Skeleton } from "@/components/ui/Skeleton";
 
-/** Route-level loading skeleton (shown during navigation/streaming). */
+/**
+ * Loading skeleton for the demo pages. Not at the app root: there it wraps every page, so
+ * the front page would ship hidden and need a script to appear.
+ */
 export default function Loading() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6" role="status" aria-live="polite">
