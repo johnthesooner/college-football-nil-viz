@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NIL & Transfer Portal — 20 Years of Player Movement",
+  title: "NIL & Transfer Portal",
   description:
-    "An interactive look at how NIL and the transfer portal reshaped college football player movement (2005–2024). Sample data plus one page of real SEC school finances, each labeled by confidence.",
+    "Where 15 public SEC schools recorded athlete pay, from their NCAA financial reports. Includes a demo of player movement on sample data.",
 };
 
 export default function RootLayout({

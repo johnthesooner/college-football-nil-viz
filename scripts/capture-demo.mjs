@@ -1,5 +1,5 @@
 /**
- * Capture a scripted walkthrough of the app as a sequence of viewport frames,
+ * Capture a scripted walkthrough of the demo pages as a sequence of viewport frames,
  * which `npm run demo:gif` then assembles into docs/screenshots/demo.gif via
  * ffmpeg. Drives the locally-installed Chrome with puppeteer-core (no bundled
  * browser download).
@@ -61,37 +61,34 @@ async function main() {
     const go = async (path, waitSel) => {
       await page.goto(`${BASE_URL}${path}`, { waitUntil: "networkidle0", timeout: 30000 });
       if (waitSel) await page.waitForSelector(waitSel, { timeout: 15000 }).catch(() => {});
-      await sleep(900);
+      await page.addStyleTag({ content: "nextjs-portal { display: none }" }); // dev-tools badge
+      await sleep(2000); // let chart animations settle
     };
 
-    // 1. Story
-    await go("/", "svg.recharts-surface");
+    // 1. Overview
+    await go("/demo", "svg.recharts-surface");
     await shot();
 
     // 2-3. Timeline: default, then filter to QB (shows reactivity)
-    await go("/timeline", "svg.recharts-surface");
+    await go("/demo/timeline", "svg.recharts-surface");
     await shot();
     await clickButton(page, "QB");
     await sleep(900);
     await shot();
 
     // 4-5. Flow: conference, then school-to-school toggle
-    await go("/flow", 'svg[aria-label*="Sankey"]');
+    await go("/demo/flow", 'svg[aria-label*="Sankey"]');
     await shot();
     await clickButtonContains(page, "School-to-school");
     await sleep(1100);
     await shot();
 
     // 6. NIL money view (disclaimer + table + badges)
-    await go("/nil", "table tbody tr");
+    await go("/demo/nil", "table tbody tr");
     await shot();
 
     // 7. Player explorer
-    await go("/players", "table tbody tr");
-    await shot();
-
-    // 8. Methodology
-    await go("/methodology", "table");
+    await go("/demo/players", "table tbody tr");
     await shot();
 
     console.log(`\n${frame} frames → ${FRAME_DIR}`);

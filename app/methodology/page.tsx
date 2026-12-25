@@ -121,18 +121,21 @@ export default function MethodologyPage() {
             <Database className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
             <div className="text-sm leading-relaxed text-text-secondary">
               <p className="font-semibold text-text-primary">
-                One page uses real data. Everything else is illustrative sample data.
+                SEC Finances uses real data. The demo uses illustrative sample data.
               </p>
               <p className="mt-1">
-                The{" "}
-                <Link href="/finances" className="font-medium text-accent underline-offset-2 hover:underline">
+                <Link href="/" className="font-medium text-accent underline-offset-2 hover:underline">
                   SEC Finances
+                </Link>
+                , the front page, shows real figures for {financeCount} schools, with sources and limits. The
+                sample behind the{" "}
+                <Link href="/demo" className="font-medium text-accent underline-offset-2 hover:underline">
+                  demo
                 </Link>{" "}
-                page shows real figures for {financeCount} schools, with sources and limits. The sample behind
-                every other page has {playerCount} transfer records, {dealCount} NIL deals, {seasonCount} season
-                summaries, and {schoolCount} schools. Its player names are fictional and its player-level NIL
-                figures are placeholders for layout — never real reported amounts. On those pages the point is
-                the <em>method</em> for showing data confidence honestly, not the numbers themselves.
+                has {playerCount} transfer records, {dealCount} NIL deals, {seasonCount} season summaries, and{" "}
+                {schoolCount} schools. Its player names are fictional and its player-level NIL figures are
+                placeholders for layout — never real reported amounts. In the demo the point is the{" "}
+                <em>method</em> for showing data confidence honestly, not the numbers themselves.
               </p>
             </div>
           </div>
@@ -175,7 +178,7 @@ export default function MethodologyPage() {
             comparing the new schools, and we report that it failed.
           </p>
           <p className="mt-3">
-            The other pages are samples. In a production build, they would draw transfer records and NIL
+            The demo pages are samples. In a production build, they would draw transfer records and NIL
             activity from public reporting and databases, each row carrying its own provenance. Good
             candidate sources:
           </p>
@@ -224,7 +227,14 @@ export default function MethodologyPage() {
 
         {/* What we don't know */}
         <Section icon={ShieldQuestion} title="What we don&rsquo;t know">
-          <ul className="list-disc space-y-1.5 pl-5">
+          <p>
+            These gaps are about transfers and NIL deals, the demo’s subject. SEC Finances lists{" "}
+            <Link href="/#limits" className="font-medium text-accent underline-offset-2 hover:underline">
+              its own limits
+            </Link>
+            .
+          </p>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5">
             <li>Exact player-level NIL dollar amounts — most are private and never disclosed.</li>
             <li>The full population of transfers; the sample is a representative slice, not a census.</li>
             <li>Conference membership over time — schools are pinned to one representative conference.</li>

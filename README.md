@@ -1,20 +1,22 @@
-# NIL & Transfer Portal — 20 Years of College Football Player Movement
+# NIL & Transfer Portal — Where SEC Schools Record Athlete Pay
 
-An interactive data-visualization app that shows how **NIL** (name, image, and
-likeness) and the **transfer portal** reshaped college football player movement
-from 2005–2024 — built around a single principle: **honest labeling of data
+In fiscal 2025, one of the 15 public SEC schools used the athlete-pay line in its
+yearly NCAA financial report. This app opens on that finding, drawn from real public
+records, with its sources, a second check and its limits.
+
+A separate demo, on sample data, shows 20 years of player movement and **NIL** (name,
+image, and likeness) deals. Both follow one principle: **honest labeling of data
 confidence at every level.**
 
 <p align="center">
-  <img src="docs/screenshots/demo.gif" alt="Walkthrough — story, filterable timeline, Sankey flow map, NIL money view, player explorer, methodology" width="100%">
+  <img src="docs/screenshots/home.png" alt="The front page — 1 of 15 public SEC schools used the athlete-pay line, 7 had a general cost line jump, and 2 have tied the jump to NIL" width="100%">
 </p>
 
-> ⚠️ **One page uses real data. The rest is illustrative sample data.** SEC
-> Finances (`/finances`) shows real figures from schools' NCAA financial reports.
-> Everywhere else, player names are fictional and player-level NIL dollar figures
-> are placeholders — never real reported amounts. Those pages show the *method*
-> for presenting data confidence honestly, not findings. Every screen says so, and
-> the in-app Methodology page (`/methodology`) documents it in full.
+> ⚠️ **The front page uses real data. The demo uses illustrative sample data.** In
+> the demo (`/demo`), player names are fictional and player-level NIL dollar figures
+> are placeholders — never real reported amounts. Those pages show the *method* for
+> presenting data confidence honestly, not findings. Every demo page says so at the
+> top, and the in-app Methodology page (`/methodology`) documents it in full.
 
 ---
 
@@ -45,12 +47,23 @@ not be confirmed.
 
 ---
 
+## The demo: 20 years of player movement, on sample data
+
+<p align="center">
+  <img src="docs/screenshots/demo.gif" alt="Walkthrough of the demo — overview, filterable timeline, Sankey flow map, NIL money view, player explorer" width="100%">
+</p>
+
+Four interactive views of college football transfers and NIL deals, 2005–2024. They
+show the confidence labels at work. Their numbers are not findings.
+
+---
+
 ## What this project does — and doesn't — demonstrate
 
 **It demonstrates:** product thinking about *trust* (confidence-as-a-feature), a
 clean strict-TypeScript Next.js app, a pure and unit-tested data layer, a
 hand-built bipartite Sankey, real loading/empty/error states, a validation suite
-wired into dev/build/CI, and one analysis of real public records (`/finances`),
+wired into dev/build/CI, and one analysis of real public records (the front page),
 including a test that was fixed in advance and did not pass.
 
 **It does not (yet) demonstrate analysis of real *transfer or deal* data.** That
@@ -61,13 +74,13 @@ the top destination conference, NIL-by-conference, the Sankey shape — are
 the UI. Likewise, **seed validation guarantees the data is internally consistent
 and honestly labeled — it does not (and cannot) prove any figure is accurate.**
 The roadmap's first item (real CollegeFootballData ingest) is what would make the
-transfer pages real too.
+demo pages real too.
 
 A full self-critique lives in [`CRITICAL_REVIEW.md`](CRITICAL_REVIEW.md).
 
 ---
 
-## Demo
+## Run it
 
 ```bash
 git clone https://github.com/johnthesooner/college-football-nil-viz.git
@@ -79,13 +92,11 @@ npm run dev        # http://localhost:3000
 No environment variables, no database, no secrets — it builds and runs with zero
 configuration. (`npm run dev` validates the seed data first via a `predev` hook.)
 
-| Story | Timeline | Flow Map |
+| Methodology | Demo: Overview | Demo: Timeline |
 |---|---|---|
-| ![Story](docs/screenshots/home.png) | ![Timeline](docs/screenshots/timeline.png) | ![Flow](docs/screenshots/flow.png) |
-| **NIL Money** | **Players** | **Methodology** |
-| ![NIL](docs/screenshots/nil.png) | ![Players](docs/screenshots/players.png) | ![Methodology](docs/screenshots/methodology.png) |
-| **SEC Finances (real data)** | | |
-| ![SEC Finances](docs/screenshots/finances.png) | | |
+| ![Methodology](docs/screenshots/methodology.png) | ![Demo overview](docs/screenshots/demo.png) | ![Timeline](docs/screenshots/timeline.png) |
+| **Demo: Flow Map** | **Demo: NIL Money** | **Demo: Players** |
+| ![Flow](docs/screenshots/flow.png) | ![NIL](docs/screenshots/nil.png) | ![Players](docs/screenshots/players.png) |
 
 > Regenerate these with `npm run screenshots` (drives local Chrome via
 > `puppeteer-core` against a running dev server).
@@ -111,13 +122,16 @@ than `$0`, and the rules are enforced in code — not just promised in a footnot
 
 | Route | What it shows |
 |---|---|
-| `/` | **Story** — era timeline, headline stats, mini trend chart, navigation |
-| `/timeline` | **Transfer Timeline** — volume per year with Portal/NIL markers + reactive filters |
-| `/flow` | **Flow Map** — Sankey of player movement (conference↔conference or school-to-school) |
-| `/nil` | **NIL Money** — top-deals table + bar charts; a confidence badge on every dollar figure |
-| `/finances` | **SEC Finances (real data)** — where 15 schools recorded athlete pay, the test and its result, and spending and results for every Oklahoma team |
-| `/players` | **Player Explorer** — search, filters, paginated table, expandable detail rows |
+| `/` | **SEC Finances (real data)** — where 15 schools recorded athlete pay, the test and its result, and spending and results for every Oklahoma team |
 | `/methodology` | **Methodology** — confidence definitions, what we don't know, full data dictionary |
+| `/demo` | **Demo overview (sample data, like every page below)** — era timeline, headline stats, mini trend chart |
+| `/demo/timeline` | **Transfer Timeline** — volume per year with Portal/NIL markers + reactive filters |
+| `/demo/flow` | **Flow Map** — Sankey of player movement (conference↔conference or school-to-school) |
+| `/demo/nil` | **NIL Money** — top-deals table + bar charts; a confidence badge on every dollar figure |
+| `/demo/players` | **Player Explorer** — search, filters, paginated table, expandable detail rows |
+
+The older addresses (`/finances`, `/timeline`, `/flow`, `/nil`, `/players`) redirect
+to these.
 
 ---
 
@@ -130,7 +144,7 @@ than `$0`, and the rules are enforced in code — not just promised in a footnot
 | Styling | Tailwind CSS **v4** — tokens via `@theme` in `globals.css` (no config file) |
 | Charts | Recharts **3** (line/bar) + `d3-sankey` **0.12** for Sankey *layout math only* |
 | Icons | lucide-react |
-| Testing | Vitest (85 unit tests) |
+| Testing | Vitest (89 unit tests) |
 | Data | local JSON files, sample and real kept apart (no database) |
 
 Requires **Node ≥ 20**, **npm ≥ 10** (built and verified on Node 26 / npm 11).
@@ -154,12 +168,12 @@ Requires **Node ≥ 20**, **npm ≥ 10** (built and verified on Node 26 / npm 11
   the chart-level "worst confidence in this view" badges.
 
 ```
-app/            # routes + loading / error / not-found boundaries
+app/            # front page, methodology, demo/ (sample data) + loading / error / not-found boundaries
 components/
   ui/           # ConfidenceBadge, Card, Badge, Skeleton, EmptyState, ErrorBoundary, SourceLink, DataDisclaimer, StatCard …
   charts/       # LineChart, BarChart, SankeyChart, FinanceCharts, AutoSizer, ChartFrame, palette
   filters/      # FilterBar, ChipMultiSelect, SearchInput, Select, SeasonRange
-  layout/       # Nav, Footer, PageHeader
+  layout/       # Nav, DemoBar, Footer, PageHeader
 lib/
   types.ts      # all domain + view-model types
   utils.ts      # pure formatting/util helpers (tested)
@@ -190,9 +204,11 @@ enforces these plus counts, enums, referential integrity, valid http(s) URLs, th
 per-season distribution tracks the volume table (Pearson ≥ 0.7). It also rejects
 the real finance file if a school lacks a source, a cost jump lacks a rating for
 its link to NIL, the credits or caveats are missing, or the check counts do not add
-up. Run `npm run check:data` to see which files are sample and which are real.
+up. Run `npm run check:data` to see which files are sample and which are real. A test
+also fails if the front page reads sample data, or if sample data is charted outside
+`/demo`.
 
-On `/finances` the badge rates how sure we are that a cost rise is NIL money, not
+On SEC Finances the badge rates how sure we are that a cost rise is NIL money, not
 the dollar amount.
 
 ---
@@ -206,11 +222,11 @@ estimates into facts. The product bet here is that *trustworthiness itself* is
 the feature — an analyst or fan should always be able to see how much to believe
 a number.
 
-**Data caveats (designed-in, not hidden).** Except on `/finances`, the shipped data
-is illustrative: fictional names, placeholder NIL amounts, and a 268-row representative sample
-(not a census). Rather than bury that, it's surfaced everywhere — a footer
-banner, a page-level `DataDisclaimer` on the money view, a confidence badge on
-every figure, `_meta.is_sample_data: true` in each seed file, and a whole Methodology
+**Data caveats (designed-in, not hidden).** The app opens on real records, and the
+sample data sits apart under a Demo label. That data is illustrative: fictional names,
+placeholder NIL amounts, and a 268-row representative sample (not a census). Rather
+than bury that, it's surfaced everywhere — a bar on top of every demo page, the footer,
+a page-level `DataDisclaimer` on the money view, a confidence badge on every dollar figure, `_meta.is_sample_data: true` in each seed file, and a whole Methodology
 page. The same honesty rules that protect the sample data are exactly what a real
 ingest must satisfy (see `DATA_SOURCES.md`).
 
@@ -248,7 +264,7 @@ npm run dev          # dev server (validates seed first)
 npm run build        # production build (validates seed first)
 npm run start        # serve the production build
 npm run validate     # integrity check for the sample and real data
-npm run test         # Vitest unit suite (85 tests)
+npm run test         # Vitest unit suite (89 tests)
 npm run lint         # ESLint (zero warnings)
 npm run generate:seed   # regenerate the deterministic sample data
 npm run check:data      # report SAMPLE vs REAL data status (add -- --require-real to gate)
@@ -281,9 +297,9 @@ build rather than shipping.
 
 ## Limitations
 
-- **Illustrative sample data on every page but `/finances`** — fictional names,
-  placeholder NIL dollars; not for analysis or decisions.
-- **`/finances` is one year at 15 schools.** It can't show that NIL caused a cost
+- **The demo runs on illustrative sample data** — fictional names, placeholder NIL
+  dollars; not for analysis or decisions.
+- **The SEC finding is one year at 15 schools.** It can't show that NIL caused a cost
   rise or a team's results. Its limits are listed on the page.
 - The 268 player rows are a *representative sample*, not a census; per-season
   counts track the volume table but absolute totals ≠ the league-wide figures on
@@ -319,7 +335,7 @@ by design.
 ## AI transparency
 
 - **The app contains no AI system.** Nothing in it calls a model at run time.
-- **The research behind `/finances` was AI-assisted.** Claude, an AI model, gathered
+- **The research behind the front page was AI-assisted.** Claude, an AI model, gathered
   sources, ran the comparisons and drafted the text, working to the author's brief.
   A script exports the figures from the study's workbook, and tests lock the page's
   main findings. No outside reviewer has checked the work.

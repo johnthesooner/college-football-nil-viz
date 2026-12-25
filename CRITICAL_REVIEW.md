@@ -183,7 +183,7 @@ Credit where due: the **causation** trap is handled better than most — `/metho
 
 **Portfolio-polish fixes**
 - Deploy to Vercel and put the **live URL** at the top of the README.
-- Lead the README and the app hero with the confidence/honesty thesis (the differentiator), not "20 years."
+- Lead the README and the app hero with the confidence/honesty thesis (the differentiator), not "20 years." ✅ done (December 24, 2026: both open on the real SEC finding, and the sample pages sit under `/demo`)
 - A 20-second Loom/GIF that opens on the methodology idea.
 - A short "What I'd do with real data + what this proves about how I work" note (turns the synthetic-data weakness into a deliberate design story).
 
