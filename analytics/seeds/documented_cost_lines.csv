@@ -1,0 +1,15 @@
+school,fiscal_year,cost_line,cost_group,amount,source_name,source_url,source_date,where_to_look
+Georgia,2024,Fundraising and marketing,other,3914678,Georgia's NCAA financial reports,https://georgiadogs.com/sports/2019/12/2/financial-information,2026-01,Line 31
+Georgia,2025,Fundraising and marketing,other,42837821,Georgia's NCAA financial reports,https://georgiadogs.com/sports/2019/12/2/financial-information,2026-01,Line 31
+Mississippi State,2024,Fundraising and marketing,other,6700000,Clarion Ledger,https://sports.yahoo.com/articles/mississippi-state-athletics-made-profit-110411404.html,2026-02,The school's statement. Rounded
+Mississippi State,2025,Fundraising and marketing,other,31600000,Clarion Ledger,https://sports.yahoo.com/articles/mississippi-state-athletics-made-profit-110411404.html,2026-02,The school's statement. Rounded
+Missouri,2024,Fundraising and marketing,other,12917355,College Sports Finance,https://college-sports-finance.com/,2026-12,"Fund Raising, Marketing and Promotion"
+Missouri,2025,Fundraising and marketing,other,34641877,College Sports Finance,https://college-sports-finance.com/,2026-12,"Fund Raising, Marketing and Promotion"
+Oklahoma,2024,Overhead and maintenance,facilities,46703315,College Sports Finance,https://college-sports-finance.com/,2026-12,"Direct Overhead and Administrative, plus maintenance"
+Oklahoma,2025,Overhead and maintenance,facilities,80055871,College Sports Finance,https://college-sports-finance.com/,2026-12,"Direct Overhead and Administrative, plus maintenance"
+Ole Miss,2024,Fundraising and marketing,other,4729286,Ole Miss's NCAA financial reports,https://olemisssports.com/documents/download/2026/1/15/NCAAReport_FY25.pdf,2026-01,Line 31
+Ole Miss,2025,Fundraising and marketing,other,17951333,Ole Miss's NCAA financial reports,https://olemisssports.com/documents/download/2026/1/15/NCAAReport_FY25.pdf,2026-01,Line 31
+Tennessee,2024,Fundraising and marketing,other,6029437,College Sports Finance,https://college-sports-finance.com/,2026-12,"Fund Raising, Marketing and Promotion"
+Tennessee,2025,Fundraising and marketing,other,44814400,College Sports Finance,https://college-sports-finance.com/,2026-12,"Fund Raising, Marketing and Promotion"
+Texas,2024,Fundraising and marketing,other,11470634,College Sports Finance,https://college-sports-finance.com/,2026-12,"Fund Raising, Marketing and Promotion"
+Texas,2025,Fundraising and marketing,other,34962741,College Sports Finance,https://college-sports-finance.com/,2026-12,"Fund Raising, Marketing and Promotion"

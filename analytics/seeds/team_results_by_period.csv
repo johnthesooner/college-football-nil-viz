@@ -1,0 +1,254 @@
+school,sport,sex,points_2017_19,points_2022_25,points_2023_26
+Alabama,Baseball,men,0.0,38.0,41.0
+Alabama,Basketball,men,25.0,73.33,73.33
+Alabama,Basketball,women,0.0,41.67,50.0
+Alabama,Football,men,95.0,69.0,67.0
+Alabama,Golf,men,49.3,44.58,36.33
+Alabama,Golf,women,62.5,11.25,0.0
+Alabama,Gymnastics,women,67.5,67.8,67.8
+Alabama,Rowing,women,0.0,0.0,0.0
+Alabama,Soccer,women,12.5,44.33,33.33
+Alabama,Softball,women,73.5,71.67,75.0
+Alabama,Swimming and diving,men,67.5,57.67,56.0
+Alabama,Swimming and diving,women,40.0,57.5,59.0
+Alabama,Tennis,men,44.5,25.0,25.0
+Alabama,Tennis,women,12.5,8.33,8.33
+Alabama,Track and cross country,men,57.12,53.13,54.82
+Alabama,Track and cross country,women,32.08,66.67,62.06
+Alabama,Volleyball,women,0.0,0.0,0.0
+Arkansas,Baseball,men,81.5,56.83,56.83
+Arkansas,Basketball,men,12.5,42.67,42.67
+Arkansas,Basketball,women,0.0,0.0,0.0
+Arkansas,Football,men,0.0,30.0,15.0
+Arkansas,Golf,men,52.5,35.17,34.83
+Arkansas,Golf,women,70.12,60.25,74.25
+Arkansas,Gymnastics,women,61.88,61.87,67.8
+Arkansas,Soccer,women,37.5,62.33,54.67
+Arkansas,Softball,women,44.5,50.5,58.17
+Arkansas,Swimming and diving,women,51.0,34.83,35.0
+Arkansas,Tennis,men,0.0,8.33,16.67
+Arkansas,Tennis,women,0.0,8.33,0.0
+Arkansas,Track and cross country,men,61.79,81.44,83.11
+Arkansas,Track and cross country,women,79.96,78.97,73.97
+Arkansas,Volleyball,women,0.0,41.0,24.33
+Auburn,Baseball,men,68.5,29.67,42.67
+Auburn,Basketball,men,66.5,52.67,36.0
+Auburn,Basketball,women,12.5,1.67,1.67
+Auburn,Football,men,54.75,8.33,8.33
+Auburn,Golf,men,73.5,80.08,90.92
+Auburn,Golf,women,69.75,51.25,55.42
+Auburn,Gymnastics,women,60.0,53.27,55.93
+Auburn,Soccer,women,37.5,16.67,16.67
+Auburn,Softball,women,43.75,50.0,33.33
+Auburn,Swimming and diving,men,44.75,57.67,54.17
+Auburn,Swimming and diving,women,61.5,45.0,46.5
+Auburn,Tennis,men,0.0,41.67,50.0
+Auburn,Tennis,women,12.5,59.33,68.0
+Auburn,Track and cross country,men,22.0,37.94,48.11
+Auburn,Track and cross country,women,26.33,14.72,13.44
+Auburn,Volleyball,women,0.0,25.0,8.33
+Florida,Baseball,men,60.25,70.17,56.83
+Florida,Basketball,men,50.0,41.67,58.33
+Florida,Basketball,women,0.0,0.0,0.0
+Florida,Football,men,36.75,23.33,15.0
+Florida,Golf,men,38.5,82.83,73.75
+Florida,Golf,women,59.5,39.67,52.33
+Florida,Gymnastics,women,75.88,81.43,79.77
+Florida,Lacrosse,women,61.5,73.0,63.67
+Florida,Soccer,women,36.5,0.0,0.0
+Florida,Softball,women,75.5,68.67,73.33
+Florida,Swimming and diving,men,74.25,79.5,85.0
+Florida,Swimming and diving,women,42.5,75.83,75.33
+Florida,Tennis,men,78.0,33.33,41.67
+Florida,Tennis,women,50.0,38.0,33.33
+Florida,Track and cross country,men,63.33,50.61,46.17
+Florida,Track and cross country,women,60.08,66.31,73.44
+Florida,Volleyball,women,77.0,59.33,54.67
+Georgia,Baseball,men,50.0,33.83,61.5
+Georgia,Basketball,men,0.0,8.33,16.67
+Georgia,Basketball,women,25.0,16.67,8.33
+Georgia,Football,men,80.25,86.17,77.83
+Georgia,Golf,men,29.3,49.17,46.67
+Georgia,Golf,women,35.25,33.58,13.33
+Georgia,Gymnastics,women,70.5,53.5,60.43
+Georgia,Soccer,women,0.0,46.33,38.0
+Georgia,Softball,women,61.5,64.0,64.0
+Georgia,Swimming and diving,men,61.75,67.5,66.0
+Georgia,Swimming and diving,women,61.0,60.0,60.5
+Georgia,Tennis,men,37.5,49.33,46.33
+Georgia,Tennis,women,81.5,91.0,91.0
+Georgia,Track and cross country,men,55.54,45.32,48.32
+Georgia,Track and cross country,women,55.67,53.64,60.11
+Georgia,Volleyball,women,0.0,25.0,8.33
+Kentucky,Baseball,men,0.0,64.0,59.33
+Kentucky,Basketball,men,68.5,46.33,46.33
+Kentucky,Basketball,women,25.0,16.67,38.0
+Kentucky,Football,men,45.5,16.67,8.33
+Kentucky,Golf,men,36.75,0.0,5.33
+Kentucky,Golf,women,0.0,22.83,26.17
+Kentucky,Gymnastics,women,64.5,68.3,59.7
+Kentucky,Soccer,men,36.5,38.0,25.0
+Kentucky,Soccer,women,0.0,16.67,25.0
+Kentucky,Softball,women,64.0,41.67,29.17
+Kentucky,Swimming and diving,men,24.5,32.83,36.5
+Kentucky,Swimming and diving,women,60.75,18.33,0.0
+Kentucky,Tennis,men,50.0,65.33,49.33
+Kentucky,Tennis,women,37.5,0.0,0.0
+Kentucky,Track and cross country,men,32.62,37.47,34.86
+Kentucky,Track and cross country,women,46.17,19.33,12.72
+Kentucky,Volleyball,women,68.5,67.0,75.67
+LSU,Baseball,men,57.0,83.33,50.0
+LSU,Basketball,men,32.0,0.0,0.0
+LSU,Basketball,women,12.5,82.0,70.0
+LSU,Beach volleyball,women,47.5,59.33,36.0
+LSU,Football,men,64.0,56.5,44.83
+LSU,Golf,men,46.0,35.33,47.67
+LSU,Golf,women,17.5,66.75,65.75
+LSU,Gymnastics,women,85.0,84.77,88.1
+LSU,Soccer,women,25.0,33.33,38.0
+LSU,Softball,women,64.0,50.5,55.17
+LSU,Swimming and diving,men,48.75,54.1,54.33
+LSU,Swimming and diving,women,37.0,56.0,52.33
+LSU,Tennis,men,0.0,16.67,25.0
+LSU,Tennis,women,37.5,49.33,65.33
+LSU,Track and cross country,men,45.71,29.69,29.86
+LSU,Track and cross country,women,48.22,53.69,53.17
+LSU,Volleyball,women,12.5,16.67,0.0
+Mississippi State,Baseball,men,80.5,33.33,54.67
+Mississippi State,Basketball,men,12.5,18.33,16.67
+Mississippi State,Basketball,women,81.5,33.33,16.67
+Mississippi State,Football,men,51.5,18.33,8.33
+Mississippi State,Golf,men,31.25,40.83,43.67
+Mississippi State,Golf,women,19.25,61.5,52.0
+Mississippi State,Soccer,women,12.5,59.33,51.0
+Mississippi State,Softball,women,50.0,29.17,53.5
+Mississippi State,Tennis,men,68.5,67.0,70.0
+Mississippi State,Tennis,women,25.0,0.0,0.0
+Mississippi State,Track and cross country,men,32.67,29.08,22.25
+Mississippi State,Track and cross country,women,9.67,2.39,9.17
+Mississippi State,Volleyball,women,0.0,0.0,0.0
+Missouri,Baseball,men,0.0,0.0,0.0
+Missouri,Basketball,men,12.5,25.0,16.67
+Missouri,Basketball,women,37.5,0.0,0.0
+Missouri,Football,men,25.0,49.83,49.83
+Missouri,Golf,men,14.0,16.67,5.33
+Missouri,Golf,women,17.75,0.0,21.25
+Missouri,Gymnastics,women,51.0,72.87,72.87
+Missouri,Soccer,women,0.0,0.0,0.0
+Missouri,Softball,women,50.0,33.83,21.33
+Missouri,Swimming and diving,men,57.4,46.1,42.17
+Missouri,Swimming and diving,women,56.0,0.0,0.0
+Missouri,Tennis,women,0.0,0.0,0.0
+Missouri,Track and cross country,men,5.58,17.0,14.44
+Missouri,Track and cross country,women,35.46,21.67,21.0
+Missouri,Volleyball,women,57.0,38.0,38.0
+Missouri,Wrestling,men,73.5,67.27,62.77
+Oklahoma,Baseball,men,25.0,45.83,66.67
+Oklahoma,Basketball,men,37.5,8.33,8.33
+Oklahoma,Basketball,women,12.5,54.67,59.33
+Oklahoma,Football,men,82.5,36.67,50.83
+Oklahoma,Golf,men,72.75,66.25,67.75
+Oklahoma,Golf,women,48.5,26.5,35.83
+Oklahoma,Gymnastics,men,95.0,81.67,85.0
+Oklahoma,Gymnastics,women,95.0,91.43,91.43
+Oklahoma,Rowing,women,0.0,0.0,0.0
+Oklahoma,Soccer,women,0.0,0.0,0.0
+Oklahoma,Softball,women,86.5,94.33,82.33
+Oklahoma,Tennis,men,57.0,50.0,54.67
+Oklahoma,Tennis,women,25.0,54.67,54.67
+Oklahoma,Track and cross country,men,7.83,33.25,43.11
+Oklahoma,Track and cross country,women,17.25,36.88,23.3
+Oklahoma,Volleyball,women,0.0,16.67,16.67
+Oklahoma,Wrestling,men,32.25,39.83,43.5
+Ole Miss,Baseball,men,57.0,16.67,41.0
+Ole Miss,Basketball,men,12.5,21.33,21.33
+Ole Miss,Basketball,women,0.0,59.33,54.67
+Ole Miss,Football,men,0.0,52.33,72.33
+Ole Miss,Golf,men,40.5,46.17,56.83
+Ole Miss,Golf,women,55.0,45.67,46.33
+Ole Miss,Soccer,women,37.5,0.0,0.0
+Ole Miss,Softball,women,57.0,49.33,49.33
+Ole Miss,Tennis,men,44.5,16.67,8.33
+Ole Miss,Tennis,women,32.0,8.33,8.33
+Ole Miss,Track and cross country,men,30.83,49.54,49.38
+Ole Miss,Track and cross country,women,32.17,38.22,32.33
+Ole Miss,Volleyball,women,0.0,16.67,16.67
+South Carolina,Baseball,men,32.0,33.83,12.5
+South Carolina,Basketball,men,0.0,8.33,8.33
+South Carolina,Basketball,women,68.5,91.0,93.33
+South Carolina,Beach volleyball,women,12.5,0.0,0.0
+South Carolina,Football,men,35.0,35.33,18.33
+South Carolina,Golf,men,45.75,27.67,29.33
+South Carolina,Golf,women,35.25,63.5,39.25
+South Carolina,Soccer,men,0.0,0.0,0.0
+South Carolina,Soccer,women,66.5,54.67,41.67
+South Carolina,Softball,women,57.0,54.67,54.67
+South Carolina,Swimming and diving,men,52.0,25.33,9.33
+South Carolina,Swimming and diving,women,53.25,47.0,49.33
+South Carolina,Tennis,men,50.0,67.0,64.0
+South Carolina,Tennis,women,68.5,33.33,41.67
+South Carolina,Track and cross country,men,33.96,27.44,28.11
+South Carolina,Track and cross country,women,27.92,31.09,49.0
+South Carolina,Volleyball,women,25.0,8.33,8.33
+Tennessee,Baseball,men,25.0,80.67,63.0
+Tennessee,Basketball,men,57.0,70.0,73.0
+Tennessee,Basketball,women,37.5,59.33,46.33
+Tennessee,Football,men,0.0,67.0,50.83
+Tennessee,Golf,men,28.25,49.5,63.08
+Tennessee,Golf,women,40.75,45.67,52.83
+Tennessee,Rowing,women,0.0,53.33,81.67
+Tennessee,Soccer,women,61.5,33.33,33.33
+Tennessee,Softball,women,64.0,76.67,76.67
+Tennessee,Swimming and diving,men,65.65,73.5,74.5
+Tennessee,Swimming and diving,women,71.25,75.17,76.67
+Tennessee,Tennis,men,57.0,67.0,45.67
+Tennessee,Tennis,women,37.5,73.33,68.67
+Tennessee,Track and cross country,men,24.25,41.08,40.42
+Tennessee,Track and cross country,women,22.67,49.28,43.36
+Tennessee,Volleyball,women,25.0,38.0,38.0
+Texas,Baseball,men,36.5,50.5,55.17
+Texas,Basketball,men,12.5,42.67,39.67
+Texas,Basketball,women,44.5,68.67,79.67
+Texas,Beach volleyball,women,0.0,20.0,47.67
+Texas,Football,men,57.0,71.33,76.0
+Texas,Golf,men,81.38,63.58,69.5
+Texas,Golf,women,67.88,70.0,70.0
+Texas,Rowing,women,87.5,88.33,95.0
+Texas,Soccer,women,44.5,54.67,38.0
+Texas,Softball,women,50.75,84.67,96.67
+Texas,Swimming and diving,men,95.0,85.67,90.67
+Texas,Swimming and diving,women,74.25,88.33,86.67
+Texas,Tennis,men,82.0,85.33,87.67
+Texas,Tennis,women,57.0,67.0,64.0
+Texas,Track and cross country,men,55.83,55.08,47.5
+Texas,Track and cross country,women,45.12,61.58,46.47
+Texas,Volleyball,women,73.0,88.0,79.0
+Texas A&M,Baseball,men,43.75,46.67,46.67
+Texas A&M,Basketball,men,32.0,41.67,50.0
+Texas A&M,Basketball,women,64.0,8.33,8.33
+Texas A&M,Football,men,41.75,16.67,40.17
+Texas A&M,Golf,men,72.75,60.83,56.17
+Texas A&M,Golf,women,35.0,65.25,55.08
+Texas A&M,Soccer,women,57.0,25.0,16.67
+Texas A&M,Softball,women,44.5,54.67,54.67
+Texas A&M,Swimming and diving,men,59.25,61.5,55.67
+Texas A&M,Swimming and diving,women,74.0,52.83,51.17
+Texas A&M,Tennis,men,66.5,59.33,59.33
+Texas A&M,Tennis,women,57.0,87.67,96.67
+Texas A&M,Track and cross country,men,57.83,46.14,55.97
+Texas A&M,Track and cross country,women,49.54,54.47,53.61
+Texas A&M,Volleyball,women,0.0,29.67,63.0
+Vanderbilt,Baseball,men,82.0,33.33,20.83
+Vanderbilt,Basketball,men,0.0,8.33,25.0
+Vanderbilt,Basketball,women,0.0,16.67,38.0
+Vanderbilt,Bowling,women,95.0,76.67,72.17
+Vanderbilt,Football,men,12.5,15.0,35.0
+Vanderbilt,Golf,men,75.75,66.75,69.25
+Vanderbilt,Golf,women,39.0,53.17,50.83
+Vanderbilt,Lacrosse,women,0.0,0.0,0.0
+Vanderbilt,Soccer,women,50.0,38.0,45.67
+Vanderbilt,Swimming and diving,women,0.0,0.0,0.0
+Vanderbilt,Tennis,men,50.0,8.33,25.0
+Vanderbilt,Tennis,women,81.5,54.67,59.33
+Vanderbilt,Track and cross country,men,0.0,0.0,0.0
+Vanderbilt,Track and cross country,women,0.83,19.5,17.33

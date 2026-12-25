@@ -43,6 +43,8 @@ interface ConfidenceBadgeProps {
   level: ConfidenceLevel;
   /** Hide the text label, leaving just the icon (for dense tables). */
   iconOnly?: boolean;
+  /** Hover text, when the badge rates something other than a dollar amount. */
+  title?: string;
   className?: string;
 }
 
@@ -50,12 +52,12 @@ interface ConfidenceBadgeProps {
  * The honesty primitive. Every NIL dollar figure in the app renders one of
  * these next to it so a value's confidence travels with the value itself.
  */
-export function ConfidenceBadge({ level, iconOnly = false, className }: ConfidenceBadgeProps) {
+export function ConfidenceBadge({ level, iconOnly = false, title, className }: ConfidenceBadgeProps) {
   const meta = CONFIDENCE_META[level];
   const { Icon } = meta;
   return (
     <span
-      title={meta.description}
+      title={title ?? meta.description}
       className={cn(
         "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium",
         meta.classes,

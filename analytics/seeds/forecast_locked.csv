@@ -1,0 +1,9 @@
+series,money,year,horizon,method,low,forecast,high,locked_on,based_on_data_through
+department,spending,2026,1,slowing_growth,201390587,217013959,233849353,2026-12-25,2025
+department,revenue,2026,1,slowing_growth,207993318,224097354,241448256,2026-12-25,2025
+all-teams,spending,2026,1,slowing_growth,119074474,128459231,138583640,2026-12-25,2025
+football-men,spending,2026,1,slowing_growth,55340261,60925727,67074932,2026-12-25,2025
+basketball-men,spending,2026,1,slowing_growth,15237971,16598964,18081516,2026-12-25,2025
+basketball-women,spending,2026,1,slowing_growth,7319476,8065363,8887259,2026-12-25,2025
+baseball-men,spending,2026,1,slowing_growth,7495289,8556890,9768852,2026-12-25,2025
+softball-women,spending,2026,1,slowing_growth,3936988,4327107,4755884,2026-12-25,2025

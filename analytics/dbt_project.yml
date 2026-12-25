@@ -1,0 +1,39 @@
+name: nil_in_the_books
+version: "1.0.0"
+config-version: 2
+profile: nil_in_the_books
+
+flags:
+  send_anonymous_usage_stats: false
+
+seed-paths: ["seeds"]
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "logs"]
+
+vars:
+  # The five schools that suggested the pattern. They cannot also test it.
+  jump_test_pilot_schools: ["Oklahoma", "Texas", "Tennessee", "Arkansas", "LSU"]
+  jump_test_cutoff: 0.05
+  jump_test_ratio_needed: 2
+  jump_test_schools_needed: 3
+  # A school counts as using the athlete-pay line once it records this much on it.
+  athlete_pay_line_minimum: 1000000
+
+seeds:
+  nil_in_the_books:
+    +schema: raw
+
+models:
+  nil_in_the_books:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

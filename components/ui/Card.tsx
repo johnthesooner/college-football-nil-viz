@@ -8,18 +8,21 @@ interface CardProps {
   action?: ReactNode;
   children: ReactNode;
   className?: string;
+  /** Anchor for in-page links. */
+  id?: string;
 }
 
-export function Card({ title, subtitle, action, children, className }: CardProps) {
+export function Card({ title, subtitle, action, children, className, id }: CardProps) {
   return (
     <section
+      id={id}
       className={cn(
         "rounded-xl border border-border bg-surface p-5 shadow-sm",
         className,
       )}
     >
       {(title || action) && (
-        <header className="mb-4 flex items-start justify-between gap-3">
+        <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             {title && <h2 className="text-sm font-semibold text-text-primary">{title}</h2>}
             {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}

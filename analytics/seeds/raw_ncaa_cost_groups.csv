@@ -1,0 +1,421 @@
+school,fiscal_year,cost_group,amount
+Alabama,FY2019,"Facilities, Debt Service, and Equipment",36842458
+Alabama,FY2019,Other Expenses,21916792
+Alabama,FY2019,Institutional NIL Revenue Share,
+Alabama,FY2019,Total expenses,185317681
+Alabama,FY2020,"Facilities, Debt Service, and Equipment",40068942
+Alabama,FY2020,Other Expenses,22472558
+Alabama,FY2020,Institutional NIL Revenue Share,
+Alabama,FY2020,Total expenses,173141125
+Alabama,FY2021,"Facilities, Debt Service, and Equipment",42620876
+Alabama,FY2021,Other Expenses,15451580
+Alabama,FY2021,Institutional NIL Revenue Share,
+Alabama,FY2021,Total expenses,170191728
+Alabama,FY2022,"Facilities, Debt Service, and Equipment",42823378
+Alabama,FY2022,Other Expenses,24992651
+Alabama,FY2022,Institutional NIL Revenue Share,
+Alabama,FY2022,Total expenses,195881911
+Alabama,FY2023,"Facilities, Debt Service, and Equipment",49442552
+Alabama,FY2023,Other Expenses,24669418
+Alabama,FY2023,Institutional NIL Revenue Share,
+Alabama,FY2023,Total expenses,212030188
+Alabama,FY2024,"Facilities, Debt Service, and Equipment",57989800
+Alabama,FY2024,Other Expenses,28963128
+Alabama,FY2024,Institutional NIL Revenue Share,
+Alabama,FY2024,Total expenses,262789471
+Alabama,FY2025,"Facilities, Debt Service, and Equipment",53919542
+Alabama,FY2025,Other Expenses,26278335
+Alabama,FY2025,Institutional NIL Revenue Share,0
+Alabama,FY2025,Total expenses,234739406
+Arkansas,FY2019,"Facilities, Debt Service, and Equipment",27778293
+Arkansas,FY2019,Other Expenses,15072393
+Arkansas,FY2019,Institutional NIL Revenue Share,
+Arkansas,FY2019,Total expenses,129620361
+Arkansas,FY2020,"Facilities, Debt Service, and Equipment",28711691
+Arkansas,FY2020,Other Expenses,11367321
+Arkansas,FY2020,Institutional NIL Revenue Share,
+Arkansas,FY2020,Total expenses,123857351
+Arkansas,FY2021,"Facilities, Debt Service, and Equipment",18476969
+Arkansas,FY2021,Other Expenses,9426004
+Arkansas,FY2021,Institutional NIL Revenue Share,
+Arkansas,FY2021,Total expenses,111597676
+Arkansas,FY2022,"Facilities, Debt Service, and Equipment",30811116
+Arkansas,FY2022,Other Expenses,10530790
+Arkansas,FY2022,Institutional NIL Revenue Share,
+Arkansas,FY2022,Total expenses,144319041
+Arkansas,FY2023,"Facilities, Debt Service, and Equipment",44335755
+Arkansas,FY2023,Other Expenses,13055273
+Arkansas,FY2023,Institutional NIL Revenue Share,
+Arkansas,FY2023,Total expenses,166552649
+Arkansas,FY2024,"Facilities, Debt Service, and Equipment",45121276
+Arkansas,FY2024,Other Expenses,9712650
+Arkansas,FY2024,Institutional NIL Revenue Share,
+Arkansas,FY2024,Total expenses,167327513
+Arkansas,FY2025,"Facilities, Debt Service, and Equipment",51299967
+Arkansas,FY2025,Other Expenses,8437290
+Arkansas,FY2025,Institutional NIL Revenue Share,0
+Arkansas,FY2025,Total expenses,184093590
+Auburn,FY2019,"Facilities, Debt Service, and Equipment",30341734
+Auburn,FY2019,Other Expenses,17994168
+Auburn,FY2019,Institutional NIL Revenue Share,
+Auburn,FY2019,Total expenses,139260711
+Auburn,FY2020,"Facilities, Debt Service, and Equipment",31298623
+Auburn,FY2020,Other Expenses,12031106
+Auburn,FY2020,Institutional NIL Revenue Share,
+Auburn,FY2020,Total expenses,135816431
+Auburn,FY2021,"Facilities, Debt Service, and Equipment",29225731
+Auburn,FY2021,Other Expenses,5954226
+Auburn,FY2021,Institutional NIL Revenue Share,
+Auburn,FY2021,Total expenses,133289885
+Auburn,FY2022,"Facilities, Debt Service, and Equipment",33866857
+Auburn,FY2022,Other Expenses,16179578
+Auburn,FY2022,Institutional NIL Revenue Share,
+Auburn,FY2022,Total expenses,151590763
+Auburn,FY2023,"Facilities, Debt Service, and Equipment",43269032
+Auburn,FY2023,Other Expenses,17957924
+Auburn,FY2023,Institutional NIL Revenue Share,
+Auburn,FY2023,Total expenses,192030692
+Auburn,FY2024,"Facilities, Debt Service, and Equipment",41798008
+Auburn,FY2024,Other Expenses,19015973
+Auburn,FY2024,Institutional NIL Revenue Share,
+Auburn,FY2024,Total expenses,191558771
+Auburn,FY2025,"Facilities, Debt Service, and Equipment",43258548
+Auburn,FY2025,Other Expenses,25795494
+Auburn,FY2025,Institutional NIL Revenue Share,0
+Auburn,FY2025,Total expenses,203847233
+Florida,FY2019,"Facilities, Debt Service, and Equipment",28996728
+Florida,FY2019,Other Expenses,8516771
+Florida,FY2019,Institutional NIL Revenue Share,
+Florida,FY2019,Total expenses,141829002
+Florida,FY2020,"Facilities, Debt Service, and Equipment",31752763
+Florida,FY2020,Other Expenses,6431974
+Florida,FY2020,Institutional NIL Revenue Share,
+Florida,FY2020,Total expenses,139935182
+Florida,FY2021,"Facilities, Debt Service, and Equipment",26863932
+Florida,FY2021,Other Expenses,7543887
+Florida,FY2021,Institutional NIL Revenue Share,
+Florida,FY2021,Total expenses,123298839
+Florida,FY2022,"Facilities, Debt Service, and Equipment",32643108
+Florida,FY2022,Other Expenses,7071605
+Florida,FY2022,Institutional NIL Revenue Share,
+Florida,FY2022,Total expenses,174365070
+Florida,FY2023,"Facilities, Debt Service, and Equipment",37179675
+Florida,FY2023,Other Expenses,8859604
+Florida,FY2023,Institutional NIL Revenue Share,
+Florida,FY2023,Total expenses,175738444
+Florida,FY2024,"Facilities, Debt Service, and Equipment",39504436
+Florida,FY2024,Other Expenses,8209066
+Florida,FY2024,Institutional NIL Revenue Share,
+Florida,FY2024,Total expenses,179243138
+Florida,FY2025,"Facilities, Debt Service, and Equipment",41580202
+Florida,FY2025,Other Expenses,13974853
+Florida,FY2025,Institutional NIL Revenue Share,0
+Florida,FY2025,Total expenses,200999975
+Georgia,FY2019,"Facilities, Debt Service, and Equipment",29019685
+Georgia,FY2019,Other Expenses,14810235
+Georgia,FY2019,Institutional NIL Revenue Share,
+Georgia,FY2019,Total expenses,143299554
+Georgia,FY2020,"Facilities, Debt Service, and Equipment",26165417
+Georgia,FY2020,Other Expenses,14401038
+Georgia,FY2020,Institutional NIL Revenue Share,
+Georgia,FY2020,Total expenses,138757891
+Georgia,FY2021,"Facilities, Debt Service, and Equipment",24155796
+Georgia,FY2021,Other Expenses,13580122
+Georgia,FY2021,Institutional NIL Revenue Share,
+Georgia,FY2021,Total expenses,122722893
+Georgia,FY2022,"Facilities, Debt Service, and Equipment",28603881
+Georgia,FY2022,Other Expenses,17413489
+Georgia,FY2022,Institutional NIL Revenue Share,
+Georgia,FY2022,Total expenses,169026503
+Georgia,FY2023,"Facilities, Debt Service, and Equipment",32507885
+Georgia,FY2023,Other Expenses,21075337
+Georgia,FY2023,Institutional NIL Revenue Share,
+Georgia,FY2023,Total expenses,186604238
+Georgia,FY2024,"Facilities, Debt Service, and Equipment",39263427
+Georgia,FY2024,Other Expenses,21184544
+Georgia,FY2024,Institutional NIL Revenue Share,
+Georgia,FY2024,Total expenses,194328502
+Georgia,FY2025,"Facilities, Debt Service, and Equipment",39265635
+Georgia,FY2025,Other Expenses,54606329
+Georgia,FY2025,Institutional NIL Revenue Share,0
+Georgia,FY2025,Total expenses,240135282
+Kentucky,FY2019,"Facilities, Debt Service, and Equipment",31717354
+Kentucky,FY2019,Other Expenses,13390016
+Kentucky,FY2019,Institutional NIL Revenue Share,
+Kentucky,FY2019,Total expenses,144886246
+Kentucky,FY2020,"Facilities, Debt Service, and Equipment",34268638
+Kentucky,FY2020,Other Expenses,10993608
+Kentucky,FY2020,Institutional NIL Revenue Share,
+Kentucky,FY2020,Total expenses,140578623
+Kentucky,FY2021,"Facilities, Debt Service, and Equipment",31673007
+Kentucky,FY2021,Other Expenses,6132376
+Kentucky,FY2021,Institutional NIL Revenue Share,
+Kentucky,FY2021,Total expenses,120938509
+Kentucky,FY2022,"Facilities, Debt Service, and Equipment",35336941
+Kentucky,FY2022,Other Expenses,10226511
+Kentucky,FY2022,Institutional NIL Revenue Share,
+Kentucky,FY2022,Total expenses,153621183
+Kentucky,FY2023,"Facilities, Debt Service, and Equipment",37687486
+Kentucky,FY2023,Other Expenses,14132475
+Kentucky,FY2023,Institutional NIL Revenue Share,
+Kentucky,FY2023,Total expenses,169565280
+Kentucky,FY2024,"Facilities, Debt Service, and Equipment",42273653
+Kentucky,FY2024,Other Expenses,23539509
+Kentucky,FY2024,Institutional NIL Revenue Share,
+Kentucky,FY2024,Total expenses,196853363
+Kentucky,FY2025,"Facilities, Debt Service, and Equipment",40151237
+Kentucky,FY2025,Other Expenses,14499177
+Kentucky,FY2025,Institutional NIL Revenue Share,0
+Kentucky,FY2025,Total expenses,188535293
+LSU,FY2019,"Facilities, Debt Service, and Equipment",26636568
+LSU,FY2019,Other Expenses,23560786
+LSU,FY2019,Institutional NIL Revenue Share,
+LSU,FY2019,Total expenses,148977880
+LSU,FY2020,"Facilities, Debt Service, and Equipment",29901214
+LSU,FY2020,Other Expenses,17704176
+LSU,FY2020,Institutional NIL Revenue Share,
+LSU,FY2020,Total expenses,155591015
+LSU,FY2021,"Facilities, Debt Service, and Equipment",24538221
+LSU,FY2021,Other Expenses,12420914
+LSU,FY2021,Institutional NIL Revenue Share,
+LSU,FY2021,Total expenses,131515453
+LSU,FY2022,"Facilities, Debt Service, and Equipment",28843874
+LSU,FY2022,Other Expenses,33150551
+LSU,FY2022,Institutional NIL Revenue Share,
+LSU,FY2022,Total expenses,192770399
+LSU,FY2023,"Facilities, Debt Service, and Equipment",31195356
+LSU,FY2023,Other Expenses,30887278
+LSU,FY2023,Institutional NIL Revenue Share,
+LSU,FY2023,Total expenses,199110998
+LSU,FY2024,"Facilities, Debt Service, and Equipment",30906133
+LSU,FY2024,Other Expenses,40019123
+LSU,FY2024,Institutional NIL Revenue Share,
+LSU,FY2024,Total expenses,218545665
+LSU,FY2025,"Facilities, Debt Service, and Equipment",30956560
+LSU,FY2025,Other Expenses,31023199
+LSU,FY2025,Institutional NIL Revenue Share,0
+LSU,FY2025,Total expenses,219649409
+Mississippi State,FY2019,"Facilities, Debt Service, and Equipment",28364642
+Mississippi State,FY2019,Other Expenses,8349224
+Mississippi State,FY2019,Institutional NIL Revenue Share,
+Mississippi State,FY2019,Total expenses,98832615
+Mississippi State,FY2020,"Facilities, Debt Service, and Equipment",26893637
+Mississippi State,FY2020,Other Expenses,10014759
+Mississippi State,FY2020,Institutional NIL Revenue Share,
+Mississippi State,FY2020,Total expenses,103729769
+Mississippi State,FY2021,"Facilities, Debt Service, and Equipment",24732606
+Mississippi State,FY2021,Other Expenses,6914532
+Mississippi State,FY2021,Institutional NIL Revenue Share,
+Mississippi State,FY2021,Total expenses,92075898
+Mississippi State,FY2022,"Facilities, Debt Service, and Equipment",23805800
+Mississippi State,FY2022,Other Expenses,12201948
+Mississippi State,FY2022,Institutional NIL Revenue Share,
+Mississippi State,FY2022,Total expenses,105841622
+Mississippi State,FY2023,"Facilities, Debt Service, and Equipment",25861902
+Mississippi State,FY2023,Other Expenses,16175686
+Mississippi State,FY2023,Institutional NIL Revenue Share,
+Mississippi State,FY2023,Total expenses,120959663
+Mississippi State,FY2024,"Facilities, Debt Service, and Equipment",28706073
+Mississippi State,FY2024,Other Expenses,18785731
+Mississippi State,FY2024,Institutional NIL Revenue Share,
+Mississippi State,FY2024,Total expenses,134233239
+Mississippi State,FY2025,"Facilities, Debt Service, and Equipment",27810092
+Mississippi State,FY2025,Other Expenses,39307444
+Mississippi State,FY2025,Institutional NIL Revenue Share,0
+Mississippi State,FY2025,Total expenses,164482616
+Missouri,FY2019,"Facilities, Debt Service, and Equipment",28932162
+Missouri,FY2019,Other Expenses,7694022
+Missouri,FY2019,Institutional NIL Revenue Share,
+Missouri,FY2019,Total expenses,108398447
+Missouri,FY2020,"Facilities, Debt Service, and Equipment",28977221
+Missouri,FY2020,Other Expenses,13957907
+Missouri,FY2020,Institutional NIL Revenue Share,
+Missouri,FY2020,Total expenses,119082669
+Missouri,FY2021,"Facilities, Debt Service, and Equipment",43171428
+Missouri,FY2021,Other Expenses,6839745
+Missouri,FY2021,Institutional NIL Revenue Share,
+Missouri,FY2021,Total expenses,113915145
+Missouri,FY2022,"Facilities, Debt Service, and Equipment",35900749
+Missouri,FY2022,Other Expenses,7585902
+Missouri,FY2022,Institutional NIL Revenue Share,
+Missouri,FY2022,Total expenses,125621128
+Missouri,FY2023,"Facilities, Debt Service, and Equipment",36490368
+Missouri,FY2023,Other Expenses,11018985
+Missouri,FY2023,Institutional NIL Revenue Share,
+Missouri,FY2023,Total expenses,141558286
+Missouri,FY2024,"Facilities, Debt Service, and Equipment",48739559
+Missouri,FY2024,Other Expenses,27125451
+Missouri,FY2024,Institutional NIL Revenue Share,
+Missouri,FY2024,Total expenses,183167871
+Missouri,FY2025,"Facilities, Debt Service, and Equipment",32889112
+Missouri,FY2025,Other Expenses,47682883
+Missouri,FY2025,Institutional NIL Revenue Share,0
+Missouri,FY2025,Total expenses,191001201
+Oklahoma,FY2019,"Facilities, Debt Service, and Equipment",45664670
+Oklahoma,FY2019,Other Expenses,10076057
+Oklahoma,FY2019,Institutional NIL Revenue Share,
+Oklahoma,FY2019,Total expenses,157958270
+Oklahoma,FY2020,"Facilities, Debt Service, and Equipment",41351767
+Oklahoma,FY2020,Other Expenses,16582122
+Oklahoma,FY2020,Institutional NIL Revenue Share,
+Oklahoma,FY2020,Total expenses,157494527
+Oklahoma,FY2021,"Facilities, Debt Service, and Equipment",47779909
+Oklahoma,FY2021,Other Expenses,5529711
+Oklahoma,FY2021,Institutional NIL Revenue Share,
+Oklahoma,FY2021,Total expenses,143193408
+Oklahoma,FY2022,"Facilities, Debt Service, and Equipment",61311924
+Oklahoma,FY2022,Other Expenses,8519178
+Oklahoma,FY2022,Institutional NIL Revenue Share,
+Oklahoma,FY2022,Total expenses,175997457
+Oklahoma,FY2023,"Facilities, Debt Service, and Equipment",66014758
+Oklahoma,FY2023,Other Expenses,9788026
+Oklahoma,FY2023,Institutional NIL Revenue Share,
+Oklahoma,FY2023,Total expenses,198975224
+Oklahoma,FY2024,"Facilities, Debt Service, and Equipment",67896073
+Oklahoma,FY2024,Other Expenses,10760792
+Oklahoma,FY2024,Institutional NIL Revenue Share,
+Oklahoma,FY2024,Total expenses,206189277
+Oklahoma,FY2025,"Facilities, Debt Service, and Equipment",103996061
+Oklahoma,FY2025,Other Expenses,12907632
+Oklahoma,FY2025,Institutional NIL Revenue Share,0
+Oklahoma,FY2025,Total expenses,249408268
+Ole Miss,FY2019,"Facilities, Debt Service, and Equipment",33818574
+Ole Miss,FY2019,Other Expenses,7749205
+Ole Miss,FY2019,Institutional NIL Revenue Share,
+Ole Miss,FY2019,Total expenses,113013400
+Ole Miss,FY2020,"Facilities, Debt Service, and Equipment",29369825
+Ole Miss,FY2020,Other Expenses,6102082
+Ole Miss,FY2020,Institutional NIL Revenue Share,
+Ole Miss,FY2020,Total expenses,113008288
+Ole Miss,FY2021,"Facilities, Debt Service, and Equipment",29896914
+Ole Miss,FY2021,Other Expenses,5975869
+Ole Miss,FY2021,Institutional NIL Revenue Share,
+Ole Miss,FY2021,Total expenses,109763195
+Ole Miss,FY2022,"Facilities, Debt Service, and Equipment",36644668
+Ole Miss,FY2022,Other Expenses,11433895
+Ole Miss,FY2022,Institutional NIL Revenue Share,
+Ole Miss,FY2022,Total expenses,138796990
+Ole Miss,FY2023,"Facilities, Debt Service, and Equipment",36692764
+Ole Miss,FY2023,Other Expenses,16873069
+Ole Miss,FY2023,Institutional NIL Revenue Share,
+Ole Miss,FY2023,Total expenses,150195985
+Ole Miss,FY2024,"Facilities, Debt Service, and Equipment",36942271
+Ole Miss,FY2024,Other Expenses,15500334
+Ole Miss,FY2024,Institutional NIL Revenue Share,
+Ole Miss,FY2024,Total expenses,157019279
+Ole Miss,FY2025,"Facilities, Debt Service, and Equipment",39268042
+Ole Miss,FY2025,Other Expenses,26832565
+Ole Miss,FY2025,Institutional NIL Revenue Share,0
+Ole Miss,FY2025,Total expenses,183768038
+South Carolina,FY2019,"Facilities, Debt Service, and Equipment",33270005
+South Carolina,FY2019,Other Expenses,7630275
+South Carolina,FY2019,Institutional NIL Revenue Share,
+South Carolina,FY2019,Total expenses,136879732
+South Carolina,FY2020,"Facilities, Debt Service, and Equipment",34933765
+South Carolina,FY2020,Other Expenses,9501163
+South Carolina,FY2020,Institutional NIL Revenue Share,
+South Carolina,FY2020,Total expenses,133776318
+South Carolina,FY2021,"Facilities, Debt Service, and Equipment",28335633
+South Carolina,FY2021,Other Expenses,5120133
+South Carolina,FY2021,Institutional NIL Revenue Share,
+South Carolina,FY2021,Total expenses,130364709
+South Carolina,FY2022,"Facilities, Debt Service, and Equipment",34239558
+South Carolina,FY2022,Other Expenses,8659179
+South Carolina,FY2022,Institutional NIL Revenue Share,
+South Carolina,FY2022,Total expenses,144815377
+South Carolina,FY2023,"Facilities, Debt Service, and Equipment",37689519
+South Carolina,FY2023,Other Expenses,10041650
+South Carolina,FY2023,Institutional NIL Revenue Share,
+South Carolina,FY2023,Total expenses,160420148
+South Carolina,FY2024,"Facilities, Debt Service, and Equipment",49079383
+South Carolina,FY2024,Other Expenses,11343688
+South Carolina,FY2024,Institutional NIL Revenue Share,
+South Carolina,FY2024,Total expenses,183652272
+South Carolina,FY2025,"Facilities, Debt Service, and Equipment",47483051
+South Carolina,FY2025,Other Expenses,11053789
+South Carolina,FY2025,Institutional NIL Revenue Share,0
+South Carolina,FY2025,Total expenses,203259302
+Tennessee,FY2019,"Facilities, Debt Service, and Equipment",33819969
+Tennessee,FY2019,Other Expenses,15106791
+Tennessee,FY2019,Institutional NIL Revenue Share,
+Tennessee,FY2019,Total expenses,142976173
+Tennessee,FY2020,"Facilities, Debt Service, and Equipment",33945825
+Tennessee,FY2020,Other Expenses,11607968
+Tennessee,FY2020,Institutional NIL Revenue Share,
+Tennessee,FY2020,Total expenses,140824626
+Tennessee,FY2021,"Facilities, Debt Service, and Equipment",24985340
+Tennessee,FY2021,Other Expenses,17226442
+Tennessee,FY2021,Institutional NIL Revenue Share,
+Tennessee,FY2021,Total expenses,132163159
+Tennessee,FY2022,"Facilities, Debt Service, and Equipment",29923114
+Tennessee,FY2022,Other Expenses,14600182
+Tennessee,FY2022,Institutional NIL Revenue Share,
+Tennessee,FY2022,Total expenses,157108637
+Tennessee,FY2023,"Facilities, Debt Service, and Equipment",39486499
+Tennessee,FY2023,Other Expenses,17777211
+Tennessee,FY2023,Institutional NIL Revenue Share,
+Tennessee,FY2023,Total expenses,191032519
+Tennessee,FY2024,"Facilities, Debt Service, and Equipment",46322613
+Tennessee,FY2024,Other Expenses,29754043
+Tennessee,FY2024,Institutional NIL Revenue Share,
+Tennessee,FY2024,Total expenses,231812046
+Tennessee,FY2025,"Facilities, Debt Service, and Equipment",48642441
+Tennessee,FY2025,Other Expenses,69519004
+Tennessee,FY2025,Institutional NIL Revenue Share,0
+Tennessee,FY2025,Total expenses,288186290
+Texas,FY2019,"Facilities, Debt Service, and Equipment",67710775
+Texas,FY2019,Other Expenses,19318050
+Texas,FY2019,Institutional NIL Revenue Share,
+Texas,FY2019,Total expenses,204234897
+Texas,FY2020,"Facilities, Debt Service, and Equipment",47832613
+Texas,FY2020,Other Expenses,14485771
+Texas,FY2020,Institutional NIL Revenue Share,
+Texas,FY2020,Total expenses,173648028
+Texas,FY2021,"Facilities, Debt Service, and Equipment",29821998
+Texas,FY2021,Other Expenses,9102816
+Texas,FY2021,Institutional NIL Revenue Share,
+Texas,FY2021,Total expenses,160532668
+Texas,FY2022,"Facilities, Debt Service, and Equipment",65836230
+Texas,FY2022,Other Expenses,19788787
+Texas,FY2022,Institutional NIL Revenue Share,
+Texas,FY2022,Total expenses,225153011
+Texas,FY2023,"Facilities, Debt Service, and Equipment",56008742
+Texas,FY2023,Other Expenses,22129553
+Texas,FY2023,Institutional NIL Revenue Share,
+Texas,FY2023,Total expenses,232323521
+Texas,FY2024,"Facilities, Debt Service, and Equipment",127313481
+Texas,FY2024,Other Expenses,25295629
+Texas,FY2024,Institutional NIL Revenue Share,
+Texas,FY2024,Total expenses,325025506
+Texas,FY2025,"Facilities, Debt Service, and Equipment",129493455
+Texas,FY2025,Other Expenses,49617610
+Texas,FY2025,Institutional NIL Revenue Share,3235078
+Texas,FY2025,Total expenses,375887077
+Texas A&M,FY2019,"Facilities, Debt Service, and Equipment",45159924
+Texas A&M,FY2019,Other Expenses,27812893
+Texas A&M,FY2019,Institutional NIL Revenue Share,
+Texas A&M,FY2019,Total expenses,169012456
+Texas A&M,FY2020,"Facilities, Debt Service, and Equipment",45953685
+Texas A&M,FY2020,Other Expenses,19777376
+Texas A&M,FY2020,Institutional NIL Revenue Share,
+Texas A&M,FY2020,Total expenses,159136624
+Texas A&M,FY2021,"Facilities, Debt Service, and Equipment",38941845
+Texas A&M,FY2021,Other Expenses,16490589
+Texas A&M,FY2021,Institutional NIL Revenue Share,
+Texas A&M,FY2021,Total expenses,141824256
+Texas A&M,FY2022,"Facilities, Debt Service, and Equipment",40080833
+Texas A&M,FY2022,Other Expenses,26040488
+Texas A&M,FY2022,Institutional NIL Revenue Share,
+Texas A&M,FY2022,Total expenses,177671900
+Texas A&M,FY2023,"Facilities, Debt Service, and Equipment",42728873
+Texas A&M,FY2023,Other Expenses,30261991
+Texas A&M,FY2023,Institutional NIL Revenue Share,
+Texas A&M,FY2023,Total expenses,194692848
+Texas A&M,FY2024,"Facilities, Debt Service, and Equipment",44083630
+Texas A&M,FY2024,Other Expenses,42719233
+Texas A&M,FY2024,Institutional NIL Revenue Share,
+Texas A&M,FY2024,Total expenses,243670625
+Texas A&M,FY2025,"Facilities, Debt Service, and Equipment",56248045
+Texas A&M,FY2025,Other Expenses,36693371
+Texas A&M,FY2025,Institutional NIL Revenue Share,0
+Texas A&M,FY2025,Total expenses,228350501

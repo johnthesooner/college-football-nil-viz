@@ -1,0 +1,9 @@
+# DuckDB keeps the whole warehouse in one local file, so there is no server and no password.
+# The path starts from where dbt is run, which is the top of the repository.
+nil_in_the_books:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('NIL_WAREHOUSE', 'analytics/warehouse.duckdb') }}"
+      threads: 4

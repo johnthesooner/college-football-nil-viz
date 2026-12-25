@@ -18,7 +18,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       </div>
       <p className="text-sm leading-relaxed text-text-secondary">
         An unexpected error occurred while rendering this page. You can try again, or head back to the
-        story page.
+        front page.
       </p>
       <div className="flex gap-3">
         <button

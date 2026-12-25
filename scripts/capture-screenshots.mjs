@@ -21,13 +21,16 @@ const CHROME_PATH =
   process.env.CHROME_PATH ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
+// The main pages are long, so their captures stop after the first screen or so.
 const PAGES = [
-  { name: "home", path: "/", wait: "svg.recharts-surface" },
-  { name: "timeline", path: "/timeline", wait: "svg.recharts-surface" },
-  { name: "flow", path: "/flow", wait: 'svg[aria-label*="Sankey"]' },
-  { name: "nil", path: "/nil", wait: "table tbody tr" },
-  { name: "players", path: "/players", wait: "table tbody tr" },
-  { name: "methodology", path: "/methodology", wait: "table" },
+  { name: "home", path: "/", wait: "#game svg", height: 1330 },
+  { name: "rivals", path: "/rivals", wait: "table", height: 1330 },
+  { name: "explore", path: "/explore", wait: "svg.recharts-surface", height: 1330 },
+  { name: "school", path: "/schools/oklahoma", wait: "svg.recharts-surface" },
+  { name: "trends", path: "/trends", wait: "svg.recharts-surface", height: 1330 },
+  { name: "forecast", path: "/forecast", wait: "svg.recharts-surface", height: 1330 },
+  { name: "results", path: "/results", wait: "svg", height: 1000 },
+  { name: "built", path: "/built", wait: "svg", height: 1000 },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -51,9 +54,11 @@ async function main() {
       if (p.wait) {
         await page.waitForSelector(p.wait, { timeout: 15000 }).catch(() => {});
       }
-      await sleep(700); // let chart animations settle
+      await page.addStyleTag({ content: "nextjs-portal { display: none }" }); // dev-tools badge
+      await sleep(2000); // let chart animations settle
       const out = join(OUT_DIR, `${p.name}.png`);
-      await page.screenshot({ path: out, fullPage: true });
+      const area = p.height ? { clip: { x: 0, y: 0, width: 1440, height: p.height } } : { fullPage: true };
+      await page.screenshot({ path: out, ...area });
       console.log("done");
     }
   } finally {

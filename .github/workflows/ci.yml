@@ -1,6 +1,6 @@
 name: CI
 
-# Validate seed data, typecheck, and run the test suite on every push and PR.
+# On every push and PR: check the app, then rebuild every table and check the site against them.
 on:
   push:
     branches: [main, master]
@@ -9,24 +9,59 @@ on:
 
 jobs:
   check:
-    name: validate + typecheck + test
+    name: app
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate seed data
+      - name: Validate the site data
         run: npm run validate
 
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      # After the build, which writes the route types.
       - name: Type-check
         run: npm run typecheck
 
       - name: Test
         run: npm test
+
+  analytics:
+    name: dbt build + site data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: analytics/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          pip install -r analytics/requirements.txt
+          npm ci
+
+      - name: Build and test every table
+        run: npm run analytics:build
+
+      - name: Recheck the budget test, the site data, every Explore query, and every school and rivals page
+        run: npm run analytics:check

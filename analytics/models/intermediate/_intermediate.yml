@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: int_sports
+    description: One row per sport, men's and women's apart, with the label the site shows.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: sport_key
+        data_type: varchar
+        description: Sport and sex, such as golf-women
+        data_tests: [not_null, unique]
+      - name: sport
+        data_type: varchar
+        description: Sport name
+      - name: sex
+        data_type: varchar
+        description: men or women
+      - name: sport_label
+        data_type: varchar
+        description: The name shown on the site
+        data_tests: [not_null, unique]
+      - name: teams_2024_25
+        data_type: integer
+        description: SEC schools with the team in 2024-25
+      - name: counts_athletes_more_than_once
+        data_type: boolean
+        description: True for track, where one runner can be counted in three sports
+
+  - name: int_budget_test_teams
+    description: >
+      The teams that qualify for the budget test, with budget growth and change in national finish.
+      The rules were set before any result was calculated. Oklahoma's rows are here for one side
+      check. The main test leaves them out.
+    columns:
+      - name: budget_growth
+        description: Average spending in 2022-23 to 2024-25 against 2018-19 and 2019-20
+        data_tests: [not_null]
+      - name: points_change
+        description: Change in average Directors' Cup points
+        data_tests:
+          - not_null
+          - between:
+              arguments: {min_value: -100, max_value: 100}
+
+  - name: int_budget_test_ranks
+    description: >
+      Every check in the budget test, repeated without each school in turn, with teams ranked within
+      their sport from 0 to 1.
+    columns:
+      - name: budget_rank
+        description: Rank on budget growth within the sport, 0 to 1
+        data_tests:
+          - not_null
+          - between:
+              arguments: {min_value: 0, max_value: 1}
+      - name: finish_rank
+        description: Rank on change in finish within the sport, 0 to 1
+        data_tests:
+          - not_null
+          - between:
+              arguments: {min_value: 0, max_value: 1}
+
+  - name: int_history_quality
+    description: Which school-years since 2000-01 can be used, by two rules that apply to every school.
+    columns:
+      - name: partial_filing
+        description: True when an early filing holds under half of the next year's team spending
+        data_tests: [not_null]
+      - name: totals_usable
+        description: True when teams plus unassigned costs equal the school's total, from 2003-04 on
+        data_tests: [not_null]

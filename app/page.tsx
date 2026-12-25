@@ -1,210 +1,311 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRightLeft,
-  DollarSign,
-  Trophy,
-  Users,
-  LineChart as LineChartIcon,
-  GitBranch,
-  Table2,
-  FileText,
-  ArrowRight,
-} from "lucide-react";
-import { StatCard } from "@/components/ui/StatCard";
+import { ArrowRight } from "lucide-react";
+import type { ConfidenceLevel } from "@/lib/types";
+import { CutoffTest } from "@/components/finding/CutoffTest";
+import { LongJumpHistory } from "@/components/finding/LongJumpHistory";
+import { SchoolDrilldown } from "@/components/finding/SchoolDrilldown";
+import { DrawGuess } from "@/components/story/DrawGuess";
+import { LedgerHero } from "@/components/story/LedgerHero";
+import { SpotIt } from "@/components/story/SpotIt";
 import { Card } from "@/components/ui/Card";
 import { ConfidenceBadge } from "@/components/ui/ConfidenceBadge";
-import { DataDisclaimer } from "@/components/ui/DataDisclaimer";
-import { ChartFrame } from "@/components/charts/ChartFrame";
-import { TransferLineChart } from "@/components/charts/LineChart";
-import {
-  getLatestSeason,
-  getSeasonSummary,
-  getTransferTimeline,
-  getLatestEstimatedMarketSize,
-} from "@/lib/data/seasons";
-import {
-  getMostTransferredPosition,
-  getTopDestinationConference,
-} from "@/lib/data/players";
-import { formatNumber, formatCompactCurrency } from "@/lib/utils";
+import { SourceLink } from "@/components/ui/SourceLink";
+import { Sources } from "@/components/ui/Sources";
+import { getEarlierJumps, getNearMiss, JUMP_HISTORY, JUMP_RULE } from "@/lib/data/costLines";
+import { getCaveats, getDocumentedMoney, getFinancesMeta, getFinanceSummary, getRise, getSchoolFinances, MONEY_KIND } from "@/lib/data/finances";
+import { SCHOOLS } from "@/lib/explore/data";
+import { schoolSlug } from "@/lib/explore/view";
+import { SITE } from "@/lib/site";
+import { getRounds } from "@/lib/story/rounds";
+import { formatLongDate, formatMillions, formatPercent, joinWords, lowerFirst } from "@/lib/utils";
 
-const ERAS = [
-  {
-    name: "Pre-Portal Era",
-    years: "pre-2018",
-    body: "Transfers were slow and rare — most players had to sit out a year, so movement between programs was limited.",
-  },
-  {
-    name: "Transfer Portal Launch",
-    years: "2018",
-    body: "The NCAA opens the transfer portal, formalizing and streamlining how players enter the transfer market.",
-  },
-  {
-    name: "NIL Era Begins",
-    years: "2021",
-    body: "Athletes can finally profit from their name, image, and likeness — adding a financial dimension to player movement.",
-  },
-  {
-    name: "High-Mobility Era",
-    years: "2022–present",
-    body: "Record transfer volume. The portal and NIL together reshape roster building, recruiting, and competitive balance.",
-  },
-];
+export const metadata: Metadata = {
+  title: { absolute: `${SITE.name}: ${lowerFirst(SITE.finding)}` },
+  description:
+    "Missouri, Oklahoma and Mississippi State counted money for athletes' deals among their own costs before July 1, 2025. The athlete-pay line in their NCAA reports shows $0.",
+  alternates: { canonical: "/" },
+};
 
-const PAGES = [
-  { href: "/timeline", icon: LineChartIcon, title: "Transfer Timeline", body: "Total transfers per year with portal and NIL milestones, filterable by conference, school, position, and class." },
-  { href: "/flow", icon: GitBranch, title: "Player Flow Map", body: "A Sankey diagram of where players moved — conference-to-conference or school-to-school, by season." },
-  { href: "/nil", icon: DollarSign, title: "NIL Money View", body: "Reported NIL activity by position, school, and conference — every figure carries a confidence badge." },
-  { href: "/players", icon: Table2, title: "Player Explorer", body: "Search and filter individual transfers; click any row for the full record and data notes." },
-  { href: "/methodology", icon: FileText, title: "Methodology", body: "Confidence definitions, what we don't know, the full data dictionary, and how to load real data." },
-];
+/** Hover text for the badge, which on this page rates the link to NIL, not the amount. */
+const LINK_MEANING: Record<ConfidenceLevel, string> = {
+  confirmed: "A primary document ties the rise to NIL.",
+  reported: "The school has tied the rise to NIL, as quoted in the press.",
+  estimated: "Our inference. No document names the line.",
+  unknown: "We found no explanation from the school.",
+};
 
 export default function HomePage() {
-  const latestSeason = getLatestSeason();
-  const latest = getSeasonSummary(latestSeason);
-  const marketSize = getLatestEstimatedMarketSize();
-  const topConference = getTopDestinationConference();
-  const topPosition = getMostTransferredPosition();
-  const timeline = getTransferTimeline();
+  const meta = getFinancesMeta();
+  const summary = getFinanceSummary();
+  const schools = getSchoolFinances();
+  const money = getDocumentedMoney();
+  const miss = getNearMiss();
+  const [before, last, now] = JUMP_HISTORY.slice(-3).map((y) => y.schools_with_jump);
+  const rebound = JUMP_HISTORY.find((y) => y.fiscal_year === 2022)!.schools_with_jump;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      {/* Hero */}
-      <section className="mb-12 max-w-3xl">
-        <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
-          Transfer volume since 2005 · NIL era 2021–{latestSeason}
-        </span>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">
-          How NIL and the transfer portal rewired college football.
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-text-secondary">
-          From a trickle of transfers to a high-mobility marketplace. Explore transfer volume since
-          2005, where players moved, and reported NIL activity for the 2021–{latestSeason} NIL era —
-          with honest labeling of how confident we are in every number. The point of the project is
-          the <em>method</em> for showing data confidence, not the numbers themselves.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/timeline"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background hover:bg-accent-dim"
-          >
-            Explore the timeline <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-          <Link
-            href="/methodology"
-            className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold text-text-secondary hover:bg-surface-2"
-          >
-            How the data works
-          </Link>
+    <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="grid items-center gap-8 py-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-16">
+        <div>
+          <h1 className="text-balance font-display text-5xl font-bold leading-[0.95] text-text-primary sm:text-7xl">
+            {SITE.headline}
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
+            NIL money is what college athletes earn from their name, image and likeness. At least three schools had it on
+            their own books before July 1, 2025, the first day colleges could pay athletes directly.
+          </p>
+          <div className="mt-7 hidden lg:block">
+            <Actions />
+          </div>
         </div>
-      </section>
+        <LedgerHero money={money} />
+        <div className="lg:hidden">
+          <Actions />
+        </div>
+      </div>
 
-      {/* Sample-data disclaimer — visible on the first screen, not just the footer */}
-      <DataDisclaimer className="mb-10">
-        <span className="font-semibold text-warning">Illustrative sample data.</span> Player names are
-        fictional and every dollar figure is a placeholder — never a real reported amount. Headline
-        stats below (e.g. top destination conference) reflect the sample&apos;s built-in assumptions,
-        not a measured finding. See the{" "}
-        <Link href="/methodology" className="font-medium text-accent underline-offset-2 hover:underline">
-          Methodology
-        </Link>{" "}
-        page.
-      </DataDisclaimer>
+      <Chapter
+        id="game"
+        title="Can you spot the NIL money?"
+        lead="Each round shows how three real schools' costs moved. At one of them, documents or the school itself tie NIL money to its books. Pick from the charts alone."
+      >
+        <SpotIt rounds={getRounds()} money={money} />
+      </Chapter>
 
-      {/* Callout cards */}
-      <section className="mb-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label={`Transfers · ${latestSeason}`}
-          value={latest ? formatNumber(latest.total_transfers) : "—"}
-          icon={ArrowRightLeft}
-          caption="Illustrative full-season volume, shaped to public reporting on portal activity."
-        />
-        <StatCard
-          label="Est. NIL market size"
-          value={marketSize ? formatCompactCurrency(marketSize.value) : "—"}
-          icon={DollarSign}
-          badge={<ConfidenceBadge level="estimated" />}
-          caption={marketSize ? `Estimated total for ${marketSize.season} (all college sports).` : undefined}
-        />
-        <StatCard
-          label="Top destination conference"
-          value={topConference ?? "—"}
-          icon={Trophy}
-          caption="Sample artifact — the data is shaped by a built-in conference-pull assumption, not a measured result."
-        />
-        <StatCard
-          label="Most transferred position"
-          value={topPosition ?? "—"}
-          icon={Users}
-          caption="Highest transfer count in the sample (position mix is a generation assumption)."
-        />
-      </section>
+      <Chapter
+        title="Our own test couldn't settle it"
+        lead={`We set a rule in advance: among ten schools we hadn't looked at yet, cost jumps had to be at least twice as common in 2025 as in the two years before. They were ${JUMP_RULE.ratio?.toFixed(1)} times as common, so the test failed.`}
+      >
+        <p className="mb-6 max-w-3xl text-base leading-relaxed text-text-secondary">
+          It was close. {miss.school} missed the {formatPercent(JUMP_RULE.cutoff)} cutoff at{" "}
+          {(miss.rise * 100).toFixed(2)}%, and counting it would have passed the test. A result this fragile can&apos;t
+          settle the question, so this site leads with documents instead. Move the cutoff to see how easily the answer
+          changes.
+        </p>
+        <CutoffTest />
+      </Chapter>
 
-      {/* Era timeline */}
-      <section className="mb-14">
-        <h2 className="text-xl font-semibold text-text-primary">Four eras of player movement</h2>
-        <p className="mt-1 text-sm text-muted">A quick orientation before you dig into the data.</p>
-        <ol className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {ERAS.map((era, i) => (
-            <li key={era.name} className="relative rounded-xl border border-border bg-surface p-5">
-              <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent/15 text-xs font-bold text-accent">
-                  {i + 1}
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-wide text-accent">{era.years}</span>
-              </div>
-              <h3 className="mt-3 text-base font-semibold text-text-primary">{era.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-secondary">{era.body}</p>
+      <Chapter
+        title="How much has team spending grown? Draw it"
+        lead="NIL is the newest cost, but budgets were climbing long before it. Drag across the chart to draw what you think the average Southeastern Conference (SEC) school spent on its teams, then see the real line."
+      >
+        <DrawGuess />
+      </Chapter>
+
+      <Chapter title="Now find your school" lead="Each page shows what the school reported, what the records say, and how every team's budget ranks.">
+        <ul className="grid grid-cols-2 border-l border-t border-border sm:grid-cols-4">
+          {SCHOOLS.map((s) => (
+            <li key={s} className="border-b border-r border-border">
+              <Link
+                href={`/schools/${schoolSlug(s)}`}
+                className="flex h-full items-center px-4 py-4 font-display text-xl font-semibold leading-none text-text-primary transition-colors hover:bg-surface-2 hover:text-accent sm:text-2xl"
+              >
+                {s}
+              </Link>
             </li>
           ))}
-        </ol>
-      </section>
+        </ul>
+        <p className="mt-5 text-base text-text-secondary">
+          Got a rival?{" "}
+          <Link href="/rivals" className="font-semibold text-accent underline-offset-4 hover:underline">
+            Compare any two schools, sport by sport
+          </Link>
+          .
+        </p>
+      </Chapter>
 
-      {/* Mini line chart teaser */}
-      <section className="mb-14">
-        <Card
-          title="Transfers by year, 2005–2024"
-          subtitle="A teaser — open the Timeline page to filter by conference, school, position, and class. The dashed pre-2018 segment is illustrative (no reliable league count before the portal)."
-          action={
-            <Link
-              href="/timeline"
-              className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
-            >
-              Open timeline <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-          }
-        >
-          <ChartFrame label="the transfer timeline" height={220}>
-            <TransferLineChart data={timeline} compact />
-          </ChartFrame>
-        </Card>
-      </section>
+      <Chapter
+        id="evidence"
+        title="The evidence"
+        lead="The three documented cases, every school's record, and what these figures can't tell you."
+      >
+        <div className="space-y-6">
+          <section aria-label="Documented NIL money, fiscal 2025">
+            <ul className="grid gap-4 md:grid-cols-3">
+              {money.map((m) => (
+                <li key={m.school} className="flex flex-col rounded-xl border border-border bg-surface p-5">
+                  <span className="text-sm font-semibold text-text-primary">{m.school}</span>
+                  <span className="mt-2 font-display text-5xl font-bold leading-none tabular-nums text-accent">
+                    {m.kind === "cost_rise" && "+"}
+                    {formatMillions(m.amount)}
+                  </span>
+                  <span className="text-sm font-medium text-text-secondary">{MONEY_KIND[m.kind]}</span>
+                  <span className="mb-2 mt-2 text-sm leading-relaxed text-text-secondary">{m.note}</span>
+                  <span className="mt-auto">
+                    <SourceLink url={m.source.url} name={m.source.name} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-text-secondary">
+              Each amount measures something different, so they can&apos;t be added together.
+            </p>
+          </section>
 
-      {/* How to use */}
-      <section>
-        <h2 className="text-xl font-semibold text-text-primary">How to use this app</h2>
-        <p className="mt-1 text-sm text-muted">Five views, each answering a different question.</p>
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PAGES.map((p) => (
-            <Link
-              key={p.href}
-              href={p.href}
-              className="group rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/50 hover:bg-surface-2"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/15 text-accent">
-                  <p.icon className="h-5 w-5" aria-hidden />
-                </span>
-                <h3 className="text-base font-semibold text-text-primary">{p.title}</h3>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-text-secondary">{p.body}</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100">
-                Open <ArrowRight className="h-4 w-4" aria-hidden />
-              </span>
+          <Card
+            title="Every school's record"
+            subtitle={`General costs jumped at ${now} of ${summary.schools} public schools in the Southeastern Conference (SEC) in 2025. They also jumped at ${last} in 2024, ${before} in 2023 and ${rebound} in 2022, when spending came back after COVID. Pick a school to see its record.`}
+          >
+            <SchoolDrilldown />
+            <p className="mt-6 border-t border-border pt-4 text-sm leading-relaxed text-text-secondary">
+              Only {joinWords(summary.on_pay_line)} used the athlete-pay line, for {formatMillions(summary.pay_line_total)}{" "}
+              in July and August 2025. A $0 at the other {summary.schools - summary.on_pay_line.length} doesn&apos;t mean a
+              report is wrong. Most of them closed their books on June 30, the day before direct pay began.
+            </p>
+            <details className="mt-4 text-sm text-text-secondary">
+              <summary className="cursor-pointer font-medium text-accent">Show all 15 schools in a table</summary>
+              <p className="my-3 text-xs text-muted">
+                The badge rates how sure we are that the 2025 rise is NIL money, not the dollar amount.
+              </p>
+            <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="All 15 schools">
+              <table className="w-full min-w-[52rem] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border text-xs uppercase tracking-wide text-muted">
+                    <th scope="col" className="py-2 pr-4 font-medium">School</th>
+                    <th scope="col" className="py-2 pr-4 text-right font-medium">Athlete-pay line</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">Cost line that jumped in 2025</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">Earlier jumps</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">Is it NIL?</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">What the records say</th>
+                    <th scope="col" className="py-2 font-medium">Sources</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {schools.map((s) => {
+                    const rise = getRise(s);
+                    return (
+                      <tr key={s.school} className="border-b border-border/60 align-top last:border-0">
+                        <th scope="row" className="whitespace-nowrap py-3 pr-4 font-medium text-text-primary">
+                          {s.school}
+                        </th>
+                        <td className="py-3 pr-4 text-right tabular-nums text-text-secondary">
+                          {s.athlete_pay_line === 0 ? "$0" : formatMillions(s.athlete_pay_line)}
+                        </td>
+                        <td className="py-3 pr-4 text-text-secondary">
+                          {rise === null ? (
+                            "None"
+                          ) : (
+                            <>
+                              <span className="block font-medium tabular-nums text-text-primary">+{formatMillions(rise)}</span>
+                              <span className="block text-xs">{s.general_line}</span>
+                            </>
+                          )}
+                        </td>
+                        <td className="py-3 pr-4 tabular-nums text-text-secondary">
+                          {getEarlierJumps(s.school).join(", ") || "None"}
+                        </td>
+                        <td className="py-3 pr-4">
+                          {s.nil_link && <ConfidenceBadge level={s.nil_link} title={LINK_MEANING[s.nil_link]} />}
+                        </td>
+                        <td className="min-w-[17rem] py-3 pr-4 leading-relaxed text-text-secondary">{s.notes}</td>
+                        <td className="min-w-[9rem] py-3">
+                          <Sources items={s.sources} />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            </details>
+          </Card>
+
+          <Card
+            title="Twenty-one years of cost jumps"
+            subtitle="A longer look with a different measure, from the schools' federal reports. By fiscal year."
+          >
+            <LongJumpHistory />
+          </Card>
+
+          <section aria-label="Go deeper" className="grid gap-4 sm:grid-cols-2">
+            <NextStep href="/explore" title="Explore 261 team budgets">
+              Compare any team across seven years.
+            </NextStep>
+            <NextStep href="/trends" title="25 years of trends">
+              Spending, revenue and viewers by sport.
+            </NextStep>
+            <NextStep href="/forecast" title="What comes next?">
+              A forecast with its past misses shown, and a what-if panel.
+            </NextStep>
+            <NextStep href="/results" title="Do growing budgets go with better finishes?">
+              A test across 224 teams.
+            </NextStep>
+          </section>
+
+          <Card title="What these figures can't tell you" className="scroll-mt-20" id="limits">
+            <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">
+              {getCaveats().map((c) => (
+                <li key={c.text}>
+                  {c.text}
+                  {c.sources.length > 0 && (
+                    <span className="mt-1 block">
+                      <Sources items={c.sources} inline />
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          <p className="text-xs leading-relaxed text-muted">
+            Real figures, checked against their sources on {formatLongDate(meta.last_updated)}. See{" "}
+            <Link href="/built#checks" className="font-medium text-accent underline-offset-2 hover:underline">
+              what we could confirm
             </Link>
-          ))}
+            . School finance data: Knight-Newhouse College Athletics Database and College Sports Finance, for
+            noncommercial use with credit.
+          </p>
         </div>
-      </section>
+      </Chapter>
     </div>
+  );
+}
+
+function Actions() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <a
+        href="#game"
+        className="rounded bg-accent px-5 py-3 text-base font-bold text-background transition-colors hover:bg-accent/85"
+      >
+        Can you spot it?
+      </a>
+      <Link
+        href="/schools"
+        className="rounded border border-border px-5 py-3 text-base font-bold text-text-primary transition-colors hover:bg-surface-2"
+      >
+        Find your school
+      </Link>
+      <Link href="/built" className="w-full text-sm font-medium text-text-secondary underline underline-offset-4 hover:text-text-primary">
+        Hiring? See how it was built
+      </Link>
+    </div>
+  );
+}
+
+/** One step of the story: a large heading on a ruled line, a sentence, then something to do. */
+function Chapter({ id, title, lead, children }: { id?: string; title: string; lead: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-16 border-t-2 border-border py-12 sm:py-16">
+      <h2 className="text-balance font-display text-4xl font-bold leading-none text-text-primary sm:text-5xl">{title}</h2>
+      <p className="mb-8 mt-4 max-w-3xl text-base leading-relaxed text-text-secondary sm:text-lg">{lead}</p>
+      {children}
+    </section>
+  );
+}
+
+function NextStep({ href, title, children }: { href: string; title: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="group rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/50"
+    >
+      <span className="flex items-center gap-2 text-sm font-semibold text-text-primary">
+        {title}
+        <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-0.5" aria-hidden />
+      </span>
+      <span className="mt-1 block text-sm leading-relaxed text-text-secondary">{children}</span>
+    </Link>
   );
 }

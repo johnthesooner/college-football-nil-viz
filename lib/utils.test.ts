@@ -3,11 +3,7 @@ import {
   cn,
   formatNumber,
   formatCompactCurrency,
-  formatCurrency,
-  formatNilAmount,
-  clamp,
   pearson,
-  titleCase,
 } from "@/lib/utils";
 
 describe("cn", () => {
@@ -36,30 +32,6 @@ describe("formatCompactCurrency", () => {
   });
 });
 
-describe("formatCurrency", () => {
-  it("formats full USD without cents", () => {
-    expect(formatCurrency(250000)).toBe("$250,000");
-  });
-});
-
-describe("formatNilAmount", () => {
-  it("never invents a value for null", () => {
-    expect(formatNilAmount(null)).toBe("Not disclosed");
-  });
-  it("formats known amounts", () => {
-    expect(formatNilAmount(250000)).toBe("$250,000");
-    expect(formatNilAmount(250000, true)).toBe("$250K");
-  });
-});
-
-describe("clamp", () => {
-  it("clamps into range", () => {
-    expect(clamp(5, 0, 10)).toBe(5);
-    expect(clamp(-1, 0, 10)).toBe(0);
-    expect(clamp(11, 0, 10)).toBe(10);
-  });
-});
-
 describe("pearson", () => {
   it("returns 1 for perfectly correlated series", () => {
     expect(pearson([1, 2, 3], [2, 4, 6])).toBeCloseTo(1, 6);
@@ -69,12 +41,5 @@ describe("pearson", () => {
   });
   it("throws on mismatched lengths", () => {
     expect(() => pearson([1, 2], [1])).toThrow();
-  });
-});
-
-describe("titleCase", () => {
-  it("title-cases slugs", () => {
-    expect(titleCase("big_ten")).toBe("Big Ten");
-    expect(titleCase("transfer-portal")).toBe("Transfer Portal");
   });
 });

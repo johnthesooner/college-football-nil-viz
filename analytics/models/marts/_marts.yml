@@ -1,0 +1,473 @@
+version: 2
+
+models:
+  - name: fct_team_seasons
+    description: >
+      One row per team per season: spending, revenue, athletes, and how the team compares with the
+      rest of the conference. The Explore page reads this table.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: team_season_key
+        data_type: varchar
+        description: School, sport and season
+        data_tests: [not_null, unique]
+      - name: school
+        data_type: varchar
+        description: School name
+      - name: sport_key
+        data_type: varchar
+        description: Sport and sex
+        data_tests:
+          - relationships:
+              arguments: {to: ref('int_sports'), field: sport_key}
+      - name: sport_label
+        data_type: varchar
+        description: The name shown on the site
+      - name: season
+        data_type: varchar
+        description: School year, such as 2024-25
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25"]}
+      - name: spending_usd
+        data_type: bigint
+        description: Everything the school assigned to the team
+        data_tests: [not_null]
+      - name: spending_2025_usd
+        data_type: bigint
+        description: The same in 2024-25 dollars
+        data_tests: [not_null]
+      - name: revenue_usd
+        data_type: bigint
+        description: Revenue the school assigned to the team, which can include university money
+      - name: revenue_2025_usd
+        data_type: bigint
+        description: The same in 2024-25 dollars
+      - name: athletes
+        data_type: integer
+        description: Athletes on the team
+      - name: spending_per_athlete_usd
+        data_type: double
+        description: Spending divided by athletes
+      - name: share_of_team_spending
+        data_type: double
+        description: The team's share of all spending its school assigned to teams that season
+        data_tests:
+          - between:
+              arguments: {min_value: 0, max_value: 1}
+      - name: growth_since_2018_19
+        data_type: double
+        description: Change in spending since 2018-19. Empty for teams that started later
+      - name: spending_rank
+        data_type: integer
+        description: Rank on spending among SEC teams in the sport that season
+      - name: teams_in_sport
+        data_type: integer
+        description: SEC teams in the sport that season
+      - name: sec_median_spending_usd
+        data_type: double
+        description: Median spending among those teams
+      - name: revenue_equals_spending
+        data_type: boolean
+        description: True when revenue matches spending to the dollar, a sign that university money fills the gap
+
+  - name: fct_school_cost_lines
+    description: >
+      One row per public school per fiscal year, with the two general cost groups, the athlete-pay
+      line, and how far each group rose against everything the school spent the year before.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: school_year_key
+        data_type: varchar
+        description: School and fiscal year
+        data_tests: [not_null, unique]
+      - name: school
+        data_type: varchar
+        description: School name
+      - name: fiscal_year
+        data_type: integer
+        description: Fiscal year, which ends in summer
+      - name: facilities_usd
+        data_type: bigint
+        description: Facilities, debt service and equipment. Includes overhead and maintenance
+      - name: other_usd
+        data_type: bigint
+        description: Other expenses. Includes fundraising and marketing
+      - name: athlete_pay_usd
+        data_type: bigint
+        description: The line for pay to athletes, new in fiscal 2025
+      - name: total_usd
+        data_type: bigint
+        description: All expenses except money returned to the university
+      - name: facilities_rise_share
+        data_type: double
+        description: Rise in the facilities group, as a share of last year's total expenses
+      - name: other_rise_share
+        data_type: double
+        description: Rise in other expenses, as a share of last year's total expenses
+      - name: largest_rise_share
+        data_type: double
+        description: The larger of the two
+      - name: largest_rise_usd
+        data_type: bigint
+        description: The larger of the two rises, in dollars
+      - name: jumped
+        data_type: boolean
+        description: True when either group rose by 5% or more. Empty for the first year
+      - name: in_jump_test
+        data_type: boolean
+        description: False for the five schools that suggested the pattern
+
+  - name: mart_jump_test
+    description: >
+      The jump test at every cutoff from 2% to 12%. The 5% row is the rule set before the ten schools
+      were compared. The rest show how much the answer depends on it.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: cutoff
+        data_type: double
+        description: How large a rise has to be to count as a jump
+        data_tests: [not_null, unique]
+      - {name: is_rule_set_in_advance, data_type: boolean, description: True for the 5% rule}
+      - {name: jumps_fy2020, data_type: integer, description: Schools with a jump in fiscal 2020}
+      - {name: jumps_fy2021, data_type: integer, description: Schools with a jump in fiscal 2021}
+      - {name: jumps_fy2022, data_type: integer, description: Schools with a jump in fiscal 2022}
+      - {name: jumps_fy2023, data_type: integer, description: Schools with a jump in fiscal 2023}
+      - {name: jumps_fy2024, data_type: integer, description: Schools with a jump in fiscal 2024}
+      - {name: jumps_fy2025, data_type: integer, description: Schools with a jump in fiscal 2025}
+      - {name: prior_average, data_type: double, description: Average of fiscal 2023 and 2024}
+      - {name: ratio, data_type: double, description: Fiscal 2025 jumps against that average}
+      - {name: jumps_off_pay_line, data_type: integer, description: Fiscal 2025 jumps at schools that did not use the athlete-pay line}
+      - {name: pattern_holds, data_type: boolean, description: True when both parts of the rule are met}
+
+  - name: fct_school_records
+    description: >
+      One row per public school: the athlete-pay line, the cost line that jumped, and what documents
+      say about it. The front page and the school pages read this table.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: school
+        data_type: varchar
+        description: School name
+        data_tests: [not_null, unique]
+      - {name: athlete_pay_usd, data_type: bigint, description: The athlete-pay line in fiscal 2025}
+      - {name: cost_line, data_type: varchar, description: The single cost line that jumped. Empty without a jump}
+      - {name: fy2024_usd, data_type: bigint, description: That line in fiscal 2024}
+      - {name: fy2025_usd, data_type: bigint, description: That line in fiscal 2025}
+      - {name: rise_usd, data_type: bigint, description: The rise between them}
+      - {name: nil_link, data_type: varchar, description: How sure we are that the rise is NIL money}
+      - {name: nil_money_usd, data_type: bigint, description: NIL money that a document or the school describes}
+      - {name: nil_money_kind, data_type: varchar, description: What that amount measures. The kinds cannot be added}
+      - {name: nil_money_note, data_type: varchar, description: The same in a sentence}
+      - {name: nil_money_source_name, data_type: varchar, description: Where the amount was read}
+      - {name: nil_money_source_url, data_type: varchar, description: Its address}
+      - name: what_the_records_say
+        data_type: varchar
+        description: What the documents and the press say
+        data_tests: [not_null]
+
+  - name: mart_jump_history
+    description: >
+      Public schools with a jump in each fiscal year, at the 5% rule. It shows how common jumps were
+      before fiscal 2025.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: fiscal_year
+        data_type: integer
+        description: Fiscal year
+        data_tests: [not_null, unique]
+      - {name: schools, data_type: integer, description: Public schools compared}
+      - {name: schools_with_jump, data_type: integer, description: Schools with a jump}
+      - {name: tested_schools_with_jump, data_type: integer, description: The same among the ten schools in the test}
+
+  - name: mart_jump_test_side_checks
+    description: >
+      The jump test with other definitions of a jump. Three were named in the rules. The fourth,
+      which leaves out facilities and debt, was added after the result was known.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: check_name
+        data_type: varchar
+        description: The check
+        data_tests: [not_null, unique]
+      - {name: position, data_type: integer, description: Order on the page}
+      - {name: named_in_the_rules, data_type: boolean, description: False if it was added after the result was known}
+      - {name: jumps_fy2023, data_type: integer, description: Tested schools with a jump in fiscal 2023}
+      - {name: jumps_fy2024, data_type: integer, description: Tested schools with a jump in fiscal 2024}
+      - {name: jumps_fy2025, data_type: integer, description: Tested schools with a jump in fiscal 2025}
+      - {name: ratio, data_type: double, description: Fiscal 2025 against the average of the two years before}
+      - {name: pattern_holds, data_type: boolean, description: True when both parts of the rule are met}
+
+  - name: mart_budget_test
+    description: >
+      One row per check in the budget test, with its correlation and 95% range. Only the main test
+      has a verdict.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: check_name
+        data_type: varchar
+        description: The check
+        data_tests:
+          - not_null
+          - unique
+          - accepted_values:
+              arguments: {values: ["main", "year_later", "same_starting_point", "without_football", "dollar_growth", "with_oklahoma", "spending_level"]}
+      - {name: teams, data_type: integer, description: Teams in the check}
+      - {name: sports, data_type: integer, description: Sports in the check}
+      - {name: schools, data_type: integer, description: Schools in the check}
+      - name: correlation
+        data_type: double
+        description: Correlation between the two sets of ranks
+        data_tests:
+          - not_null
+          - between:
+              arguments: {min_value: -1, max_value: 1}
+      - name: correlation_low
+        data_type: double
+        description: Low end of the 95% range
+        data_tests: [not_null]
+      - name: correlation_high
+        data_type: double
+        description: High end of the 95% range
+        data_tests: [not_null]
+      - {name: points_gap, data_type: double, description: Faster-growing half minus slower half, in points}
+      - {name: points_gap_low, data_type: double, description: Low end of its 95% range}
+      - {name: points_gap_high, data_type: double, description: High end of its 95% range}
+      - {name: verdict, data_type: varchar, description: The verdict the rules give. Main test only}
+
+  - name: mart_budget_test_left_out
+    description: The main correlation again without each school, then without each sport.
+    config: {contract: {enforced: true}}
+    columns:
+      - {name: left_out_type, data_type: varchar, description: school or sport}
+      - {name: left_out, data_type: varchar, description: What was left out}
+      - name: correlation
+        data_type: double
+        description: The correlation without it
+        data_tests: [not_null]
+
+  - name: mart_budget_test_by_sport
+    description: The main correlation inside each sport. Each has 8 to 15 teams, too few to judge alone.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: sport_key
+        data_type: varchar
+        description: Sport and sex
+        data_tests: [not_null, unique]
+      - {name: sport_label, data_type: varchar, description: The name shown on the site}
+      - {name: teams, data_type: integer, description: Teams in the sport}
+      - name: correlation
+        data_type: double
+        description: Correlation between budget growth and change in finish
+        data_tests:
+          - between:
+              arguments: {min_value: -1, max_value: 1}
+
+  - name: mart_budget_test_teams
+    description: One row per team in the budget test. The scatter chart on the results page reads this table.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: team_key
+        data_type: varchar
+        description: School and sport
+        data_tests: [not_null, unique]
+      - {name: school, data_type: varchar, description: School name}
+      - {name: sport_key, data_type: varchar, description: Sport and sex}
+      - {name: sport_label, data_type: varchar, description: The name shown on the site}
+      - {name: is_oklahoma, data_type: boolean, description: True for Oklahoma, which the main test leaves out}
+      - {name: spending_before_usd, data_type: bigint, description: Average spending in 2018-19 and 2019-20}
+      - {name: spending_after_usd, data_type: bigint, description: Average spending in 2022-23 to 2024-25}
+      - {name: budget_growth, data_type: double, description: Change between the two}
+      - {name: points_before, data_type: double, description: Average points in 2017-18 and 2018-19}
+      - {name: points_after, data_type: double, description: Average points in 2022-23 to 2024-25}
+      - {name: points_change, data_type: double, description: Change between the two}
+      - {name: budget_rank, data_type: double, description: Rank on budget growth within the sport}
+      - {name: finish_rank, data_type: double, description: Rank on change in finish within the sport}
+
+  - name: fct_team_history
+    description: >
+      One row per SEC team per season since 2000-01, in reported and 2024-25 dollars. Partial filings
+      are left out: Alabama in 2000-01 and Texas in 2001-02.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: team_season_key
+        data_type: varchar
+        description: School, sport and season
+        data_tests: [not_null, unique]
+      - {name: school, data_type: varchar, description: School name}
+      - {name: sport_key, data_type: varchar, description: Sport and sex}
+      - {name: season, data_type: varchar, description: School year}
+      - {name: season_end_year, data_type: integer, description: The year the school year ends}
+      - {name: spending_usd, data_type: bigint, description: Everything the school assigned to the team}
+      - {name: spending_2025_usd, data_type: bigint, description: The same in 2024-25 dollars}
+      - {name: revenue_usd, data_type: bigint, description: "Revenue the school assigned to the team, which can include university money"}
+      - {name: revenue_2025_usd, data_type: bigint, description: The same in 2024-25 dollars}
+      - {name: revenue_equals_spending, data_type: boolean, description: True when revenue matches spending to the dollar}
+
+  - name: mart_trends
+    description: >
+      Average spending and revenue per school or per team since 2000-01, for the 16 schools now in the
+      SEC and for 91 other FBS schools. The Trends page reads this table.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: trend_row_key
+        data_type: varchar
+        description: Group, sport and year
+        data_tests: [not_null, unique]
+      - name: school_group
+        data_type: varchar
+        description: SEC or Other FBS
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["SEC", "Other FBS"]}
+      - {name: trend_key, data_type: varchar, description: "A sport, all teams together, or the whole department"}
+      - {name: season_end_year, data_type: integer, description: The year the school year ends}
+      - {name: season, data_type: varchar, description: School year}
+      - {name: counted, data_type: integer, description: Schools or teams in the average}
+      - name: average_spending_usd
+        data_type: bigint
+        description: Average spending
+        data_tests: [not_null]
+      - {name: average_spending_2025_usd, data_type: bigint, description: The same in 2024-25 dollars}
+      - {name: average_revenue_usd, data_type: bigint, description: Average revenue}
+      - {name: average_revenue_2025_usd, data_type: bigint, description: The same in 2024-25 dollars}
+      - {name: share_revenue_equals_spending, data_type: double, description: Share of SEC teams whose revenue equals spending to the dollar}
+
+  - name: mart_unassigned_jumps
+    description: >
+      How many of the 16 schools had a jump in spending not assigned to any team, each year since fiscal
+      2005 and at each cutoff. A different measure from the jump test, so the two are never combined.
+    config: {contract: {enforced: true}}
+    columns:
+      - {name: cutoff, data_type: double, description: "How large a rise has to be, as a share of last year's total spending"}
+      - {name: fiscal_year, data_type: integer, description: The year the school year ends}
+      - {name: schools, data_type: integer, description: Schools with usable figures in both years}
+      - {name: schools_with_jump, data_type: integer, description: Schools with a rise that large}
+
+  - name: mart_title_game_viewers
+    description: Average audience of each sport's title game or final series since 2000, with its source.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: event_key
+        data_type: varchar
+        description: Sport and year
+        data_tests: [not_null, unique]
+      - {name: sport_key, data_type: varchar, description: Sport and sex}
+      - {name: year, data_type: integer, description: Calendar year of the event}
+      - {name: viewers, data_type: bigint, description: Average U.S. audience}
+      - {name: network, data_type: varchar, description: Network}
+      - {name: counting_method, data_type: varchar, description: Who Nielsen counted at the time}
+      - {name: source_name, data_type: varchar, description: Where the figure was published}
+      - {name: source_url, data_type: varchar, description: Link to it}
+      - {name: source_date, data_type: varchar, description: When it was published}
+      - {name: other_count, data_type: bigint, description: A second published count}
+      - {name: other_source_name, data_type: varchar, description: Where that was published}
+      - {name: other_source_url, data_type: varchar, description: Link to it}
+      - {name: note, data_type: varchar, description: What a reader needs to know about the figure}
+
+  - name: mart_forecast
+    description: >
+      The locked one-year forecast for the average SEC school, in 2024-25 dollars. It assumes the old
+      pattern continues, so it leaves out direct pay to athletes.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: forecast_key
+        data_type: varchar
+        description: Series, measure and year
+        data_tests: [not_null, unique]
+      - {name: series, data_type: varchar, description: "A sport, all teams, or the whole department"}
+      - {name: money, data_type: varchar, description: Spending or revenue}
+      - {name: season, data_type: varchar, description: School year}
+      - {name: season_end_year, data_type: integer, description: The year the school year ends}
+      - {name: horizon, data_type: integer, description: Years after the last figure}
+      - {name: method, data_type: varchar, description: The method the past-data test chose}
+      - {name: low_usd, data_type: bigint, description: Bottom of the 80% range}
+      - {name: forecast_usd, data_type: bigint, description: Middle of the range}
+      - {name: high_usd, data_type: bigint, description: Top of the 80% range}
+      - {name: locked_on, data_type: date, description: When the forecast was saved}
+
+  - name: mart_forecast_test
+    description: Every forecast the chosen method could have made in the past, with what happened.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: test_key
+        data_type: varchar
+        description: "Series, measure, start year and distance"
+        data_tests: [not_null, unique]
+      - {name: series, data_type: varchar, description: "A sport, all teams, or the whole department"}
+      - {name: money, data_type: varchar, description: Spending or revenue}
+      - {name: origin_year, data_type: integer, description: The last year the method could see}
+      - {name: horizon, data_type: integer, description: Years ahead}
+      - {name: target_year, data_type: integer, description: The year it forecast}
+      - {name: low_usd, data_type: bigint, description: Bottom of the 80% range}
+      - {name: forecast_usd, data_type: bigint, description: Middle of the range}
+      - {name: high_usd, data_type: bigint, description: Top of the 80% range}
+      - {name: actual_usd, data_type: bigint, description: What happened}
+      - {name: error, data_type: double, description: "Distance from the middle to the real figure, in logs"}
+      - {name: inside, data_type: boolean, description: Whether the real figure landed inside the range}
+
+unit_tests:
+  - name: a_rise_is_measured_against_last_years_total
+    description: A $5 rise at a school that spent $100 the year before is 5%, whatever it spent this year.
+    model: fct_school_cost_lines
+    given:
+      - input: ref('stg_ncaa__school_costs')
+        rows:
+          - {school: "A", fiscal_year: 2024, facilities_usd: 20, other_usd: 10, athlete_pay_usd: null, total_usd: 100}
+          - {school: "A", fiscal_year: 2025, facilities_usd: 25, other_usd: 8, athlete_pay_usd: 0, total_usd: 200}
+          - {school: "Texas", fiscal_year: 2025, facilities_usd: 1, other_usd: 1, athlete_pay_usd: 1, total_usd: 10}
+    expect:
+      rows:
+        - {school: "A", fiscal_year: 2024, facilities_rise_share: null, largest_rise_share: null, in_jump_test: true}
+        - {school: "A", fiscal_year: 2025, facilities_rise_share: 0.05, largest_rise_share: 0.05, in_jump_test: true}
+        - {school: "Texas", fiscal_year: 2025, facilities_rise_share: null, largest_rise_share: null, in_jump_test: false}
+
+exposures:
+  - name: finding_page
+    label: The finding
+    type: dashboard
+    description: The documented amounts, the spot-it game, the jump test, draw your guess, and each school's jumps by year.
+    depends_on: [ref('fct_school_records'), ref('school_sources'), ref('fct_school_cost_lines'), ref('mart_jump_history'), ref('mart_jump_test'), ref('mart_jump_test_side_checks'), ref('mart_unassigned_jumps'), ref('mart_trends')]
+    owner: {name: John Seals}
+  - name: explore_page
+    label: Explore
+    type: dashboard
+    description: Team budgets by sport, school and season.
+    depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('stg_bls__school_year_prices'), ref('stg_federal__school_totals'), ref('report_agreement_by_school')]
+    owner: {name: John Seals}
+  - name: results_page
+    label: Budget vs. results
+    type: analysis
+    description: The budget test and its side checks.
+    depends_on: [ref('mart_budget_test'), ref('mart_budget_test_left_out'), ref('mart_budget_test_by_sport'), ref('mart_budget_test_teams')]
+    owner: {name: John Seals}
+  - name: forecast_page
+    label: Forecast
+    type: dashboard
+    description: The locked forecast, how it would have done in the past, and a what-if panel.
+    depends_on: [ref('mart_forecast'), ref('mart_forecast_test'), ref('forecast_method_checks'), ref('mart_trends')]
+    owner: {name: John Seals}
+  - name: built_page
+    label: How it was built
+    type: analysis
+    description: This map, and how closely each school's two reports agree.
+    depends_on: [ref('report_agreement_by_school')]
+    owner: {name: John Seals}
+  - name: schools_page
+    label: Schools
+    type: dashboard
+    description: One page per school, with its cost lines and every team's rank.
+    depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('fct_school_records'), ref('school_sources'), ref('fct_school_cost_lines'), ref('mart_budget_test_teams'), ref('stg_federal__school_totals'), ref('stg_bls__school_year_prices'), ref('report_agreement_by_school')]
+    owner: {name: John Seals}
+  - name: rivals_page
+    label: Rivals
+    type: dashboard
+    description: Any two schools side by side, sport by sport.
+    depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('stg_federal__school_totals'), ref('fct_school_records'), ref('fct_school_cost_lines')]
+    owner: {name: John Seals}
+  - name: trends_page
+    label: Trends
+    type: dashboard
+    description: Spending, revenue and title-game audiences since 2000.
+    depends_on: [ref('mart_trends'), ref('fct_team_history'), ref('mart_title_game_viewers'), ref('money_events'), ref('stg_bls__school_year_prices'), ref('int_history_quality')]
+    owner: {name: John Seals}

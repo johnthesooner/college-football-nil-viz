@@ -1,0 +1,186 @@
+version: 2
+
+seeds:
+  - name: raw_federal_team_finances
+    description: >
+      Team spending, revenue and athletes at the 16 SEC schools, 2018-19 to 2024-25, from the U.S.
+      Department of Education's Equity in Athletics files. Values are as published. Only the column
+      names changed.
+    config:
+      column_types: {spending_men: bigint, spending_women: bigint, spending_coed: bigint, spending_total: bigint, revenue_men: bigint, revenue_women: bigint, athletes_men: integer, athletes_women: integer}
+
+  - name: raw_federal_school_totals
+    description: >
+      Everything each athletic department spent, and the part it did not assign to a team. Same
+      federal files.
+    config:
+      column_types: {spending_total: bigint, spending_not_by_team: bigint}
+
+  - name: raw_ncaa_cost_groups
+    description: >
+      The cost groups the jump test uses, from 15 public schools' NCAA financial reports for fiscal
+      2019 to 2025, as published by the Knight-Newhouse College Athletics Database. Free for
+      noncommercial use with credit. Total expenses leave out money returned to the university.
+    config:
+      column_types: {amount: bigint}
+    columns:
+      - name: cost_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Facilities, Debt Service, and Equipment", "Other Expenses", "Institutional NIL Revenue Share", "Total expenses"]
+
+  - name: raw_consumer_prices
+    description: Monthly consumer prices (CPI-U, all items) since 1999, from the U.S. Bureau of Labor Statistics.
+    config:
+      column_types: {cpi_u: double}
+
+  - name: forecast_past_tests
+    description: >
+      Every forecast that each of three methods could have made in the past, with what happened.
+      Written once by analytics/scripts/forecast.py, under the rules in analytics/protocol/forecast.md.
+    config:
+      column_types: {origin_year: integer, horizon: integer, low: bigint, forecast: bigint, high: bigint, actual: bigint, error: double, inside: boolean}
+
+  - name: forecast_method_checks
+    description: How each method did at each distance, in the main test and in five side checks.
+    config:
+      column_types: {horizon: integer, tests: integer, average_error: double, share_inside: double, chosen: boolean}
+
+  - name: forecast_locked
+    description: The forecast made on December 25, 2026, from figures through 2024-25. Never edited.
+    config:
+      column_types: {year: integer, horizon: integer, low: bigint, forecast: bigint, high: bigint, locked_on: date, based_on_data_through: integer}
+
+  - name: report_agreement_by_school
+    description: >
+      How closely each school's federal team spending matches its own NCAA financial report, sport by
+      sport, for 2024-25. Calculated outside this project from the federal files and College Sports
+      Finance. A gap of 0.05 means the federal figure is 5% higher. College Sports Finance does not
+      cover Auburn or Florida, and Vanderbilt is private and does not publish its report.
+    config:
+      column_types: {sports_compared: integer, sports_within_1_percent: integer, median_gap: double, lowest_gap: double, highest_gap: double}
+    columns:
+      - name: school
+        data_tests: [not_null, unique]
+
+  - name: team_results_by_period
+    description: >
+      Each team's average Learfield Directors' Cup points in three periods. The averages are
+      calculated outside this project. The standings are not included, because the site that hosts
+      them does not allow the tables to be republished.
+    config:
+      column_types: {points_2017_19: double, points_2022_25: double, points_2023_26: double}
+
+  - name: sport_names
+    description: One name for each sport. The federal files changed their labels for track, swimming and diving more than once.
+    columns:
+      - name: source_label
+        data_tests: [not_null, unique]
+      - name: sport
+        data_tests: [not_null]
+
+  - name: documented_cost_lines
+    description: >
+      The single cost line behind each fiscal 2025 jump, with the year before. Entered by hand from
+      the document named in each row. Mississippi State's amounts are rounded, as the school gave them.
+    config:
+      column_types: {fiscal_year: integer, amount: bigint}
+    columns:
+      - name: cost_group
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["facilities", "other"]}
+      - name: source_url
+        data_tests: [not_null]
+
+  - name: documented_nil_money
+    description: >
+      Money for athletes' name, image and likeness (NIL) deals that a document or the school itself
+      describes. Each row measures something different, so the rows must never be added together.
+    config:
+      column_types: {amount: bigint}
+    columns:
+      - name: school
+        data_tests: [not_null, unique]
+      - name: kind
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["invoices", "preliminary_total", "cost_rise"]}
+      - name: source_url
+        data_tests: [not_null]
+
+  - name: school_records
+    description: >
+      What documents and the press say about athlete pay at each public school, and how sure we are
+      that a cost jump is NIL money. Written by hand from the sources listed for the school.
+    columns:
+      - name: school
+        data_tests: [not_null, unique]
+      - name: nil_link
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["confirmed", "reported", "estimated", "unknown"]}
+      - name: what_the_records_say
+        data_tests: [not_null]
+
+  - name: school_sources
+    description: The documents and articles behind each school's record.
+    config:
+      column_types: {position: integer}
+    columns:
+      - name: school
+        data_tests:
+          - relationships:
+              arguments: {to: ref('school_records'), field: school}
+      - name: source_url
+        data_tests: [not_null]
+
+  - name: raw_federal_history_teams
+    description: >
+      Team spending, revenue and athletes at the 16 schools now in the SEC, 2000-01 to 2024-25, from
+      the U.S. Department of Education's Equity in Athletics files. Values and labels are as published.
+      Texas A&M, Missouri, Oklahoma and Texas are included in every year, before and after they joined.
+    config:
+      column_types: {spending_men: bigint, spending_women: bigint, revenue_men: bigint, revenue_women: bigint, athletes_men: integer, athletes_women: integer}
+
+  - name: raw_federal_history_school_totals
+    description: >
+      Everything each of those athletic departments spent and took in, and the parts not assigned to a
+      team. Same files. The first three years are incomplete, and empty cells are left empty.
+    config:
+      column_types: {spending_total: bigint, spending_not_by_team: bigint, revenue_total: bigint, revenue_not_by_team: bigint}
+
+  - name: raw_federal_history_other_schools
+    description: >
+      The same figures added up by sport for 91 schools outside the SEC that were in the top division
+      (FBS) in all 25 years. Added up outside this project, leaving out 7 partial filings from before
+      2004-05, by the same rule used for the SEC schools.
+    config:
+      column_types: {schools: integer, teams: integer, spending: bigint, revenue: bigint}
+    columns:
+      - name: sex
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["men", "women"]}
+
+  - name: title_game_viewers
+    description: >
+      Average U.S. audience of each sport's title game or final series, entered by hand from the page
+      named in each row. A second published count is given where one was found. Years without a figure
+      we could check are left empty.
+    config:
+      column_types: {year: integer, viewers_millions: double, other_count_millions: double, source_date: varchar, note: varchar, network: varchar}
+    columns:
+      - name: sport_key
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["football-men", "basketball-men", "basketball-women", "softball-women", "baseball-men"]}
+
+  - name: money_events
+    description: Dated events marked on the Trends charts.
+    columns:
+      - name: season
+        data_tests: [not_null, unique]
+      - name: source_url
+        data_tests: [not_null]

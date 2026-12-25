@@ -1,274 +1,165 @@
-# NIL & Transfer Portal — 20 Years of College Football Player Movement
+# NIL in the Books
 
-An interactive data-visualization app that shows how **NIL** (name, image, and
-likeness) and the **transfer portal** reshaped college football player movement
-from 2005–2024 — built around a single principle: **honest labeling of data
-confidence at every level.**
+**College athletes can now be paid. Where does that money show up in the schools' own financial reports?**
+
+Colleges could start paying athletes directly on July 1, 2025. Before that, Missouri, Oklahoma and Mississippi State already counted money for athletes' name, image and likeness (NIL) deals among their own costs. Their yearly reports to the NCAA have a line for athlete pay, and it shows $0 at all three.
+
+This is an interactive analysis built on dbt, SQL and Next.js. It covers 261 teams at 16 schools over seven years, with trends back to 2000-01, title-game viewers for five sports, and a forecast that shows its own past misses.
 
 <p align="center">
-  <img src="docs/screenshots/demo.gif" alt="Walkthrough — story, filterable timeline, Sankey flow map, NIL money view, player explorer, methodology" width="100%">
+  <img src="docs/clip.gif" alt="A tour: Oklahoma's $0 athlete-pay line turns over to show a preliminary $32.0 million, a round of the spot-it game, a drawn guess against the real spending line, and Oklahoma against Texas sport by sport" width="100%">
 </p>
 
-> ⚠️ **All data in this app is illustrative sample data.** Player names are
-> fictional and player-level NIL dollar figures are placeholders — never real
-> reported amounts. The point of the project is the *method* for presenting data
-> confidence honestly, not the numbers. Every screen says so, and the in-app
-> Methodology page (`/methodology`) documents it in full.
+| Page | What you can do there |
+|---|---|
+| **Finding** `/` | Turn over the $0 line, try to spot the NIL money from the cost charts alone, and draw your guess at how spending grew. The documents and every school's record follow |
+| **Schools** `/schools` | Open a page for any of the 16 schools: its athlete-pay record, its cost lines, and how every team's budget ranks |
+| **Rivals** `/rivals` | Put any two schools side by side, sport by sport. Each of the 120 pairings has its own link |
+| **Explore** `/explore` | Compare team budgets by sport, school and measure. Read the SQL behind the view, share it as a link, or download the data |
+| **Trends** `/trends` | Follow spending and revenue by sport since 2000-01, after inflation, and see how many people watched each title game |
+| **Forecast** `/forecast` | See a dated forecast, how its method would have done in the past, and a what-if panel to 2034-35 |
+| **Budget vs. results** `/results` | See whether teams whose budgets grew faster also improved more |
+| **How it was built** `/built` | Trace any table from source file to page, and read its SQL and tests |
+| **Oklahoma** `/oklahoma` | One school in depth: every team, and spending on the teams that get no shared revenue |
 
----
+## How the data flows
 
-## What this project does — and doesn't — demonstrate
+```mermaid
+flowchart LR
+  A["Source files<br/>schools' NCAA reports, documents,<br/>federal data, standings, viewers, prices"] --> B["Staging<br/>clean names, types and labels"]
+  B --> C["Intermediate<br/>sport list, budget test ranks"]
+  B --> D["Final tables<br/>teams, cost lines, tests, trends"]
+  C --> D
+  D --> E["Export script"]
+  E --> F["Site data (JSON)"]
+  F --> G["Next.js pages"]
+  D -. "Checks fail if they differ" .-> F
+```
 
-**It demonstrates:** product thinking about *trust* (confidence-as-a-feature), a
-clean strict-TypeScript Next.js app, a pure and unit-tested data layer, a
-hand-built bipartite Sankey, real loading/empty/error states, and a validation
-suite wired into dev/build/CI.
+The dbt project is in [`analytics/`](analytics/README.md). It runs on DuckDB, so it needs no server, account or password.
 
-**It does not (yet) demonstrate analysis of *real* data.** The shipped dataset is
-synthetic and deterministic. Consequently, the app's apparent "findings" — e.g.
-the top destination conference, NIL-by-conference, the Sankey shape — are
-**downstream of a built-in `CONFERENCE_PULL` assumption in
-`scripts/generate-seed.ts`, not measured results.** They are labeled as such in
-the UI. Likewise, **seed validation guarantees the data is internally consistent
-and honestly labeled — it does not (and cannot) prove any figure is accurate.**
-The roadmap's first item (real CollegeFootballData ingest) is what would turn
-this from a visualization demo into a data project.
+## Case study
 
-A full self-critique lives in [`CRITICAL_REVIEW.md`](CRITICAL_REVIEW.md).
+### The question
 
----
+Schools file a yearly report with the NCAA that has a line for athlete pay. For fiscal 2025 it was nearly empty, because most schools closed their books the day before direct pay began. Was NIL money already in the reports under another name?
 
-## Demo
+### What I found
+
+- **At least three schools had NIL money on their books.** The three amounts measure different things, so they can't be added.
+
+  | School | Fiscal 2025 | What it is |
+  |---|---|---|
+  | Missouri | $31.7 million | Invoices from its collective, paid by the athletic department |
+  | Oklahoma | $32.0 million | Payments to athletes through its collective, listed as a university expense. Preliminary and unaudited |
+  | Mississippi State | +$24.9 million | The rise in one cost line, which the school says went to fund NIL |
+
+- **You can't reliably spot it from the outside.** General costs jumped at 7 of 15 public schools in 2025. They also jumped at 6 in 2024, 3 in 2023 and 9 in 2022.
+- **Our test of the pattern failed, narrowly.** The rule asked for jumps to be at least twice as common in 2025 as in the two years before. They were 1.6 times as common. Two of the three side checks named in the rules would have passed, so the count of jumps can't settle the question.
+- **Teams whose budgets grew faster also improved more.** Across 224 teams in 16 sports, the correlation was 0.35 (95% range 0.18 to 0.53). Two sports point the other way. Budgets and finishes cover the same years, so this doesn't show that money buys wins.
+- **SEC team budgets nearly tripled in 21 years, after inflation.** The average school's team spending went from $43.3 million in 2003-04 to $122.7 million in 2024-25. Revenue grew more slowly. By 2024-25, 39% of teams reported revenue equal to spending to the dollar, up from 4% in 2010-11, so revenue by sport can't be read as earnings.
+- **Cost jumps are an old habit, and 2025 still stands out.** In federal reports, 11 of 16 schools had a jump in costs not assigned to any team in 2025. That ties 2022 for the most in 21 years. A typical earlier year had about four.
+- **The past supports a forecast one year ahead, not ten.** The rules needed 70% of past results to land inside the range. One year ahead, 71% did. Three years ahead, 74 of 106 did, one short of the mark. So the forecast covers 2025-26 only, and the ten-year view is a what-if panel, labeled as arithmetic.
+
+### Decisions that mattered
+
+- **Lead with documents, not the pattern.** An early version led with the empty athlete-pay line and the 2025 jumps. The first was close to true by definition, and the second left out how common jumps are. A review of the project caught both.
+- **Let readers test the finding themselves.** The front page asks which of three unnamed schools has documented NIL money before it says that charts can't tell you. The other schools are marked "not explained", "payer unknown" or "outside the books", never as free of NIL money.
+- **Rules before results.** The [budget test's rules](analytics/protocol/budget-vs-results.md) were committed before any spending was compared with results. The [cost-line test's rules](analytics/protocol/cost-line-jumps.md) were kept in a private file until after the result, so their order can't be checked here. Oklahoma was left out of the budget test because its numbers had already been seen.
+- **Keep the pass mark after a near miss.** The forecast's [rules](analytics/protocol/forecast.md) and code were committed before it was run on real figures. Missing by one result was tempting to argue with, and three of five side checks would have passed. The mark stayed.
+- **The same 16 schools in every year.** Oklahoma, Texas, Texas A&M and Missouri joined the SEC later. Counting them throughout keeps new members from looking like growth.
+- **Schools, not teams, are the unit for uncertainty.** Teams at one school share donors and a budget office. Treating them as 224 separate cases would make the ranges look tighter than they are.
+- **Compare within a sport.** Football and golf budgets can't share a scale, so each team is ranked against its own sport.
+- **Keep the gaps visible.** Between 29% and 50% of each school's 2024-25 spending is not assigned to any team. Explore shows that share instead of dropping it.
+- **Two official sources disagree.** At 4 of 13 schools, federal and NCAA figures for the same sport differ in most sports. The Oklahoma findings were run on both, and only the ones that held in both are stated with confidence.
+
+### How the numbers are checked
+
+| Check | Result |
+|---|---|
+| dbt tests, including totals that must match each school's federal report in all 112 school-years | 129 pass |
+| Every figure Explore can show, SQL against the page | 57,582 compared, 0 differ |
+| The same figures, recalculated in plain Python from the source files | 57,582 compared, 0 differ |
+| Every figure calculated for the 16 school pages, redone the same way | 6,713 compared, 0 differ |
+| Every figure on the 120 rivals pages, redone the same way | 4,846 compared, 0 differ |
+| The budget test, redone the same way | 56 compared, 0 differ |
+| The forecast and its past-data test, recalculated in SQL by a script that shares no code | 1,104 past forecasts and 8 locked figures match |
+| Ten school-years before 2017-18, picked at random and traced to the original federal files, outside this repository | 114 figures, all found |
+| School reports read a second time, outside this repository | 1,075 of 1,076 matched, and the other is fixed |
+
+`npm run analytics:check` runs all but the first and the last two of these. GitHub is set to run all but the last two on each change to `main`. Many figures are views of the same source values, so these checks show careful copying and arithmetic, not that schools reported correctly. No outside reviewer has checked the work.
+
+The first federal files, from 2000-01, are rough. Two filings cover only part of a school's spending and are left out by a rule that applies to every school.
+
+Two things can't be rebuilt from this repository: the Oklahoma page and the counts under "What a second check confirmed". They come from study files kept elsewhere. Some source files here were also calculated or combined there: `team_results_by_period`, `report_agreement_by_school`, and the three `raw_federal_history` files, which gather 25 yearly federal downloads.
+
+### Limits
+
+- One conference, and no full year of direct pay yet. Nothing here shows that NIL caused a cost rise or a result.
+- Spending is what schools reported. Amounts from documents were entered by hand, each with its source.
+- Viewer figures come from press reports and have gaps. Nielsen changed who it counts in 2020 and 2025, so years on either side don't compare cleanly.
+- Twenty-five years hold only two separate ten-year stretches. No method can be well tested at that distance.
+- Fiscal 2026, the first full year of direct pay, is not published yet.
+
+## Run it
+
+You need Node 22.12 or later. There are no environment variables to set and no secrets.
 
 ```bash
 git clone https://github.com/johnthesooner/college-football-nil-viz.git
 cd college-football-nil-viz
 npm install
-npm run dev        # http://localhost:3000
+npm run dev
 ```
 
-No environment variables, no database, no secrets — it builds and runs with zero
-configuration. (`npm run dev` validates the seed data first via a `predev` hook.)
+Then open http://localhost:3000.
 
-| Story | Timeline | Flow Map |
-|---|---|---|
-| ![Story](docs/screenshots/home.png) | ![Timeline](docs/screenshots/timeline.png) | ![Flow](docs/screenshots/flow.png) |
-| **NIL Money** | **Players** | **Methodology** |
-| ![NIL](docs/screenshots/nil.png) | ![Players](docs/screenshots/players.png) | ![Methodology](docs/screenshots/methodology.png) |
-
-> Regenerate these with `npm run screenshots` (drives local Chrome via
-> `puppeteer-core` against a running dev server).
-
----
-
-## Why this app
-
-The transfer portal (2018) and NIL (2021) turned college football from a
-low-mobility world into a free-agency marketplace in just a few years. But the
-data around it is **messy and uneven**: transfer counts are roughly known, while
-NIL dollar figures range from officially announced to flatly made up.
-
-Most NIL "data" you see online presents estimates as if they were facts. This
-app is the opposite: it treats *confidence* as a first-class feature. Every NIL
-dollar figure renders next to a **confidence badge** (`confirmed` / `reported` /
-`estimated` / `unknown`), undisclosed amounts are shown as "Not disclosed" rather
-than `$0`, and the rules are enforced in code — not just promised in a footnote.
-
----
-
-## Pages
-
-| Route | What it shows |
-|---|---|
-| `/` | **Story** — era timeline, headline stats, mini trend chart, navigation |
-| `/timeline` | **Transfer Timeline** — volume per year with Portal/NIL markers + reactive filters |
-| `/flow` | **Flow Map** — Sankey of player movement (conference↔conference or school-to-school) |
-| `/nil` | **NIL Money** — top-deals table + bar charts; a confidence badge on every dollar figure |
-| `/players` | **Player Explorer** — search, filters, paginated table, expandable detail rows |
-| `/methodology` | **Methodology** — confidence definitions, what we don't know, full data dictionary |
-
----
-
-## Tech stack
-
-| Layer | Choice |
-|---|---|
-| Framework | Next.js **16.2.9** (App Router, Turbopack) |
-| UI | React **19.2.4**, TypeScript **5.9** (strict) |
-| Styling | Tailwind CSS **v4** — tokens via `@theme` in `globals.css` (no config file) |
-| Charts | Recharts **3** (line/bar) + `d3-sankey` **0.12** for Sankey *layout math only* |
-| Icons | lucide-react |
-| Testing | Vitest (58 unit tests) |
-| Data | local JSON seed files (no database) |
-
-Requires **Node ≥ 20**, **npm ≥ 10** (built and verified on Node 26 / npm 11).
-
----
-
-## Architecture
-
-- **App Router, mostly static.** All six routes prerender to static HTML; the
-  data layer is pure and runs at build time.
-- **Pure, tested data layer.** Everything in `lib/data/` is side-effect-free (no
-  React, no I/O beyond static JSON imports) and unit-tested. Pages and charts
-  consume view-model types, never raw JSON.
-- **D3 for math, React for the DOM.** `d3-sankey` computes node/link geometry;
-  rendering is plain React SVG. Bidirectional conference flows are mapped onto a
-  bipartite source/destination graph so the Sankey is always a DAG (no cycles).
-- **Self-measuring charts.** A small `AutoSizer` (ResizeObserver) replaces
-  Recharts' `ResponsiveContainer` to avoid measure-at-zero warnings.
-- **Confidence as a primitive.** A single `ConfidenceBadge` component and a
-  central confidence map drive every dollar figure, the methodology legend, and
-  the chart-level "worst confidence in this view" badges.
-
-```
-app/            # routes + loading / error / not-found boundaries
-components/
-  ui/           # ConfidenceBadge, Card, Badge, Skeleton, EmptyState, ErrorBoundary, SourceLink, DataDisclaimer, StatCard …
-  charts/       # LineChart, BarChart, SankeyChart, AutoSizer, ChartFrame, palette
-  filters/      # FilterBar, ChipMultiSelect, SearchInput, Select, SeasonRange
-  layout/       # Nav, Footer, PageHeader
-lib/
-  types.ts      # all domain + view-model types
-  utils.ts      # pure formatting/util helpers (tested)
-  constants.ts  # canonical option lists
-  data/         # players, nil, seasons, schools, validate (pure, tested)
-data/seed/      # players · nil_deals · season_summary · schools (each with a _meta block)
-scripts/        # generate-seed · validate-seed · check-sample-data · capture-screenshots
-docs/           # REAL_DATA_IMPORT.md · MARKET_ANALYSIS.md · screenshots/
-```
-
----
-
-## The data-confidence model
-
-This is the heart of the project.
-
-| Tier | Badge | Meaning | Rule enforced in code |
-|---|---|---|---|
-| `confirmed` | 🟢 | Primary source, documented figure | **Must** have a valid `source_url` + `source_name` and a non-null amount |
-| `reported` | 🔵 | Cited by reporting, not independently confirmed | **Must** cite a `source_url` or `source_name` |
-| `estimated` | 🟠 | Modeled/inferred | May be unsourced, but **never** `amount_type: "exact"` |
-| `unknown` | ⚪ | Known to exist, no credible amount | `reported_amount: null`, shown as "Not disclosed" |
-
-`npm run validate` (also a `predev`/`prebuild` hook **and** a Vitest test)
-enforces these plus counts, enums, referential integrity, valid http(s) URLs, the
-`unknown ⇔ null amount` rule, ≤ 5 `confirmed` deals, and that the sample's
-per-season distribution tracks the volume table (Pearson ≥ 0.7). Run
-`npm run check:data` to see whether the loaded data is sample or real.
-
----
-
-## Portfolio Case Study
-
-**The product problem.** College football transfer + NIL data is a textbook
-"untrustworthy data" domain: high public interest, real signal on volume, and
-near-zero reliability on dollar figures. A naive dashboard would launder
-estimates into facts. The product bet here is that *trustworthiness itself* is
-the feature — an analyst or fan should always be able to see how much to believe
-a number.
-
-**Data caveats (designed-in, not hidden).** The shipped data is illustrative:
-fictional names, placeholder NIL amounts, and a 268-row representative sample
-(not a census). Rather than bury that, it's surfaced everywhere — a footer
-banner, a page-level `DataDisclaimer` on the money view, a confidence badge on
-every figure, `_meta.is_sample_data: true` in each file, and a whole Methodology
-page. The same honesty rules that protect the sample data are exactly what a real
-ingest must satisfy (see `DATA_SOURCES.md`).
-
-**Engineering choices.**
-- *Strict TypeScript + a pure data layer* so the visualization logic is testable
-  without a browser; charts are thin views over typed view-models.
-- *D3-for-math / React-for-DOM* keeps rendering declarative and debuggable, and
-  the bipartite Sankey transform sidesteps d3-sankey's no-cycles constraint.
-- *Validation in three places* (a script wired to `predev`/`prebuild`, a Vitest
-  test, and runtime-safe data access) so bad data fails fast and loudly.
-- *Replaceability as a constraint*: the only thing standing between sample and
-  real data is four JSON files — the UI never hard-codes a number.
-
-**Roadmap.**
-1. Ingest real transfer + school data (College Football Data API) → flip
-   `players.json` / `schools.json` to real, keep NIL as labeled estimates.
-2. Geographic flow map using the existing `latitude`/`longitude`.
-3. Per-season conference membership (handle realignment).
-4. Confirmed-deal pipeline: official announcements → `confirmed` rows with sources.
-5. Saved/shareable filter states; CSV export with provenance columns.
-
-**Market positioning.** A verified competitive analysis
-([`docs/MARKET_ANALYSIS.md`](docs/MARKET_ANALYSIS.md)) found that incumbents
-(On3, 247Sports) publish proprietary, paywalled NIL estimates that *they* call
-projections — so the unoccupied position is a **free, transparency-first** view
-where every figure is labeled by confidence. That's the wedge this app is built
-around.
-
----
-
-## Scripts
+To rebuild the numbers, use Python 3.12:
 
 ```bash
-npm run dev          # dev server (validates seed first)
-npm run build        # production build (validates seed first)
-npm run start        # serve the production build
-npm run validate     # seed-data integrity check
-npm run test         # Vitest unit suite (58 tests)
-npm run lint         # ESLint (zero warnings)
-npm run generate:seed   # regenerate the deterministic sample data
-npm run check:data      # report SAMPLE vs REAL data status (add -- --require-real to gate)
-npm run screenshots     # regenerate docs/screenshots from a running dev server
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r analytics/requirements.txt
+npm run analytics:build
+npm run analytics:export
+npm run analytics:check
 ```
 
----
+| Command | What it does |
+|---|---|
+| `npm run analytics:build` | Builds and tests every table |
+| `npm run analytics:export` | Writes the site's data from those tables |
+| `npm run analytics:check` | Rechecks the budget test, the forecast, the site's data, and every Explore, school-page and rivals figure |
+| `npm test` | Runs the app's unit tests |
+| `npm run validate` | Checks the site's data files |
+| `npm run check:pages` | Opens every page in Chrome at four widths and checks accessibility, links, keyboard use and errors. Start the app on port 3010 first (`npm run dev -- -p 3010`) |
+| `npm run screenshots` | Retakes the page pictures in `docs/`, also from port 3010 |
+| `npm run clip` | Records the clip above. Needs Chrome and ffmpeg |
 
-## Deployment (Vercel)
+## Where things are
 
-Zero-config — Vercel auto-detects Next.js.
-
-**Option A — Dashboard:** push to GitHub, "New Project" on
-[vercel.com](https://vercel.com), import the repo, accept defaults, Deploy. No
-environment variables to set.
-
-**Option B — CLI:**
-```bash
-npm i -g vercel
-vercel            # preview deploy
-vercel --prod     # production deploy
+```
+analytics/        dbt project: source files, models, tests, test rules, export and check scripts
+app/              pages
+components/       charts and controls (story, rivals, explore, trends, forecast, finding, schools, results, built)
+lib/explore/      Explore's filters, links, calculations and SQL, as plain tested functions
+lib/trends/       averages, views and downloads for Trends
+lib/forecast/     the locked forecast and the what-if arithmetic
+lib/schools/      what each school page shows
+lib/story/        the spot-it game and draw-your-guess, as plain tested functions
+lib/rivals/       pairings, addresses and sport-by-sport comparisons
+lib/data/         typed access to the site's data
+data/real/        the site's data, with its own license
 ```
 
-Build command `next build`, output handled by the Next.js adapter, Node ≥ 20.
-There are **no secrets and no required env vars** (`.env.example` documents this).
-The `prebuild` hook runs seed validation, so a broken dataset fails the deploy
-build rather than shipping.
+Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, Recharts, dbt and DuckDB.
 
----
+To deploy, import the repository into Vercel and accept the defaults. The build fails if the data does not pass validation. Set `NEXT_PUBLIC_SITE_URL` only if you use a custom domain.
 
-## Limitations
+## Who did what
 
-- **Illustrative sample data** — fictional names, placeholder NIL dollars; not
-  for analysis or decisions.
-- The 268 player rows are a *representative sample*, not a census; per-season
-  counts track the volume table but absolute totals ≠ the league-wide figures on
-  the timeline's left axis.
-- No persistence/database; static JSON, prerendered.
-- No geographic map yet (coordinates exist in the schema, unused).
-- Conference membership is pinned to one representative value per school
-  (realignment over time is not modeled).
+John Seals set the questions and the standards: rules before results, a source for every figure, and gaps left as gaps. Claude, an AI model, did most of the research, code and drafting to that brief. The site itself runs no AI.
 
----
+## License and credits
 
-## Loading real data
-
-Swapping the four JSON files in `data/seed/` is the only change needed. See
-[`docs/REAL_DATA_IMPORT.md`](docs/REAL_DATA_IMPORT.md) for the step-by-step
-workflow and [`DATA_SOURCES.md`](DATA_SOURCES.md) for the field schema,
-recommended sources, confidence rules, and what cannot be verified.
-
-[`DATA_SOURCES.md`](DATA_SOURCES.md) includes a **verified source evaluation
-(2026-06-16)** from a deep-research + adversarial-fact-check pass. The short
-version: **[CollegeFootballData (CFBD)](https://collegefootballdata.com/)** is
-the one free, key-based, ingestible source for transfers + schools + transfer
-volume (free tier, or 3k calls/mo with an `.edu` email), and **[Opendorse's "NIL
-at 3" report](https://biz.opendorse.com/)** supplies citable market-size
-estimates. On3, 247Sports, and Sports-Reference are **off-limits to scrape or
-republish** per their Terms — usable only as manually-cited `estimated`-tier
-references. Player-level NIL dollars for private deals stay `estimated`/`unknown`
-by design.
+The code is under the [MIT License](LICENSE). The data in `data/real/` and `analytics/seeds/` is not. It is for noncommercial use only, with credit to its sources, which are listed in [`data/real/README.md`](data/real/README.md).

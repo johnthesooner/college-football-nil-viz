@@ -21,7 +21,7 @@ export function StatCard({ label, value, caption, icon: Icon, badge, className }
         {Icon && <Icon className="h-4 w-4 text-accent" aria-hidden />}
       </div>
       <div className="mt-2 flex items-baseline gap-2">
-        <span className="text-2xl font-bold text-accent">{value}</span>
+        <span className="font-display text-4xl font-bold leading-none tabular-nums text-accent">{value}</span>
       </div>
       {badge && <div className="mt-2">{badge}</div>}
       {caption && <p className="mt-2 text-xs leading-relaxed text-muted">{caption}</p>}
