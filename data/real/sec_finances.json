@@ -483,8 +483,7 @@
       "sec_schools_compared": 14,
       "ncaa_report_growth": 0.4928,
       "score_before": 79.5,
-      "score_2021_25": 44.4,
-      "score_2025_26": 67.5
+      "score_2021_25": 44.4
     },
     {
       "sport": "Men's basketball",
@@ -495,8 +494,7 @@
       "sec_schools_compared": 14,
       "ncaa_report_growth": 0.3577,
       "score_before": 41.7,
-      "score_2021_25": 6.2,
-      "score_2025_26": 0.0
+      "score_2021_25": 6.2
     },
     {
       "sport": "Women's basketball",
@@ -507,8 +505,7 @@
       "sec_schools_compared": 14,
       "ncaa_report_growth": 0.2827,
       "score_before": 8.3,
-      "score_2021_25": 53.5,
-      "score_2025_26": 64.0
+      "score_2021_25": 53.5
     },
     {
       "sport": "Baseball",
@@ -519,8 +516,7 @@
       "sec_schools_compared": 14,
       "ncaa_report_growth": 0.8151,
       "score_before": 16.7,
-      "score_2021_25": 56.9,
-      "score_2025_26": 100.0
+      "score_2021_25": 56.9
     },
     {
       "sport": "Softball",
@@ -531,8 +527,7 @@
       "sec_schools_compared": 14,
       "ncaa_report_growth": 0.7673,
       "score_before": 91.0,
-      "score_2021_25": 95.8,
-      "score_2025_26": 64.0
+      "score_2021_25": 95.8
     },
     {
       "sport": "Women's gymnastics",
@@ -543,8 +538,7 @@
       "sec_schools_compared": 8,
       "ncaa_report_growth": null,
       "score_before": 93.3,
-      "score_2021_25": 93.6,
-      "score_2025_26": 100.0
+      "score_2021_25": 93.6
     },
     {
       "sport": "Men's gymnastics",
@@ -555,8 +549,7 @@
       "sec_schools_compared": 0,
       "ncaa_report_growth": null,
       "score_before": 93.3,
-      "score_2021_25": 83.8,
-      "score_2025_26": 90.0
+      "score_2021_25": 83.8
     },
     {
       "sport": "Golf (2 teams)",
@@ -567,8 +560,7 @@
       "sec_schools_compared": 14,
       "ncaa_report_growth": 0.0745,
       "score_before": 63.4,
-      "score_2021_25": 46.7,
-      "score_2025_26": 44.8
+      "score_2021_25": 46.7
     },
     {
       "sport": "Tennis (2 teams)",
@@ -579,8 +571,7 @@
       "sec_schools_compared": 13,
       "ncaa_report_growth": 0.4382,
       "score_before": 39.8,
-      "score_2021_25": 56.8,
-      "score_2025_26": 64.0
+      "score_2021_25": 56.8
     },
     {
       "sport": "Track and cross country (6 teams)",
@@ -591,8 +582,7 @@
       "sec_schools_compared": 14,
       "ncaa_report_growth": -0.3861,
       "score_before": 14.4,
-      "score_2021_25": 34.2,
-      "score_2025_26": 30.6
+      "score_2021_25": 34.2
     },
     {
       "sport": "Wrestling",
@@ -603,8 +593,7 @@
       "sec_schools_compared": 1,
       "ncaa_report_growth": 0.0601,
       "score_before": 38.2,
-      "score_2021_25": 41.1,
-      "score_2025_26": 44.0
+      "score_2021_25": 41.1
     },
     {
       "sport": "Soccer",
@@ -615,8 +604,7 @@
       "sec_schools_compared": 14,
       "ncaa_report_growth": 0.494,
       "score_before": 0.0,
-      "score_2021_25": 0.0,
-      "score_2025_26": 0.0
+      "score_2021_25": 0.0
     },
     {
       "sport": "Volleyball",
@@ -627,8 +615,7 @@
       "sec_schools_compared": 14,
       "ncaa_report_growth": 0.1488,
       "score_before": 0.0,
-      "score_2021_25": 12.5,
-      "score_2025_26": 0.0
+      "score_2021_25": 12.5
     },
     {
       "sport": "Rowing",
@@ -639,8 +626,7 @@
       "sec_schools_compared": 3,
       "ncaa_report_growth": 0.1836,
       "score_before": 0.0,
-      "score_2021_25": 0.0,
-      "score_2025_26": 0.0
+      "score_2021_25": 0.0
     }
   ],
   "ou_sources": [

@@ -113,3 +113,18 @@ export function joinWords(items: string[]): string {
   if (items.length < 2) return items.join("");
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
+
+/** 33352556 -> "$33.4M" */
+export function formatMillions(value: number): string {
+  return `$${(value / 1e6).toFixed(1)}M`;
+}
+
+/** 0.523 -> "52%" */
+export function formatPercent(share: number): string {
+  return `${Math.round(share * 100)}%`;
+}
+
+/** "2026-12-24" -> "December 24, 2026" */
+export function formatLongDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+}

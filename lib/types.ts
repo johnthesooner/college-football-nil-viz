@@ -186,7 +186,6 @@ export interface OUSport {
   ncaa_report_growth: number | null;
   score_before: number; // Directors' Cup points: 100 = title, 0 = did not qualify
   score_2021_25: number;
-  score_2025_26: number;
 }
 
 /** Spending index, 2018-19 = 100. */

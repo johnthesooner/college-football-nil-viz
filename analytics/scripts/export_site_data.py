@@ -92,7 +92,52 @@ def explore(db):
     }
 
 
-FILES = {"explore.json": explore}
+def cost_lines(db):
+    """The two general cost groups and the athlete-pay line at each public school, and the jump test."""
+    years = [r["fiscal_year"] for r in rows(db, "select distinct fiscal_year from marts.fct_school_cost_lines order by 1")]
+    columns = {
+        "facilities": "facilities_usd",
+        "other": "other_usd",
+        "athlete_pay": "athlete_pay_usd",
+        "rise_share": "round(largest_rise_share, 6)",
+    }
+    schools = {}
+    for r in rows(
+        db,
+        f"""
+        select school, in_jump_test, {", ".join(f"{sql} as {name}" for name, sql in columns.items())}
+        from marts.fct_school_cost_lines
+        order by school, fiscal_year
+        """,
+    ):
+        school = schools.setdefault(
+            r["school"],
+            {"school": r["school"], "in_jump_test": r["in_jump_test"], **{name: [] for name in columns}},
+        )
+        for name in columns:
+            school[name].append(r[name])
+    return {
+        "years": years,
+        "schools": list(schools.values()),
+        # One row per cutoff. The slider on the Finding page picks a row; it calculates nothing.
+        "jump_test": rows(
+            db,
+            """
+            select
+                cutoff,
+                is_rule_set_in_advance,
+                [jumps_fy2020, jumps_fy2021, jumps_fy2022, jumps_fy2023, jumps_fy2024, jumps_fy2025] as jumps,
+                prior_average,
+                round(ratio, 4) as ratio,
+                pattern_holds
+            from marts.mart_jump_test
+            order by cutoff
+            """,
+        ),
+    }
+
+
+FILES = {"explore.json": explore, "cost_lines.json": cost_lines}
 
 
 def render(value):

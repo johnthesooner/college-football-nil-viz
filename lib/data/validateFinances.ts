@@ -61,7 +61,7 @@ export function collectFinanceErrors(file: SecFinancesFile): string[] {
   for (const ref of file.ou_sources) checkSource("ou_sources", ref);
   for (const s of sports) {
     if (s.spending_2018_19 <= 0 || s.spending_2024_25 <= 0) errors.push(`${s.sport}: spending must be positive`);
-    if ([s.score_before, s.score_2021_25, s.score_2025_26].some((x) => x < 0 || x > 100)) {
+    if ([s.score_before, s.score_2021_25].some((x) => x < 0 || x > 100)) {
       errors.push(`${s.sport}: NCAA score must be 0 to 100`);
     }
     // A median of one or two schools is not a median worth showing.
