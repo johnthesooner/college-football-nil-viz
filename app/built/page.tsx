@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Boxes, FlaskConical, GitCommitHorizontal, ListChecks } from "lucide-react";
 import { ChecksCard } from "@/components/built/ChecksCard";
 import { ModelMap } from "@/components/built/ModelMap";
@@ -37,7 +38,7 @@ const STEPS = [
   {
     icon: GitCommitHorizontal,
     title: "One command rechecks it all",
-    text: "It runs every query Explore can show, recalculates those figures and the forecast a second way, and fails if one differs. GitHub is set to run it on each change.",
+    text: "It runs every query Explore can show, recalculates those figures, the school and rivals pages and the forecast a second way, and fails if one differs. GitHub is set to run it on each change.",
   },
 ];
 
@@ -108,7 +109,11 @@ export default function BuiltPage() {
           <p className="mt-3 text-sm leading-relaxed text-text-secondary">
             The Oklahoma findings were run on both reports. Their direction held, but their size did not. The budget
             test uses federal figures only. Leaving out any one school moves its correlation no further than{" "}
-            {school.lowest.toFixed(2)} to {school.highest.toFixed(2)}. Auburn, Florida and Vanderbilt have no NCAA
+            {school.lowest.toFixed(2)} to {school.highest.toFixed(2)}.{" "}
+            <Link href="/results" className="font-medium text-accent underline-offset-2 hover:underline">
+              See the budget test
+            </Link>
+            . Auburn, Florida and Vanderbilt have no NCAA
             figures by sport to compare.
           </p>
         </Card>

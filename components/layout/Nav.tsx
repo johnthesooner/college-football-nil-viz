@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { href: "/", label: "Finding" },
   { href: "/schools", label: "Schools" },
+  { href: "/rivals", label: "Rivals" },
   { href: "/explore", label: "Explore" },
   { href: "/trends", label: "Trends" },
   { href: "/forecast", label: "Forecast" },
-  { href: "/results", label: "Budget vs. results" },
   { href: "/built", label: "How it was built" },
 ];
 

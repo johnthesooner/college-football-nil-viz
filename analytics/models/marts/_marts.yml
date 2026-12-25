@@ -426,8 +426,8 @@ exposures:
   - name: finding_page
     label: The finding
     type: dashboard
-    description: The documented amounts, each school's jumps by year, the jump test, and a longer history of jumps.
-    depends_on: [ref('fct_school_records'), ref('school_sources'), ref('fct_school_cost_lines'), ref('mart_jump_history'), ref('mart_jump_test'), ref('mart_jump_test_side_checks'), ref('mart_unassigned_jumps')]
+    description: The documented amounts, the spot-it game, the jump test, draw your guess, and each school's jumps by year.
+    depends_on: [ref('fct_school_records'), ref('school_sources'), ref('fct_school_cost_lines'), ref('mart_jump_history'), ref('mart_jump_test'), ref('mart_jump_test_side_checks'), ref('mart_unassigned_jumps'), ref('mart_trends')]
     owner: {name: John Seals}
   - name: explore_page
     label: Explore
@@ -458,6 +458,12 @@ exposures:
     type: dashboard
     description: One page per school, with its cost lines and every team's rank.
     depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('fct_school_records'), ref('school_sources'), ref('fct_school_cost_lines'), ref('mart_budget_test_teams'), ref('stg_federal__school_totals'), ref('stg_bls__school_year_prices'), ref('report_agreement_by_school')]
+    owner: {name: John Seals}
+  - name: rivals_page
+    label: Rivals
+    type: dashboard
+    description: Any two schools side by side, sport by sport.
+    depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('stg_federal__school_totals'), ref('fct_school_records'), ref('fct_school_cost_lines')]
     owner: {name: John Seals}
   - name: trends_page
     label: Trends

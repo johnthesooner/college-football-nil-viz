@@ -21,6 +21,10 @@ const PAGES = [
   "/schools",
   ...["alabama", "arkansas", "auburn", "florida", "georgia", "kentucky", "lsu", "mississippi-state"].map((s) => `/schools/${s}`),
   ...["missouri", "oklahoma", "ole-miss", "south-carolina", "tennessee", "texas", "texas-am", "vanderbilt"].map((s) => `/schools/${s}`),
+  "/rivals",
+  "/rivals/alabama-auburn",
+  "/rivals/texas-texas-am",
+  "/rivals/georgia-vanderbilt",
   "/trends",
   "/trends?team=basketball-women&money=revenue&school=lsu&dollars=reported",
   "/forecast",
@@ -30,6 +34,46 @@ const PAGES = [
   "/oklahoma",
 ];
 const WIDTHS = [375, 768, 1280, 1920];
+
+async function runAxe(page, where) {
+  const violations = await page.evaluate(async () => {
+    const result = await window.axe.run(
+      { exclude: ["nextjs-portal"] },
+      { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] },
+    );
+    return result.violations.map((v) => `${v.id} (${v.nodes.length}): ${v.nodes[0].target.join(" ")}`);
+  });
+  for (const v of violations) problems.push(`${where}: ${v}`);
+}
+
+/** Turn the $0 over, finish the game and reveal the line, checking each state the reader can reach. */
+async function playFrontPage(page, where) {
+  const press = async (text) => {
+    const found = await page.evaluate((t) => {
+      const button = [...document.querySelectorAll("button")].find((b) => b.textContent.trim().startsWith(t));
+      button?.click();
+      return Boolean(button);
+    }, text);
+    if (!found) problems.push(`${where}: no "${text}" button`);
+    await new Promise((r) => setTimeout(r, 500)); // let the turn finish
+  };
+  await press("Oklahoma");
+  await page.focus("input[aria-valuetext^='$']");
+  await page.keyboard.press("ArrowRight");
+  await press("Show the real line");
+  await press("It's School B");
+  await runAxe(page, `${where}, round 1 answered`);
+  await press("Next round");
+  await press("It's School A");
+  await press("Next round");
+  await press("It's School C");
+  await press("See your score");
+  await runAxe(page, `${where}, score shown`);
+  const extra = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  if (extra > 0) problems.push(`${where}: scrolls sideways by ${extra}px after playing`);
+}
 
 const browser = await puppeteer.launch({ executablePath: CHROME_PATH, headless: "new", args: ["--no-sandbox"] });
 const problems = [];
@@ -55,14 +99,8 @@ for (const path of PAGES) {
     if (extra > 0) problems.push(`${where}: scrolls sideways by ${extra}px`);
 
     await page.addScriptTag({ path: AXE });
-    const violations = await page.evaluate(async () => {
-      const result = await window.axe.run(
-        { exclude: ["nextjs-portal"] },
-        { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] },
-      );
-      return result.violations.map((v) => `${v.id} (${v.nodes.length}): ${v.nodes[0].target.join(" ")}`);
-    });
-    for (const v of violations) problems.push(`${where}: ${v}`);
+    await runAxe(page, where);
+    if (path === "/") await playFrontPage(page, where);
 
     for (const href of await page.$$eval("a[href^='/']", (a) => a.map((x) => x.getAttribute("href")))) links.add(href);
     await page.close();
@@ -77,7 +115,7 @@ for (const href of links) {
 }
 
 // Tab through each main page. Every visible control must take focus.
-for (const path of ["/", "/schools/georgia", "/explore", "/trends", "/forecast", "/results", "/built"]) {
+for (const path of ["/", "/schools/georgia", "/rivals", "/explore", "/trends", "/forecast", "/results", "/built"]) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(BASE_URL + path, { waitUntil: "networkidle2" });

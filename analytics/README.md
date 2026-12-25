@@ -24,7 +24,7 @@ The warehouse is one local file, `analytics/warehouse.duckdb`. It is not committ
 | `models/marts/` | Final tables, which the export reads |
 | `tests/` | Rules for whole tables, such as team spending plus unassigned costs equals the school's total |
 | `protocol/` | The rules and results of both tests, and the rules for the forecast. The budget test's and the forecast's rules were committed before their results. The cost-line test's were not |
-| `scripts/` | The export, the forecast, and five checks. Three recalculate figures from the source files without using the SQL, and `check_forecast.py` recalculates the forecast in SQL |
+| `scripts/` | The export, the forecast, and six checks. Four recalculate figures from the source files without using the SQL, and `check_forecast.py` recalculates the forecast in SQL |
 
 ## Things to know about the data
 

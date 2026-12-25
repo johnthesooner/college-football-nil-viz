@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sitemap from "@/app/sitemap";
+import { PAIR_SLUGS } from "@/lib/rivals/rivals";
 import { SCHOOL_SLUGS } from "@/lib/schools/school";
 import nextConfig from "@/next.config";
 
@@ -14,8 +15,9 @@ const sources = (dir: string): string[] =>
     .map((f) => join(dir, f));
 
 const SCHOOL_PAGES = SCHOOL_SLUGS.map((s) => `/schools/${s}`);
+const PAIR_PAGES = PAIR_SLUGS.map((s) => `/rivals/${s}`);
 const isPage = (path: string): boolean =>
-  SCHOOL_PAGES.includes(path) || existsSync(join(ROOT, "app", path, "page.tsx"));
+  [...SCHOOL_PAGES, ...PAIR_PAGES].includes(path) || existsSync(join(ROOT, "app", path, "page.tsx"));
 
 /** Internal addresses in a file, from href="/x" and href: "/x", without the #part. */
 const internalLinks = (file: string): string[] =>
@@ -49,7 +51,7 @@ describe("pages", () => {
     const pages = sources("app")
       .filter((f) => f.endsWith("page.tsx"))
       .map((f) => f.replace(/^app/, "").replace(/\/?page\.tsx$/, "") || "/")
-      .flatMap((path) => (path === "/schools/[slug]" ? SCHOOL_PAGES : [path]));
+      .flatMap((path) => (path === "/schools/[slug]" ? SCHOOL_PAGES : path === "/rivals/[pair]" ? PAIR_PAGES : [path]));
     expect(sitemap().map((p) => new URL(p.url).pathname).sort()).toEqual(pages.sort());
   });
 
