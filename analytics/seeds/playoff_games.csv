@@ -1,0 +1,9 @@
+game_key,round,bowl,game_date,team_1,score_1,team_2,score_2,overtimes,source_name,source_url,checked_on
+first-byu-indiana,First round,,2026-12-18,BYU,31,Indiana,21,0,ESPN,https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3,2026-12-25
+first-texas-boise-state,First round,,2026-12-19,Texas,44,Boise State,18,0,ESPN,https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3,2026-12-25
+first-iowa-tennessee,First round,,2026-12-19,Iowa,25,Tennessee,24,0,ESPN,https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3,2026-12-25
+first-miami-texas-tech,First round,,2026-12-19,Miami,35,Texas Tech,33,2,ESPN,https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3,2026-12-25
+quarter-miami-utah,Quarterfinal,Fiesta Bowl,2026-12-30,Miami,,Utah,,,ESPN,https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3,2026-12-25
+quarter-iowa-notre-dame,Quarterfinal,Cotton Bowl,2027-01-01,Iowa,,Notre Dame,,,ESPN,https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3,2026-12-25
+quarter-byu-georgia,Quarterfinal,Peach Bowl,2027-01-01,BYU,,Georgia,,,ESPN,https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3,2026-12-25
+quarter-texas-wake-forest,Quarterfinal,Rose Bowl,2027-01-01,Texas,,Wake Forest,,,ESPN,https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3,2026-12-25

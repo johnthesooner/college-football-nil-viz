@@ -406,7 +406,72 @@ models:
       - {name: error, data_type: double, description: "Distance from the middle to the real figure, in logs"}
       - {name: inside, data_type: boolean, description: Whether the real figure landed inside the range}
 
+  - name: mart_playoff_teams
+    description: >
+      The 12 teams in the 2026-27 College Football Playoff, with the football spending each reported for
+      2024-25 and its rank among the FBS programs in the federal file.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: team
+        data_type: varchar
+        description: Team name
+        data_tests: [not_null, unique]
+      - {name: seed, data_type: integer, description: Playoff seed}
+      - {name: season, data_type: varchar, description: School year of the spending}
+      - name: spending_usd
+        data_type: bigint
+        description: Football spending the school reported
+        data_tests: [not_null]
+      - {name: spending_rank, data_type: integer, description: "Rank among FBS programs in the file, highest first"}
+      - {name: programs, data_type: integer, description: FBS programs in the file}
+      - {name: median_spending_usd, data_type: bigint, description: Median FBS program's football spending}
+
+  - name: mart_playoff_games
+    description: >
+      Each playoff game with the bigger football budget first, and whether it won. The budgets are from
+      two seasons before the games.
+    config: {contract: {enforced: true}}
+    columns:
+      - name: game_key
+        data_type: varchar
+        description: Round and teams
+        data_tests: [not_null, unique]
+      - {name: round, data_type: varchar, description: Round}
+      - {name: round_number, data_type: integer, description: Order of the round}
+      - {name: bowl, data_type: varchar, description: "Bowl name, where there is one"}
+      - {name: game_date, data_type: date, description: Date of the game}
+      - {name: bigger_team, data_type: varchar, description: Team that reported more football spending}
+      - {name: bigger_spending_usd, data_type: bigint, description: What it reported}
+      - {name: bigger_score, data_type: integer, description: Its points. Empty until played}
+      - {name: smaller_team, data_type: varchar, description: Team that reported less}
+      - {name: smaller_spending_usd, data_type: bigint, description: What it reported}
+      - {name: smaller_score, data_type: integer, description: Its points. Empty until played}
+      - {name: spending_ratio, data_type: double, description: Bigger budget divided by the smaller}
+      - {name: bigger_won, data_type: boolean, description: Whether the bigger budget won. Empty until played}
+      - {name: overtimes, data_type: integer, description: Overtime periods}
+      - {name: source_name, data_type: varchar, description: Where the score was read}
+      - {name: source_url, data_type: varchar, description: Link to it}
+      - {name: checked_on, data_type: date, description: When it was read}
+
 unit_tests:
+  - name: an_upset_counts_against_the_bigger_budget
+    description: The bigger budget is named first whichever way a game is entered, and an unplayed game has no winner.
+    model: mart_playoff_games
+    given:
+      - input: ref('playoff_games')
+        rows:
+          - {game_key: "upset", round: "First round", team_1: "Small", score_1: 25, team_2: "Big", score_2: 24}
+          - {game_key: "expected", round: "First round", team_1: "Small", score_1: 7, team_2: "Big", score_2: 31}
+          - {game_key: "unplayed", round: "Quarterfinal", team_1: "Big", score_1: null, team_2: "Small", score_2: null}
+      - input: ref('mart_playoff_teams')
+        rows:
+          - {team: "Big", spending_usd: 90}
+          - {team: "Small", spending_usd: 45}
+    expect:
+      rows:
+        - {game_key: "upset", round_number: 1, bigger_team: "Big", bigger_score: 24, smaller_team: "Small", smaller_score: 25, spending_ratio: 2.0, bigger_won: false}
+        - {game_key: "expected", round_number: 1, bigger_team: "Big", bigger_score: 31, smaller_team: "Small", smaller_score: 7, spending_ratio: 2.0, bigger_won: true}
+        - {game_key: "unplayed", round_number: 2, bigger_team: "Big", bigger_score: null, smaller_team: "Small", smaller_score: null, spending_ratio: 2.0, bigger_won: null}
   - name: a_rise_is_measured_against_last_years_total
     description: A $5 rise at a school that spent $100 the year before is 5%, whatever it spent this year.
     model: fct_school_cost_lines
@@ -464,6 +529,12 @@ exposures:
     type: dashboard
     description: Any two schools side by side, sport by sport.
     depends_on: [ref('fct_team_seasons'), ref('int_sports'), ref('stg_federal__school_totals'), ref('fct_school_records'), ref('fct_school_cost_lines')]
+    owner: {name: John Seals}
+  - name: playoff_page
+    label: Playoff budgets
+    type: dashboard
+    description: Football budgets of the 12 playoff teams, and how often the bigger one has won.
+    depends_on: [ref('mart_playoff_teams'), ref('mart_playoff_games')]
     owner: {name: John Seals}
   - name: trends_page
     label: Trends

@@ -184,3 +184,52 @@ seeds:
         data_tests: [not_null, unique]
       - name: source_url
         data_tests: [not_null]
+
+  - name: raw_federal_fbs_football
+    description: >
+      Football spending in 2024-25 at every school listed in the top division (FBS), from the U.S.
+      Department of Education's Equity in Athletics file. School names are as published. The service
+      academies don't file, and a few schools are listed under another division.
+    config:
+      column_types: {spending_total: bigint}
+    columns:
+      - name: federal_name
+        data_tests: [not_null, unique]
+
+  - name: playoff_teams
+    description: The 12 teams in the 2026-27 College Football Playoff, with the name each uses in the federal file.
+    config:
+      column_types: {seed: integer}
+    columns:
+      - name: team
+        data_tests: [not_null, unique]
+      - name: federal_name
+        data_tests:
+          - unique
+          - relationships:
+              arguments: {to: ref('raw_federal_fbs_football'), field: federal_name}
+
+  - name: playoff_games
+    description: >
+      Playoff games and scores, entered by hand from the page named in each row. Scores are empty until
+      a game is played. To update the page, fill in the scores, add the next games, change checked_on,
+      then run analytics:build and analytics:export.
+    config:
+      column_types: {game_date: date, score_1: integer, score_2: integer, overtimes: integer, checked_on: date}
+    columns:
+      - name: game_key
+        data_tests: [not_null, unique]
+      - name: round
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["First round", "Quarterfinal", "Semifinal", "Final"]}
+      - name: team_1
+        data_tests:
+          - relationships:
+              arguments: {to: ref('playoff_teams'), field: team}
+      - name: team_2
+        data_tests:
+          - relationships:
+              arguments: {to: ref('playoff_teams'), field: team}
+      - name: source_url
+        data_tests: [not_null]

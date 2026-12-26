@@ -45,8 +45,8 @@ describe("the model map", () => {
   });
 
   it("matches the numbers written in the README and on the page", () => {
-    expect(MODEL_NODES.filter((n) => n.sql !== null)).toHaveLength(30);
-    expect(TEST_COUNT).toBe(129);
+    expect(MODEL_NODES.filter((n) => n.sql !== null)).toHaveLength(33);
+    expect(TEST_COUNT).toBe(152);
     expect(node("stg_federal__school_totals").rows).toBe(112);
     const disagree = REPORT_AGREEMENT.filter((r) => r.sports_within_1_percent < r.sports_compared / 2);
     expect(disagree.map((r) => r.school)).toEqual(["Kentucky", "Oklahoma", "Tennessee", "Texas"]);

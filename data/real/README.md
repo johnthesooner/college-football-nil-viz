@@ -11,6 +11,7 @@ The data behind the site.
 | `trends.json` | Trends and Forecast | The same script |
 | `viewers.json` | Trends | The same script |
 | `forecast.json` | Forecast | The same script, from the locked forecast |
+| `playoff.json` | Playoff budgets | The same script |
 | `model_map.json` | How it was built | The same script, from dbt's own output |
 | `sec_finances.json` | Oklahoma, the limits and the second check | A script in the study, from its workbook. The study is not in this repository |
 
@@ -23,6 +24,7 @@ Do not edit any of them by hand.
 - U.S. Department of Education, Equity in Athletics, https://ope.ed.gov/athletics/
 - NACDA, Directors' Cup standings, https://nacda.com/ (only averages calculated for this project, not the standings)
 - U.S. Bureau of Labor Statistics, consumer prices, https://www.bls.gov/cpi/
+- Playoff scores: ESPN
 - Title-game viewers: the network or publication named beside each figure in `viewers.json`
 
 ## What is in `sec_finances.json`

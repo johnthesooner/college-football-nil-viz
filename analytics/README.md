@@ -1,6 +1,6 @@
 # The dbt project
 
-Everything the charts on Finding, Schools, Explore, Trends, Forecast and Budget vs. results show is built here, on DuckDB. The site's [How it was built](../app/built/page.tsx) page is a clickable version of this project.
+Everything the charts on Finding, Schools, Rivals, Playoff budgets, Explore, Trends, Forecast and Budget vs. results show is built here, on DuckDB. The site's [How it was built](../app/built/page.tsx) page is a clickable version of this project.
 
 ## Build it
 
@@ -24,7 +24,7 @@ The warehouse is one local file, `analytics/warehouse.duckdb`. It is not committ
 | `models/marts/` | Final tables, which the export reads |
 | `tests/` | Rules for whole tables, such as team spending plus unassigned costs equals the school's total |
 | `protocol/` | The rules and results of both tests, and the rules for the forecast. The budget test's and the forecast's rules were committed before their results. The cost-line test's were not |
-| `scripts/` | The export, the forecast, and six checks. Four recalculate figures from the source files without using the SQL, and `check_forecast.py` recalculates the forecast in SQL |
+| `scripts/` | The export, the forecast, and seven checks. Five recalculate figures from the source files without using the SQL, and `check_forecast.py` recalculates the forecast in SQL |
 
 ## Things to know about the data
 
@@ -39,5 +39,7 @@ The warehouse is one local file, `analytics/warehouse.duckdb`. It is not committ
 The SQL has been run only on DuckDB. It has not been tested on Snowflake or BigQuery.
 
 ## Updating
+
+**After each playoff round:** fill in the scores in `seeds/playoff_games.csv`, add the next games, and change `checked_on`. Then build, export, and run the checks. A test fails if a team plays on after losing.
 
 Fiscal 2026 filings are due January 15, 2027. Replace the source files, build, export, and run the checks. The budget test and the locked forecast stay as they were run. Compare the 2025-26 federal figures with `forecast_locked.csv`. A new test or forecast needs new rules, written first.
