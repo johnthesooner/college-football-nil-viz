@@ -460,6 +460,33 @@ def model_map(db):
     }
 
 
+def playoff(db):
+    """The 12 playoff teams' football budgets, and each game with the bigger budget first."""
+    return {
+        "teams": rows(
+            db,
+            """
+            select team, seed, season, spending_usd as spending, spending_rank as rank, programs, median_spending_usd as median
+            from marts.mart_playoff_teams
+            order by spending_usd desc
+            """,
+        ),
+        "games": rows(
+            db,
+            """
+            select
+                game_key as key, round, bowl, cast(game_date as varchar) as date,
+                bigger_team, bigger_spending_usd as bigger_spending, bigger_score,
+                smaller_team, smaller_spending_usd as smaller_spending, smaller_score,
+                round(spending_ratio, 4) as ratio, bigger_won, overtimes,
+                source_name, source_url, cast(checked_on as varchar) as checked_on
+            from marts.mart_playoff_games
+            order by round_number, game_date, spending_ratio desc
+            """,
+        ),
+    }
+
+
 def comment(sql):
     """The plain-English note at the top of a test."""
     lines = []
@@ -478,6 +505,7 @@ FILES = {
     "trends.json": trends,
     "viewers.json": viewers,
     "forecast.json": forecast,
+    "playoff.json": playoff,
     "model_map.json": model_map,
 }
 

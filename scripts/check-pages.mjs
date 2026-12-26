@@ -15,6 +15,8 @@ const CHROME_PATH =
 const AXE = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 const PAGES = [
   "/",
+  "/play",
+  "/playoff",
   "/explore",
   "/explore?sport=all&measure=growth&schools=tennessee,oklahoma&dollars=2025",
   "/explore?sport=bowling-women&measure=revenue&schools=",
@@ -46,8 +48,8 @@ async function runAxe(page, where) {
   for (const v of violations) problems.push(`${where}: ${v}`);
 }
 
-/** Turn the $0 over, finish the game and reveal the line, checking each state the reader can reach. */
-async function playFrontPage(page, where) {
+/** Finish the game, and on the front page turn the $0 over and reveal the line, checking each state. */
+async function play(page, where, whole) {
   const press = async (text) => {
     const found = await page.evaluate((t) => {
       const button = [...document.querySelectorAll("button")].find((b) => b.textContent.trim().startsWith(t));
@@ -57,10 +59,12 @@ async function playFrontPage(page, where) {
     if (!found) problems.push(`${where}: no "${text}" button`);
     await new Promise((r) => setTimeout(r, 500)); // let the turn finish
   };
-  await press("Oklahoma");
-  await page.focus("input[aria-valuetext^='$']");
-  await page.keyboard.press("ArrowRight");
-  await press("Show the real line");
+  if (whole) {
+    await press("Oklahoma");
+    await page.focus("input[aria-valuetext^='$']");
+    await page.keyboard.press("ArrowRight");
+    await press("Show the real line");
+  }
   await press("It's School B");
   await runAxe(page, `${where}, round 1 answered`);
   await press("Next round");
@@ -100,7 +104,7 @@ for (const path of PAGES) {
 
     await page.addScriptTag({ path: AXE });
     await runAxe(page, where);
-    if (path === "/") await playFrontPage(page, where);
+    if (path === "/" || path === "/play") await play(page, where, path === "/");
 
     for (const href of await page.$$eval("a[href^='/']", (a) => a.map((x) => x.getAttribute("href")))) links.add(href);
     await page.close();
@@ -115,7 +119,7 @@ for (const href of links) {
 }
 
 // Tab through each main page. Every visible control must take focus.
-for (const path of ["/", "/schools/georgia", "/rivals", "/explore", "/trends", "/forecast", "/results", "/built"]) {
+for (const path of ["/", "/play", "/playoff", "/schools/georgia", "/rivals", "/explore", "/trends", "/forecast", "/results", "/built"]) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(BASE_URL + path, { waitUntil: "networkidle2" });

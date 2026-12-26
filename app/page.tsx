@@ -16,6 +16,7 @@ import { getEarlierJumps, getNearMiss, JUMP_HISTORY, JUMP_RULE } from "@/lib/dat
 import { getCaveats, getDocumentedMoney, getFinancesMeta, getFinanceSummary, getRise, getSchoolFinances, MONEY_KIND } from "@/lib/data/finances";
 import { SCHOOLS } from "@/lib/explore/data";
 import { schoolSlug } from "@/lib/explore/view";
+import { describeCount } from "@/lib/playoff/playoff";
 import { SITE } from "@/lib/site";
 import { getRounds } from "@/lib/story/rounds";
 import { formatLongDate, formatMillions, formatPercent, joinWords, lowerFirst } from "@/lib/utils";
@@ -65,6 +66,19 @@ export default function HomePage() {
         </div>
       </div>
 
+      <Link
+        href="/playoff"
+        className="group mb-12 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-l-4 border-accent bg-surface px-5 py-4 transition-colors hover:bg-surface-2"
+      >
+        <span className="text-base leading-relaxed text-text-primary">
+          {describeCount()}
+        </span>
+        <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent">
+          See every matchup
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </span>
+      </Link>
+
       <Chapter
         id="game"
         title="Can you spot the NIL money?"
@@ -87,6 +101,7 @@ export default function HomePage() {
       </Chapter>
 
       <Chapter
+        id="draw"
         title="How much has team spending grown? Draw it"
         lead="NIL is the newest cost, but budgets were climbing long before it. Drag across the chart to draw what you think the average Southeastern Conference (SEC) school spent on its teams, then see the real line."
       >

@@ -1,0 +1,26 @@
+{
+"teams": [
+  {"team":"Notre Dame","seed":3,"season":"2024-25","spending":93255797,"rank":1,"programs":128,"median":32584001},
+  {"team":"Miami","seed":7,"season":"2024-25","spending":88117956,"rank":3,"programs":128,"median":32584001},
+  {"team":"Georgia","seed":1,"season":"2024-25","spending":71107704,"rank":11,"programs":128,"median":32584001},
+  {"team":"Texas","seed":5,"season":"2024-25","spending":70405628,"rank":13,"programs":128,"median":32584001},
+  {"team":"Tennessee","seed":6,"season":"2024-25","spending":61240437,"rank":17,"programs":128,"median":32584001},
+  {"team":"Iowa","seed":11,"season":"2024-25","spending":50894414,"rank":26,"programs":128,"median":32584001},
+  {"team":"Indiana","seed":9,"season":"2024-25","spending":50207544,"rank":29,"programs":128,"median":32584001},
+  {"team":"BYU","seed":8,"season":"2024-25","spending":44561032,"rank":39,"programs":128,"median":32584001},
+  {"team":"Utah","seed":2,"season":"2024-25","spending":41410554,"rank":45,"programs":128,"median":32584001},
+  {"team":"Texas Tech","seed":10,"season":"2024-25","spending":39745662,"rank":50,"programs":128,"median":32584001},
+  {"team":"Wake Forest","seed":4,"season":"2024-25","spending":39399925,"rank":51,"programs":128,"median":32584001},
+  {"team":"Boise State","seed":12,"season":"2024-25","spending":25752831,"rank":70,"programs":128,"median":32584001}
+],
+"games": [
+  {"key":"first-byu-indiana","round":"First round","bowl":null,"date":"2026-12-18","bigger_team":"Indiana","bigger_spending":50207544,"bigger_score":21,"smaller_team":"BYU","smaller_spending":44561032,"smaller_score":31,"ratio":1.1267,"bigger_won":false,"overtimes":0,"source_name":"ESPN","source_url":"https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3","checked_on":"2026-12-25"},
+  {"key":"first-texas-boise-state","round":"First round","bowl":null,"date":"2026-12-19","bigger_team":"Texas","bigger_spending":70405628,"bigger_score":44,"smaller_team":"Boise State","smaller_spending":25752831,"smaller_score":18,"ratio":2.7339,"bigger_won":true,"overtimes":0,"source_name":"ESPN","source_url":"https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3","checked_on":"2026-12-25"},
+  {"key":"first-miami-texas-tech","round":"First round","bowl":null,"date":"2026-12-19","bigger_team":"Miami","bigger_spending":88117956,"bigger_score":35,"smaller_team":"Texas Tech","smaller_spending":39745662,"smaller_score":33,"ratio":2.217,"bigger_won":true,"overtimes":2,"source_name":"ESPN","source_url":"https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3","checked_on":"2026-12-25"},
+  {"key":"first-iowa-tennessee","round":"First round","bowl":null,"date":"2026-12-19","bigger_team":"Tennessee","bigger_spending":61240437,"bigger_score":24,"smaller_team":"Iowa","smaller_spending":50894414,"smaller_score":25,"ratio":1.2033,"bigger_won":false,"overtimes":0,"source_name":"ESPN","source_url":"https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3","checked_on":"2026-12-25"},
+  {"key":"quarter-miami-utah","round":"Quarterfinal","bowl":"Fiesta Bowl","date":"2026-12-30","bigger_team":"Miami","bigger_spending":88117956,"bigger_score":null,"smaller_team":"Utah","smaller_spending":41410554,"smaller_score":null,"ratio":2.1279,"bigger_won":null,"overtimes":null,"source_name":"ESPN","source_url":"https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3","checked_on":"2026-12-25"},
+  {"key":"quarter-iowa-notre-dame","round":"Quarterfinal","bowl":"Cotton Bowl","date":"2027-01-01","bigger_team":"Notre Dame","bigger_spending":93255797,"bigger_score":null,"smaller_team":"Iowa","smaller_spending":50894414,"smaller_score":null,"ratio":1.8323,"bigger_won":null,"overtimes":null,"source_name":"ESPN","source_url":"https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3","checked_on":"2026-12-25"},
+  {"key":"quarter-texas-wake-forest","round":"Quarterfinal","bowl":"Rose Bowl","date":"2027-01-01","bigger_team":"Texas","bigger_spending":70405628,"bigger_score":null,"smaller_team":"Wake Forest","smaller_spending":39399925,"smaller_score":null,"ratio":1.7869,"bigger_won":null,"overtimes":null,"source_name":"ESPN","source_url":"https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3","checked_on":"2026-12-25"},
+  {"key":"quarter-byu-georgia","round":"Quarterfinal","bowl":"Peach Bowl","date":"2027-01-01","bigger_team":"Georgia","bigger_spending":71107704,"bigger_score":null,"smaller_team":"BYU","smaller_spending":44561032,"smaller_score":null,"ratio":1.5957,"bigger_won":null,"overtimes":null,"source_name":"ESPN","source_url":"https://www.espn.com/college-football/scoreboard/_/week/1/year/2026/seasontype/3","checked_on":"2026-12-25"}
+]
+}

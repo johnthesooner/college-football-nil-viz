@@ -38,7 +38,7 @@ const STEPS = [
   {
     icon: GitCommitHorizontal,
     title: "One command rechecks it all",
-    text: "It runs every query Explore can show, recalculates those figures, the school and rivals pages and the forecast a second way, and fails if one differs. GitHub is set to run it on each change.",
+    text: "It runs every query Explore can show, recalculates those figures, the school, rivals and playoff pages and the forecast a second way, and fails if one differs. GitHub is set to run it on each change.",
   },
 ];
 

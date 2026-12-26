@@ -5,6 +5,8 @@ import Link from "next/link";
 import { RotateCcw } from "lucide-react";
 import { AutoSizer } from "@/components/charts/AutoSizer";
 import { CHART, HIGHLIGHT } from "@/components/charts/palette";
+import { ShareButton } from "@/components/ui/ShareButton";
+import { shareGuess } from "@/lib/share";
 import {
   climbTo,
   describeGuess,
@@ -183,8 +185,9 @@ export function DrawGuess() {
         {revealed && describeGuess(guess)}
       </p>
       {revealed ? (
-        <div>
-          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="mt-5">
+          <ShareButton share={shareGuess(guess)} label="Share your result" />
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/trends" className="font-semibold text-accent underline-offset-4 hover:underline">
               See 25 years by sport and school
             </Link>

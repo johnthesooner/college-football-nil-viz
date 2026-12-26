@@ -15,6 +15,8 @@ This is an interactive analysis built on dbt, SQL and Next.js. It covers 261 tea
 | **Finding** `/` | Turn over the $0 line, try to spot the NIL money from the cost charts alone, and draw your guess at how spending grew. The documents and every school's record follow |
 | **Schools** `/schools` | Open a page for any of the 16 schools: its athlete-pay record, its cost lines, and how every team's budget ranks |
 | **Rivals** `/rivals` | Put any two schools side by side, sport by sport. Each of the 120 pairings has its own link |
+| **The game** `/play` | Play the front page's game on its own, then share your score without giving the answers away |
+| **Playoff budgets** `/playoff` | See how often the bigger football budget has won in the 2026-27 College Football Playoff, matchup by matchup |
 | **Explore** `/explore` | Compare team budgets by sport, school and measure. Read the SQL behind the view, share it as a link, or download the data |
 | **Trends** `/trends` | Follow spending and revenue by sport since 2000-01, after inflation, and see how many people watched each title game |
 | **Forecast** `/forecast` | See a dated forecast, how its method would have done in the past, and a what-if panel to 2034-35 |
@@ -77,11 +79,12 @@ Schools file a yearly report with the NCAA that has a line for athlete pay. For 
 
 | Check | Result |
 |---|---|
-| dbt tests, including totals that must match each school's federal report in all 112 school-years | 129 pass |
+| dbt tests, including totals that must match each school's federal report in all 112 school-years | 152 pass |
 | Every figure Explore can show, SQL against the page | 57,582 compared, 0 differ |
 | The same figures, recalculated in plain Python from the source files | 57,582 compared, 0 differ |
 | Every figure calculated for the 16 school pages, redone the same way | 6,713 compared, 0 differ |
 | Every figure on the 120 rivals pages, redone the same way | 4,846 compared, 0 differ |
+| Every figure on the playoff page, redone the same way | 123 compared, 0 differ |
 | The budget test, redone the same way | 56 compared, 0 differ |
 | The forecast and its past-data test, recalculated in SQL by a script that shares no code | 1,104 past forecasts and 8 locked figures match |
 | Ten school-years before 2017-18, picked at random and traced to the original federal files, outside this repository | 114 figures, all found |
@@ -95,8 +98,9 @@ Two things can't be rebuilt from this repository: the Oklahoma page and the coun
 
 ### Limits
 
-- One conference, and no full year of direct pay yet. Nothing here shows that NIL caused a cost rise or a result.
+- One conference, apart from the playoff page, and no full year of direct pay yet. Nothing here shows that NIL caused a cost rise or a result.
 - Spending is what schools reported. Amounts from documents were entered by hand, each with its source.
+- The playoff page describes at most 11 games, using budgets from two seasons earlier. It can't show that money wins.
 - Viewer figures come from press reports and have gaps. Nielsen changed who it counts in 2020 and 2025, so years on either side don't compare cleanly.
 - Twenty-five years hold only two separate ten-year stretches. No method can be well tested at that distance.
 - Fiscal 2026, the first full year of direct pay, is not published yet.
@@ -129,7 +133,7 @@ npm run analytics:check
 |---|---|
 | `npm run analytics:build` | Builds and tests every table |
 | `npm run analytics:export` | Writes the site's data from those tables |
-| `npm run analytics:check` | Rechecks the budget test, the forecast, the site's data, and every Explore, school-page and rivals figure |
+| `npm run analytics:check` | Rechecks the budget test, the forecast, the site's data, and every Explore, school-page, rivals and playoff figure |
 | `npm test` | Runs the app's unit tests |
 | `npm run validate` | Checks the site's data files |
 | `npm run check:pages` | Opens every page in Chrome at four widths and checks accessibility, links, keyboard use and errors. Start the app on port 3010 first (`npm run dev -- -p 3010`) |
@@ -147,6 +151,8 @@ lib/trends/       averages, views and downloads for Trends
 lib/forecast/     the locked forecast and the what-if arithmetic
 lib/schools/      what each school page shows
 lib/story/        the spot-it game and draw-your-guess, as plain tested functions
+lib/share.ts      the words a reader can post after the game, the guess or the playoff page
+lib/playoff/      the playoff teams' budgets and the running count
 lib/rivals/       pairings, addresses and sport-by-sport comparisons
 lib/data/         typed access to the site's data
 data/real/        the site's data, with its own license

@@ -142,6 +142,16 @@ models:
         description: Who Nielsen counted when the game was played
         data_tests: [not_null]
 
+  - name: stg_federal__fbs_football
+    description: Football spending at every top-division (FBS) program in the 2024-25 federal file.
+    columns:
+      - name: federal_name
+        description: School name as published
+        data_tests: [not_null, unique]
+      - name: spending_usd
+        description: Football spending the school reported
+        data_tests: [not_null]
+
 unit_tests:
   - name: indoor_and_outdoor_track_become_one_team
     description: A school that lists indoor, outdoor and cross country apart gets one row.
