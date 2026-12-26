@@ -6,6 +6,8 @@ import { siteUrl } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "/",
+    "/play",
+    "/playoff",
     "/schools",
     ...SCHOOL_SLUGS.map((s) => `/schools/${s}`),
     "/rivals",

@@ -5,10 +5,12 @@ import Link from "next/link";
 import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
 import { ChartLegend } from "@/components/charts/ChartLegend";
 import { CHART, HIGHLIGHT } from "@/components/charts/palette";
+import { ShareButton } from "@/components/ui/ShareButton";
 import { COST_YEARS } from "@/lib/data/costLines";
 import { MONEY_KIND } from "@/lib/data/finances";
 import { schoolSlug } from "@/lib/explore/view";
 import { niceAxis } from "@/lib/explore/scale";
+import { shareScore } from "@/lib/share";
 import { describeScore, OTHER_RECORDS, type Entry } from "@/lib/story/rounds";
 import type { NilMoney } from "@/lib/types";
 import { cn, formatCompactCurrency, formatMillions } from "@/lib/utils";
@@ -32,7 +34,8 @@ export function SpotIt({ rounds, money }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const next = useRef<HTMLButtonElement>(null);
 
-  const right = picks.filter((p, i) => rounds[i][p].documented).length;
+  const results = picks.map((p, i) => rounds[i][p].documented);
+  const right = results.filter(Boolean).length;
   const done = round === rounds.length;
 
   // The pressed button goes away each time, so move the keyboard to what comes next.
@@ -58,14 +61,22 @@ export function SpotIt({ rounds, money }: Props) {
           Charts like these can raise the question. In all three rounds, it took invoices, meeting papers or the
           school&apos;s own words to answer it.
         </p>
-        <button
-          type="button"
-          onClick={() => go(0)}
-          className="mt-6 inline-flex items-center gap-2 rounded border border-border px-4 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-2"
-        >
-          <RotateCcw className="h-4 w-4" aria-hidden />
-          Play again
-        </button>
+        <div className="mt-6">
+          <ShareButton share={shareScore(results)} label="Share your score" />
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href="/#evidence" className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
+            See the evidence
+          </Link>
+          <button
+            type="button"
+            onClick={() => go(0)}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-text-secondary underline-offset-4 hover:underline"
+          >
+            <RotateCcw className="h-4 w-4" aria-hidden />
+            Play again
+          </button>
+        </div>
       </div>
     );
   }

@@ -63,5 +63,5 @@ jobs:
       - name: Build and test every table
         run: npm run analytics:build
 
-      - name: Recheck the budget test, the site data, every Explore query, and every school and rivals page
+      - name: Recheck the budget test, the site data, every Explore query, and every school, rivals and playoff page
         run: npm run analytics:check
