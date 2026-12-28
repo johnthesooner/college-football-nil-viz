@@ -48,8 +48,8 @@ The [case study](docs/CASE_STUDY.md) has the ranges, the decisions and every lim
 You need Node 22.12 or later. There are no accounts, keys or settings.
 
 ```bash
-git clone https://github.com/johnthesooner/college-football-nil-viz.git
-cd college-football-nil-viz
+git clone https://github.com/johnthesooner/nil-in-the-books.git
+cd nil-in-the-books
 npm install
 npm run dev
 ```
