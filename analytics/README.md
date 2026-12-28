@@ -4,7 +4,7 @@ Everything the charts on Finding, Schools, Rivals, Playoff budgets, Explore, Tre
 
 ## Build it
 
-Run these from the top of the repository, inside the Python environment described in the main README.
+Run these from the top of the repository, inside the Python environment described in the [main README](../README.md#run-it).
 
 ```bash
 npm run analytics:build
