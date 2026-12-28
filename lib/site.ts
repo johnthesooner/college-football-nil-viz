@@ -12,7 +12,7 @@ export const SITE = {
   author: "John Seals",
   linkedin: "https://www.linkedin.com/in/johnparkerseals/",
   github: "https://github.com/johnthesooner",
-  repo: "https://github.com/johnthesooner/college-football-nil-viz",
+  repo: "https://github.com/johnthesooner/nil-in-the-books",
 } as const;
 
 /** The public address, for link previews and the sitemap. Vercel sets the second one. */
