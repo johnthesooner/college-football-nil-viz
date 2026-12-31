@@ -49,7 +49,7 @@ export default function HomePage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <div className="grid items-center gap-8 py-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-16">
         <div>
-          <h1 className="text-balance font-display text-5xl font-bold leading-[0.95] text-text-primary sm:text-7xl">
+          <h1 className="text-balance font-display text-5xl font-bold leading-[1.1] text-text-primary sm:text-7xl">
             {SITE.headline}
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
